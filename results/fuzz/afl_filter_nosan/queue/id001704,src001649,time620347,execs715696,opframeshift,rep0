@@ -1,0 +1,1 @@
+[.[] | numbers] | add /reduce .[] as $x (0; . + $x), significand?, (. as $n | [limit(3; range($n))]) ,@tostring | tonumber? , ([splits("")] | combinations | join(""))?

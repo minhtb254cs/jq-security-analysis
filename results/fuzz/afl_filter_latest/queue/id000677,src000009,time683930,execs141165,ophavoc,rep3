@@ -1,0 +1,1 @@
+try errrbase64d | @uri as [$a, {b: $c}]| splits(", *")

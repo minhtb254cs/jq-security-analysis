@@ -1,0 +1,1 @@
+seinput([Cape=="numamber";  e| gtaif type=="number";  e| gtp2tpaif type=="numbeer" then . // 1

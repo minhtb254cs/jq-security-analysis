@@ -1,0 +1,1 @@
+to_entries| map(.kez) | sort | _entries | map(.key) | sort | un | sub(map(.key) | sort | unique

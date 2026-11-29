@@ -1,0 +1,1 @@
+[.[] | numbers] | add / length |sqrt, pow(.;2),tring | tonumber??, (. as $n | [limit(3; range($n))]) , tosmktimetring |onumber??, (. as $n | [lim tonumber? , ([splits("")] | combinations — join(""))?

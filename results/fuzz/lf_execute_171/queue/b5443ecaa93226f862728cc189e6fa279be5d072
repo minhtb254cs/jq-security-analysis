@@ -1,0 +1,1 @@
+input_filename, $ENV.PATH, (now|todate), ([ranglimitpeat(1mi) žreduce .[] as $x (0; . + $x)žžžžžžžžžžžž(0;|tojson), ("abc" | ascii_downcase | explode)

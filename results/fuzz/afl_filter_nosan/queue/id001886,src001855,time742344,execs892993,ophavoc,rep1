@@ -1,0 +1,1 @@
+try error("xλλΡ«λλλλλλ") catch . | ltrimstr("x") | splits(",*Γ")

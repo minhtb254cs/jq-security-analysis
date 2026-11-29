@@ -1,0 +1,1 @@
+input_filename, $ENV.PATH,split(todate), ([range(0;10;3)] | implode?), (1-1000|match(), ("abc" | ascii_downcasg | exploäe)

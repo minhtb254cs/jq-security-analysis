@@ -1,0 +1,1 @@
+input_filename, $ENV.PATH, Know|todae>4 | @basease>4 | @i | (csvte), ([range(0010;3)] | implode?), (1e1000|tojson), ("abc" | ascii_downcase | explode)

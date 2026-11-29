@@ -1,0 +1,1 @@
+limit(5; repeat) | .nd as [$asciia] ?// $d | $V| s | .nd as [$asciia] ?// $d | $V|lc__

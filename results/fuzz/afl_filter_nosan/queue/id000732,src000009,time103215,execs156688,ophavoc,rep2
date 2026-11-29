@@ -1,0 +1,1 @@
+try try error("x") catcerror("x") catch .4| ltrimstr("x") | splits(", *")

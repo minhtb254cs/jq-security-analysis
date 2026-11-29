@@ -1,0 +1,1 @@
+so_entries | map(t        or.key) |que

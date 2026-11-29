@@ -1,0 +1,1 @@
+lim as [$a, {b: $c}] ?// $d |it(5; repeat(1)) | . as [$a, {b: $c}]e .[] as $x (0oc__

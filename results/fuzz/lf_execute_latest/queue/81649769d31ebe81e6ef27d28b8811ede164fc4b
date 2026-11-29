@@ -1,0 +1,1 @@
+limit(5; repeat(1)) | . as [$a,t(1)) | . as [$a, {b: $c}]_

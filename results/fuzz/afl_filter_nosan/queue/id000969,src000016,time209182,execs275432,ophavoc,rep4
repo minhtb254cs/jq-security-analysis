@@ -1,0 +1,1 @@
+[.[] | numbers] | add / lengtTH, (now|todate), h | floor, snthIqrt, pow(.;2), log, significand?, (. as $n | [limit(3; range($n))]) , tostring | ltrimificand?, (. asstr("1") | tonumber? , ([splits("")] | combinations | join(""))?

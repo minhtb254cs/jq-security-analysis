@@ -1,0 +1,49 @@
+Dictionary: 44 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2627285656
+INFO: Loaded 1 modules   (28677 inline 8-bit counters): 28677 [0x5b38673855d0, 0x5b386738c5d5), 
+INFO: Loaded 1 PC tables (28677 PCs): 28677 [0x5b386738c5d8,0x5b38673fc628), 
+INFO: -fork=1: fuzzing in separate process(s)
+INFO: -fork=1: 11 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork1775310.dir
+#765: cov: 1091 ft: 2700 corp: 11 exec/s: 382 oom/timeout/crash: 0/0/0 time: 4s job: 1 dft_time: 0
+#2412: cov: 1172 ft: 3499 corp: 84 exec/s: 549 oom/timeout/crash: 0/0/0 time: 9s job: 2 dft_time: 0
+#3996: cov: 1188 ft: 3562 corp: 108 exec/s: 396 oom/timeout/crash: 0/0/0 time: 34s job: 3 dft_time: 0
+#5609: cov: 1192 ft: 3592 corp: 117 exec/s: 322 oom/timeout/crash: 0/0/0 time: 60s job: 4 dft_time: 0
+#7509: cov: 1196 ft: 3652 corp: 128 exec/s: 190 oom/timeout/crash: 0/0/0 time: 71s job: 5 dft_time: 0
+#10697: cov: 1201 ft: 3693 corp: 140 exec/s: 455 oom/timeout/crash: 0/0/0 time: 85s job: 6 dft_time: 0
+#10901: cov: 1208 ft: 3746 corp: 158 exec/s: 25 oom/timeout/crash: 0/0/0 time: 114s job: 7 dft_time: 0
+#12742: cov: 1213 ft: 3765 corp: 161 exec/s: 141 oom/timeout/crash: 0/0/0 time: 175s job: 8 dft_time: 0
+#18862: cov: 1215 ft: 3769 corp: 165 exec/s: 612 oom/timeout/crash: 0/0/0 time: 218s job: 9 dft_time: 0
+#20739: cov: 1224 ft: 3918 corp: 197 exec/s: 60 oom/timeout/crash: 0/0/0 time: 250s job: 10 dft_time: 0
+#50768: cov: 1226 ft: 3935 corp: 205 exec/s: 732 oom/timeout/crash: 0/1/0 time: 291s job: 11 dft_time: 0
+#61149: cov: 1228 ft: 4284 corp: 249 exec/s: 798 oom/timeout/crash: 0/2/0 time: 305s job: 12 dft_time: 0
+#75421: cov: 1228 ft: 4294 corp: 257 exec/s: 1019 oom/timeout/crash: 0/2/0 time: 335s job: 13 dft_time: 0
+  NEW_FUNC: 0x5b38671c6998 in decFinalize /build/jq-1.8.2-libfuzzer/vendor/decNumber/decNumber.c:7275
+  NEW_FUNC: 0x5b3867214528 in decSetOverflow /build/jq-1.8.2-libfuzzer/vendor/decNumber/decNumber.c:7348
+#99220: cov: 1274 ft: 4389 corp: 267 exec/s: 1586 oom/timeout/crash: 0/2/0 time: 352s job: 14 dft_time: 0
+#122489: cov: 1274 ft: 4422 corp: 281 exec/s: 1368 oom/timeout/crash: 0/2/0 time: 369s job: 15 dft_time: 0
+  NEW_FUNC: 0x5b3867187d58 in jvp_string_equal /build/jq-1.8.2-libfuzzer/src/jv.c:1299
+#136110: cov: 1287 ft: 4530 corp: 295 exec/s: 681 oom/timeout/crash: 0/2/0 time: 390s job: 16 dft_time: 0
+#185938: cov: 1289 ft: 4539 corp: 299 exec/s: 2768 oom/timeout/crash: 0/2/0 time: 409s job: 17 dft_time: 0
+#225285: cov: 1291 ft: 4617 corp: 317 exec/s: 2070 oom/timeout/crash: 0/2/0 time: 429s job: 18 dft_time: 0
+#247122: cov: 1291 ft: 4630 corp: 321 exec/s: 839 oom/timeout/crash: 0/2/0 time: 456s job: 19 dft_time: 0
+#282408: cov: 1291 ft: 4631 corp: 322 exec/s: 1680 oom/timeout/crash: 0/2/0 time: 483s job: 20 dft_time: 0
+  NEW_FUNC: 0x5b38671c4018 in decSetCoeff /build/jq-1.8.2-libfuzzer/vendor/decNumber/decNumber.c:6890
+  NEW_FUNC: 0x5b3867212458 in decApplyRound /build/jq-1.8.2-libfuzzer/vendor/decNumber/decNumber.c:7071
+  NEW_FUNC: 0x5b3867214ef8 in decSetSubnormal /build/jq-1.8.2-libfuzzer/vendor/decNumber/decNumber.c:7429
+#330888: cov: 1354 ft: 4717 corp: 330 exec/s: 2203 oom/timeout/crash: 0/2/0 time: 505s job: 21 dft_time: 0
+#360043: cov: 1369 ft: 4739 corp: 336 exec/s: 1214 oom/timeout/crash: 0/2/0 time: 531s job: 22 dft_time: 0
+#476136: cov: 1370 ft: 4839 corp: 342 exec/s: 4837 oom/timeout/crash: 0/2/0 time: 556s job: 23 dft_time: 0
+#792758: cov: 1386 ft: 5156 corp: 362 exec/s: 12664 oom/timeout/crash: 0/2/0 time: 581s job: 24 dft_time: 0
+#1185713: cov: 1418 ft: 6165 corp: 453 exec/s: 15113 oom/timeout/crash: 0/2/0 time: 608s job: 25 dft_time: 0
+#1636648: cov: 1418 ft: 6305 corp: 504 exec/s: 16701 oom/timeout/crash: 0/2/0 time: 635s job: 26 dft_time: 0
+#2039984: cov: 1423 ft: 6535 corp: 543 exec/s: 14404 oom/timeout/crash: 0/2/0 time: 664s job: 27 dft_time: 0
+#2388305: cov: 1423 ft: 6589 corp: 564 exec/s: 12011 oom/timeout/crash: 0/2/0 time: 694s job: 28 dft_time: 0
+#2789460: cov: 1426 ft: 6612 corp: 569 exec/s: 13371 oom/timeout/crash: 0/2/0 time: 725s job: 29 dft_time: 0
+#2955024: cov: 1426 ft: 6684 corp: 580 exec/s: 5340 oom/timeout/crash: 0/2/0 time: 757s job: 30 dft_time: 0
+#3114300: cov: 1426 ft: 6702 corp: 584 exec/s: 4977 oom/timeout/crash: 0/2/0 time: 789s job: 31 dft_time: 0
+#3267534: cov: 1426 ft: 6705 corp: 587 exec/s: 4506 oom/timeout/crash: 0/2/0 time: 835s job: 32 dft_time: 0
+#3474071: cov: 1426 ft: 6820 corp: 590 exec/s: 6074 oom/timeout/crash: 0/2/0 time: 870s job: 33 dft_time: 0
+#3898380: cov: 1426 ft: 6825 corp: 593 exec/s: 12123 oom/timeout/crash: 0/2/0 time: 905s job: 34 dft_time: 0
+INFO: fuzzed for 905 seconds, wrapping up soon
+INFO: exiting: 0 time: 905s

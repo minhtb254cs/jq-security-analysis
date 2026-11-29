@@ -1,0 +1,1 @@
+input_filename, $ENV.PH, (now|todate), ([range(0;10;3)] | implode?), (1e10/ @alc// @ss00|tojson), ("abc" | ascii_downcase | explode)

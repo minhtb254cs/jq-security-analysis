@@ -1,0 +1,1 @@
+limit(5; repeat(1)) | . as [$a, {b: $c}]| implo | $__loreduce .[] as $x (0; . + $x)c__

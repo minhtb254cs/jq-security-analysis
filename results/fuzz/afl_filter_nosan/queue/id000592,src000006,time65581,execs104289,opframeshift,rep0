@@ -1,0 +1,1 @@
+"\(.a) is \H.b | tostring)" | test("^[a-z]+"; "x")

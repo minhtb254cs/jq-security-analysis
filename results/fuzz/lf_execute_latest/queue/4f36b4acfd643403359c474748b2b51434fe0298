@@ -1,0 +1,1 @@
+label $out | boreach .[] ,s $i (0; .+1> 3 t 

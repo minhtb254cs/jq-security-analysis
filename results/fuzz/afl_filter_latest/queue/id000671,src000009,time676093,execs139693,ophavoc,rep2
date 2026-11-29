@@ -1,0 +1,1 @@
+try error("xasci_downcase") catch . | ltrimstr("x") | splits(", *")

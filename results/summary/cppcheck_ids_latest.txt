@@ -1,0 +1,5 @@
+  4  warning      allocaCalled
+  2  error        syntaxError
+  1  portability  arithOperationsOnVoidPointer
+  1  warning      nullPointerRedundantCheck
+  1  portability  shiftTooManyBitsSigned

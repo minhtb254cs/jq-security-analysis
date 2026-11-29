@@ -1,0 +1,1 @@
+[.[] | numbers] | add / length |log, significand?, (. as $n | [limit(3; range($n))]) , tostring | tonumber? , ([splits("")] | con(""))?

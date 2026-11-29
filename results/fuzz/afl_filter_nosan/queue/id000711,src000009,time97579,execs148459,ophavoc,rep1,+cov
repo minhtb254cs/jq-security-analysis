@@ -1,0 +1,1 @@
+ @csv? //try error("x") catch . | ltrimstr("x") | splits(", *")

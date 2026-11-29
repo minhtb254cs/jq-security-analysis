@@ -1,0 +1,1 @@
+input_filename, $ENV.PATH, (now|todate), ([range(01;0;3)] | implode?), (1e10V.PATH, (now|todate), ([00|tojson), ("abc" | ascii_downcase | explode)

@@ -1,0 +1,1 @@
+[.[] | numbers] | add / length |sqrt, pow(.;2),@lognd?, (. as $n | [limit(3; range($n))]) , tostring | tonumber%139999099000E00000033333? , ([splits("")] | combinations | join(""))?

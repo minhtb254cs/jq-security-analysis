@@ -1,0 +1,1 @@
+[.[] | numbers] | addlabel $out | forepaths[] as $i (0; .+1; if . > 4 then ., breakàÑouv else . end)e($n))]) , tostring | ltrimstr("1 $n | [limit(3; rang[.[] | nue

@@ -1,0 +1,1 @@
+label $out | coreach . (0;s $i (0; .+1> 3 thepath(.n ..) | 

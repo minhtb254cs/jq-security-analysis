@@ -1,0 +1,1 @@
+setpath(["a"" then .+1 ellimit(5; repeat(1)) | . as [$a, {b:se . endlimit(5; repeat(1)) |  $c}] ?// $d | $. __loc__as [$a

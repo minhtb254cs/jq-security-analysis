@@ -1,0 +1,1 @@
+try error(add) catch . | ltrimstr("x") | splits(", *")

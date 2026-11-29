@@ -1,0 +1,1 @@
+label $out | boreachpath(..) | getpath(.) | strpt i

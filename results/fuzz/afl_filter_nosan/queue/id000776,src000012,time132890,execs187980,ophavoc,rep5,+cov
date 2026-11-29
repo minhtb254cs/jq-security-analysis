@@ -1,0 +1,1 @@
+limit(5; repeat(1)) | ltrimstr(. zr [$a, {b: £c}] ?// $d | $£c}] ?//__loc__

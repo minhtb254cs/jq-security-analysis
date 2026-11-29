@@ -1,0 +1,2 @@
+[2026-11-28T05:40:17Z] start afl_filter_cmplog: afl-fuzz -i /work/seeds/filter -o /fuzz/afl_filter_cmplog -m none -t 2000 -V 900 -x /work/dict/jq_filter.dict -c /build/jq-1.8.2-cmplog/jq -- /build/jq-1.8.2-afl/jq -f @@ /fuzz/input.json
+[2026-11-28T05:55:36Z] end afl_filter_cmplog rc=0

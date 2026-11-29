@@ -1,0 +1,1 @@
+input_filename, foreach .[] as $i (0;e),([range(0;10;3)] | implode?), (1e1400|tojson), ("abc" | ascii_downcase | explode)

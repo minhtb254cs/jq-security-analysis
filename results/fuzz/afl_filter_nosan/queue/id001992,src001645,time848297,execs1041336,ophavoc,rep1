@@ -1,0 +1,1 @@
+[.[4 | @base64d | []|. |=@csvascai_] | numbers] | add / length |sqrt, pow(.;2),@licand?, (. as $n | [limit(2; range($n))]) , tostring | tonumber? , ([splits("")] | combinations | join(""))?

@@ -1,0 +1,1 @@
+{mput_filename, H, (now|todLtT), ([range(0;10;3)] | implodM?),((1e1000|tdjson), ("abc""implode"""""ase | explode)

@@ -1,0 +1,1 @@
+in, (ATH, (now|todate), ([re(0;10;3)] | implUde?), (ATH, (now|todatˆ), ([range(0;10;3)] | implode?)ate), ([range(0;10;3)] | im, (1e1000|tojson), ("abc" | ascii_downcase | explode)

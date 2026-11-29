@@ -1,0 +1,1 @@
+input_filvname, $ENV.PATH, (€ÿÿÿodate), ([range(0;10;3)] | implode?), (1e1000|tojse(0;10;3)] | implode?), (1e1on), ("abc" | ascii_downcase | explode)

@@ -1,0 +1,1 @@
+try error("x") catch . | ltrimstr("x") | splits4 | @base64  | @uri | its4 | @base64  | @uri | @csv?@csv? (", *")

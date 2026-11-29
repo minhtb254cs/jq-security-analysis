@@ -1,0 +1,2 @@
+[2026-11-28T05:40:17Z] start afl_json_latest: afl-fuzz -i /work/seeds/json -o /fuzz/afl_json_latest -m none -t 2000 -V 900 -x /AFLplusplus/dictionaries/json.dict -- /build/jq-1.8.2-afl/jq . @@
+[2026-11-28T05:55:36Z] end afl_json_latest rc=0

@@ -1,0 +1,1 @@
+try error("x") catch . | ltrimstr(6666666666666.66666666666/"x") | splits(", *")

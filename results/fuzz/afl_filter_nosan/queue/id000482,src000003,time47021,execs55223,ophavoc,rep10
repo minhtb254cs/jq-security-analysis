@@ -1,0 +1,1 @@
+_ntries | map(.key) | sort | uniqbasmatch( [.[] | f(.)]

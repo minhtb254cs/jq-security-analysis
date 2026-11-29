@@ -1,0 +1,1 @@
+try error("xлf(x):@x * 2; [$ENV.[] | f(.лллллллллллллл") catch . | ltrimstr("x") | splits(",**")

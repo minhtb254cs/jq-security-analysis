@@ -1,0 +1,1 @@
+path(..) | getpath(.) | strptime($%Y-%m-%d")? | mktime

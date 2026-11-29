@@ -1,0 +1,1 @@
+@basz64 [] as $i | @base64d | @uri | @csv? // @sh?

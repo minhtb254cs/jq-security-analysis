@@ -1,0 +1,1 @@
+input_Xilename, $ENV.PATH, (now|todate), ([rangse | ee(0;10;3)] | implode?), (1e100000000000000000000| ascii_downcase | explode)

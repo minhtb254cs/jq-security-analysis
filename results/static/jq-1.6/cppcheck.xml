@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.13.0"/>
+    <errors>
+        <error id="allocaCalled" severity="warning" msg="Obsolete function &apos;alloca&apos; called. In C99 and later it is recommended to use a variable length array instead." verbose="The obsolete function &apos;alloca&apos; is called. In C99 and later it is recommended to use a variable length array or a dynamically allocated array instead. The function &apos;alloca&apos; is dangerous for many reasons (http://stackoverflow.com/questions/1018853/why-is-alloca-not-considered-good-practice and http://linux.die.net/man/3/alloca)." file0="src/builtin.c">
+            <location file="src/builtin.c" line="1489" column="15"/>
+            <symbol>alloca</symbol>
+        </error>
+        <error id="allocaCalled" severity="warning" msg="Obsolete function &apos;alloca&apos; called. In C99 and later it is recommended to use a variable length array instead." verbose="The obsolete function &apos;alloca&apos; is called. In C99 and later it is recommended to use a variable length array or a dynamically allocated array instead. The function &apos;alloca&apos; is dangerous for many reasons (http://stackoverflow.com/questions/1018853/why-is-alloca-not-considered-good-practice and http://linux.die.net/man/3/alloca)." file0="src/builtin.c">
+            <location file="src/builtin.c" line="1519" column="15"/>
+            <symbol>alloca</symbol>
+        </error>
+        <error id="uninitdata" severity="error" msg="Memory is allocated but not initialized: p" verbose="Memory is allocated but not initialized: p" cwe="457" file0="src/jv_alloc.c">
+            <location file="src/jv_alloc.c" line="175" column="27"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="arrayIndexOutOfBoundsCond" severity="warning" msg="Either the condition &apos;e&lt;=24&apos; is redundant or the array &apos;tens[23]&apos; is accessed at index 24, which is out of bounds." verbose="Either the condition &apos;e&lt;=24&apos; is redundant or the array &apos;tens[23]&apos; is accessed at index 24, which is out of bounds." cwe="788" file0="src/jv_dtoa.c">
+            <location file="src/jv_dtoa.c" line="2585" column="16" info="Array index out of bounds"/>
+            <location file="src/jv_dtoa.c" line="2574" column="10" info="Assuming that condition &apos;e&lt;=24&apos; is not redundant"/>
+        </error>
+        <error id="arrayIndexOutOfBoundsCond" severity="warning" msg="Either the condition &apos;e&gt;=-24&apos; is redundant or the array &apos;tens[23]&apos; is accessed at index 24, which is out of bounds." verbose="Either the condition &apos;e&gt;=-24&apos; is redundant or the array &apos;tens[23]&apos; is accessed at index 24, which is out of bounds." cwe="788" file0="src/jv_dtoa.c">
+            <location file="src/jv_dtoa.c" line="2629" column="15" info="Array index out of bounds"/>
+            <location file="src/jv_dtoa.c" line="2621" column="14" info="Assuming that condition &apos;e&gt;=-24&apos; is not redundant"/>
+        </error>
+        <error id="arrayIndexOutOfBoundsCond" severity="warning" msg="Either the condition &apos;k&lt;=24&apos; is redundant or the array &apos;tens[23]&apos; is accessed at index 24, which is out of bounds." verbose="Either the condition &apos;k&lt;=24&apos; is redundant or the array &apos;tens[23]&apos; is accessed at index 24, which is out of bounds." cwe="788" file0="src/jv_dtoa.c">
+            <location file="src/jv_dtoa.c" line="3652" column="22" info="Array index out of bounds"/>
+            <location file="src/jv_dtoa.c" line="3651" column="18" info="Assuming that condition &apos;k&lt;=24&apos; is not redundant"/>
+        </error>
+        <error id="shiftTooManyBitsSigned" severity="portability" msg="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour. See condition at line 2304." verbose="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour. See condition at line 2304." cwe="758" file0="src/jv_dtoa.c">
+            <location file="src/jv_dtoa.c" line="2305" column="26" info="Shift"/>
+            <location file="src/jv_dtoa.c" line="2304" column="10" info="Assuming that condition &apos;i&lt;=31&apos; is not redundant"/>
+        </error>
+        <error id="va_end_missing" severity="error" msg="va_list &apos;fmtargs&apos; was opened but not closed by va_end()." verbose="va_list &apos;fmtargs&apos; was opened but not closed by va_end()." cwe="664" file0="src/locfile.c">
+            <location file="src/locfile.c" line="77" column="11"/>
+        </error>
+        <error id="allocaCalled" severity="warning" msg="Obsolete function &apos;alloca&apos; called. In C99 and later it is recommended to use a variable length array instead." verbose="The obsolete function &apos;alloca&apos; is called. In C99 and later it is recommended to use a variable length array or a dynamically allocated array instead. The function &apos;alloca&apos; is dangerous for many reasons (http://stackoverflow.com/questions/1018853/why-is-alloca-not-considered-good-practice and http://linux.die.net/man/3/alloca)." file0="src/main.c">
+            <location file="src/main.c" line="259" column="15"/>
+            <symbol>alloca</symbol>
+        </error>
+        <error id="allocaCalled" severity="warning" msg="Obsolete function &apos;alloca&apos; called. In C99 and later it is recommended to use a variable length array instead." verbose="The obsolete function &apos;alloca&apos; is called. In C99 and later it is recommended to use a variable length array or a dynamically allocated array instead. The function &apos;alloca&apos; is dangerous for many reasons (http://stackoverflow.com/questions/1018853/why-is-alloca-not-considered-good-practice and http://linux.die.net/man/3/alloca)." file0="src/util.c">
+            <location file="src/util.c" line="68" column="13"/>
+            <symbol>alloca</symbol>
+        </error>
+        <error id="allocaCalled" severity="warning" msg="Obsolete function &apos;alloca&apos; called. In C99 and later it is recommended to use a variable length array instead." verbose="The obsolete function &apos;alloca&apos; is called. In C99 and later it is recommended to use a variable length array or a dynamically allocated array instead. The function &apos;alloca&apos; is dangerous for many reasons (http://stackoverflow.com/questions/1018853/why-is-alloca-not-considered-good-practice and http://linux.die.net/man/3/alloca)." file0="src/util.c">
+            <location file="src/util.c" line="51" column="21"/>
+            <symbol>alloca</symbol>
+        </error>
+        <error id="allocaCalled" severity="warning" msg="Obsolete function &apos;alloca&apos; called. In C99 and later it is recommended to use a variable length array instead." verbose="The obsolete function &apos;alloca&apos; is called. In C99 and later it is recommended to use a variable length array or a dynamically allocated array instead. The function &apos;alloca&apos; is dangerous for many reasons (http://stackoverflow.com/questions/1018853/why-is-alloca-not-considered-good-practice and http://linux.die.net/man/3/alloca)." file0="src/util.c">
+            <location file="src/util.c" line="55" column="20"/>
+            <symbol>alloca</symbol>
+        </error>
+    </errors>
+</results>

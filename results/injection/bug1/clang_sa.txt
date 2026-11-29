@@ -1,0 +1,37 @@
+/build/inj-bug1/src/jv_print.c:86:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   86 |     memcpy(cb + 2, codes[ci], len);
+      |     ^~~~~~
+/build/inj-bug1/src/jv_print.c:86:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   86 |     memcpy(cb + 2, codes[ci], len);
+      |     ^~~~~~
+/build/inj-bug1/src/jv_print.c:153:3: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  153 |   strcpy(ovbuf, jv_string_value(str));
+      |   ^~~~~~
+/build/inj-bug1/src/jv_print.c:153:3: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+  153 |   strcpy(ovbuf, jv_string_value(str));
+      |   ^~~~~~
+/build/inj-bug1/src/jv_print.c:201:9: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  201 |         snprintf(buf, sizeof(buf), "\\u%04x", c);
+      |         ^~~~~~~~
+/build/inj-bug1/src/jv_print.c:201:9: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  201 |         snprintf(buf, sizeof(buf), "\\u%04x", c);
+      |         ^~~~~~~~
+/build/inj-bug1/src/jv_print.c:204:9: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  204 |         snprintf(buf, sizeof(buf), "\\u%04x\\u%04x",
+      |         ^~~~~~~~
+/build/inj-bug1/src/jv_print.c:204:9: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  204 |         snprintf(buf, sizeof(buf), "\\u%04x\\u%04x",
+      |         ^~~~~~~~
+/build/inj-bug1/src/jv_print.c:434:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  434 |     memcpy(outbuf, str, l);
+      |     ^~~~~~
+/build/inj-bug1/src/jv_print.c:434:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  434 |     memcpy(outbuf, str, l);
+      |     ^~~~~~
+/build/inj-bug1/src/jv_print.c:442:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  442 |     memcpy(outbuf, str, l);
+      |     ^~~~~~
+/build/inj-bug1/src/jv_print.c:442:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  442 |     memcpy(outbuf, str, l);
+      |     ^~~~~~
+6 warnings generated.

@@ -1,0 +1,1 @@
+"\(.a) is \ng)" |tstrptime( | test("^[a-z]+"; "x")

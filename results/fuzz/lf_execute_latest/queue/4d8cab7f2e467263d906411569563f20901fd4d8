@@ -1,0 +1,1 @@
+patime("%Y-%m-%d")? | m| strptime("%Y-%m-%d")? | mktime

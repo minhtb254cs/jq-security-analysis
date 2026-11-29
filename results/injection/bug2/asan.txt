@@ -1,0 +1,56 @@
+=================================================================
+==1892644==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x728dd61e7e40 at pc 0x757dd7292e7d bp 0x7ffe22f63970 sp 0x7ffe22f63968
+WRITE of size 1 at 0x728dd61e7e40 thread T0
+    #0 0x757dd7292e7c in check_literal /build/inj-bug2/src/jv_parse.c:537:30
+    #1 0x757dd7290526 in scan /build/inj-bug2/src/jv_parse.c:680:7
+    #2 0x757dd7290526 in jv_parser_next /build/inj-bug2/src/jv_parse.c:802:11
+    #3 0x757dd72a200d in jq_util_input_next_input /build/inj-bug2/src/util.c:428:15
+    #4 0x5a749c14fb0a in main /build/inj-bug2/src/main.c:680:34
+    #5 0x757dd6e3e1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x757dd6e3e28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5a749c0656b4 in _start (/build/inj-bug2/.libs/jq+0x306b4) (BuildId: b0af1530decb7f2fcdd0ec3e5e36d2c1968faf7d)
+
+0x728dd61e7e40 is located 0 bytes after 256-byte region [0x728dd61e7d40,0x728dd61e7e40)
+allocated by thread T0 here:
+    #0 0x5a749c1093a8 in malloc (/build/inj-bug2/.libs/jq+0xd43a8) (BuildId: b0af1530decb7f2fcdd0ec3e5e36d2c1968faf7d)
+    #1 0x757dd727f230 in jv_mem_alloc /build/inj-bug2/src/jv_alloc.c:142:13
+    #2 0x757dd728eebe in parser_init /build/inj-bug2/src/jv_parse.c:84:17
+    #3 0x757dd728ec5d in jv_parser_new /build/inj-bug2/src/jv_parse.c:718:3
+    #4 0x5a749c14f9fb in main /build/inj-bug2/src/main.c:661:43
+    #5 0x757dd6e3e1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x757dd6e3e28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5a749c0656b4 in _start (/build/inj-bug2/.libs/jq+0x306b4) (BuildId: b0af1530decb7f2fcdd0ec3e5e36d2c1968faf7d)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /build/inj-bug2/src/jv_parse.c:537:30 in check_literal
+Shadow bytes around the buggy address:
+  0x728dd61e7b80: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
+  0x728dd61e7c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x728dd61e7c80: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+  0x728dd61e7d00: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x728dd61e7d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x728dd61e7e00: 00 00 00 00 00 00 00 00[fa]fa fa fa fa fa fa fa
+  0x728dd61e7e80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x728dd61e7f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x728dd61e7f80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x728dd61e8000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x728dd61e8080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1892644==ABORTING

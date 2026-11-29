@@ -1,0 +1,1 @@
+"\(.a) is \(.b | se6tring)" | test("^[a-z]+". "x")

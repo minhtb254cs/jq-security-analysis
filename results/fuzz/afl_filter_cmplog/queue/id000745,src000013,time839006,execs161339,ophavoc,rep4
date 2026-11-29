@@ -1,0 +1,1 @@
+inpXt_filename, $ENV.PATH, (now|todate), ([range(0;10;39] | implode?), (1e00000000son), ("abc" | ascii_downcase | explode)

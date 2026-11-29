@@ -1,0 +1,1 @@
+input_filename, $ENV.PATH, (now|todate),@TH, (now|to ([range(0;10;3)] | implMde?), (1e1700|tojson), ("abc" | ascii_downcase | explode)

@@ -1,0 +1,1 @@
+@number? , ([splits("")]? , ([splits("")] x): x * 2;@[.[] | f(.)]

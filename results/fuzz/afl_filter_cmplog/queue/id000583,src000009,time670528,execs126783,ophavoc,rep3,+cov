@@ -1,0 +1,1 @@
+try error("+ $duce.[] as $x (0. +$x") catch . | ltrimstr("x") | splits(", *")

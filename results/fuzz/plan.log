@@ -1,0 +1,29 @@
+=== fuzzing plan: 900s per campaign, 2026-11-28T05:40:17Z ===
+[2026-11-28T05:40:17Z] start afl_filter_latest: afl-fuzz -i /work/seeds/filter -o /fuzz/afl_filter_latest -m none -t 2000 -V 900 -x /work/dict/jq_filter.dict -- /build/jq-1.8.2-afl/jq -f @@ /fuzz/input.json
+[2026-11-28T05:40:17Z] start afl_filter_nosan: afl-fuzz -i /work/seeds/filter -o /fuzz/afl_filter_nosan -m none -t 2000 -V 900 -x /work/dict/jq_filter.dict -- /build/jq-1.8.2-aflplain/jq -f @@ /fuzz/input.json
+[2026-11-28T05:40:17Z] start afl_json_latest: afl-fuzz -i /work/seeds/json -o /fuzz/afl_json_latest -m none -t 2000 -V 900 -x /AFLplusplus/dictionaries/json.dict -- /build/jq-1.8.2-afl/jq . @@
+[2026-11-28T05:40:17Z] start afl_json_171: afl-fuzz -i /work/seeds/json -o /fuzz/afl_json_171 -m none -t 2000 -V 900 -x /AFLplusplus/dictionaries/json.dict -- /build/jq-1.7.1-afl/jq . @@
+[2026-11-28T05:40:17Z] start afl_filter_cmplog: afl-fuzz -i /work/seeds/filter -o /fuzz/afl_filter_cmplog -m none -t 2000 -V 900 -x /work/dict/jq_filter.dict -c /build/jq-1.8.2-cmplog/jq -- /build/jq-1.8.2-afl/jq -f @@ /fuzz/input.json
+done
+done
+done
+done
+done
+=== AFL++ campaigns done ===
+[2026-11-28T05:58:57Z] start lf_parse_latest: /build/jq-1.8.2-libfuzzer/jq_fuzz_parse -max_total_time=900 -timeout=10 -rss_limit_mb=1536 -malloc_limit_mb=1024 -print_final_stats=1 -fork=1 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -artifact_prefix=/fuzz/lf_parse_latest/artifacts/ -dict=/AFLplusplus/dictionaries/json.dict
+[2026-11-28T05:58:57Z] start lf_execute_171: /build/jq-1.7.1-libfuzzer/jq_fuzz_execute -max_total_time=900 -timeout=10 -rss_limit_mb=1536 -malloc_limit_mb=1024 -print_final_stats=1 -fork=1 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -artifact_prefix=/fuzz/lf_execute_171/artifacts/ -dict=/work/dict/jq_filter.dict
+[2026-11-28T05:58:58Z] start lf_execute_latest: /build/jq-1.8.2-libfuzzer/jq_fuzz_execute -max_total_time=900 -timeout=10 -rss_limit_mb=1536 -malloc_limit_mb=1024 -print_final_stats=1 -fork=1 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -artifact_prefix=/fuzz/lf_execute_latest/artifacts/ -dict=/work/dict/jq_filter.dict
+execs=3653
+secs=900
+execs_per_sec=4.0
+crashing_inputs=0
+hangs=41
+execs=3918
+secs=900
+execs_per_sec=4.3
+crashing_inputs=0
+hangs=55
+done
+done
+done
+=== libFuzzer + black-box campaigns done, 2026-11-28T06:15:02Z ===

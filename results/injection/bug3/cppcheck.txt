@@ -1,0 +1,3 @@
+/build/inj-bug3/src/jv_print.c:202:17: error: Buffer is accessed out of bounds: small [bufferAccessOutOfBounds]
+        sprintf(small, "\\u%04x\\u%04x",
+                ^

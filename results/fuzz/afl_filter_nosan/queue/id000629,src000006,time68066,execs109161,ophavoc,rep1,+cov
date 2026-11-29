@@ -1,0 +1,1 @@
+"\(.a) is \($__loc__.b | tostring)" | test("^[a-z]+"; "x")

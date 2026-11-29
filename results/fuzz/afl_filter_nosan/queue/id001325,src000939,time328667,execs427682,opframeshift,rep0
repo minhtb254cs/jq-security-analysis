@@ -1,0 +1,1 @@
+setpath({"a",P,"b"]; 1) | dehs([["a"]]) | walk(if type=="number" then .+1 else . end) | ath(["x"]) |= . // 1

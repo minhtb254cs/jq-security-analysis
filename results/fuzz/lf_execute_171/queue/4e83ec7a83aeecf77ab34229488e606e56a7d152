@@ -1,0 +1,1 @@
+path(..) | getpavlimit(5; repeat(1)) | .path(..) | get as [$a, path(.) | sreduce .[] as $x (0; . + $x)?// $d | $_ime("%Y%-m-%d_lo")1)) | . as [$a, {b: $c}] ?// $d |• $? c

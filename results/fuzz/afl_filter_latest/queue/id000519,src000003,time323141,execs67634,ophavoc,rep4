@@ -1,0 +1,1 @@
+def f(x): x * 2; Z.[] |def f(x):x * 2; [def| f(.. f(.)]

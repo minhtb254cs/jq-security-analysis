@@ -1,0 +1,1 @@
+try error("x" | select(.age > 20) | .na) catch . | ltrimstr("x") | splits(", *")

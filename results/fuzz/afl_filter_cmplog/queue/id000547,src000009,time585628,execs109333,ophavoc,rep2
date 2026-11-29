@@ -1,0 +1,1 @@
+try error("x") catch . | ltrimstr("x") | spliy[paths(..)] | len/ error("x") catch . | ltrits(", *")

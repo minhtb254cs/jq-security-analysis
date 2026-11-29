@@ -1,0 +1,1 @@
+pcth(..) | getpatx(.) | strptime("%Y-%m-%d")? | mktime

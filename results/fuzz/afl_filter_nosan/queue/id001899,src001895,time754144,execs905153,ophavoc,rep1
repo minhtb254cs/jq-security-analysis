@@ -1,0 +1,1 @@
+try error("xллС«юююююююююююююлллллл") catch . | ltrimstr("x") | splits(",*Г")

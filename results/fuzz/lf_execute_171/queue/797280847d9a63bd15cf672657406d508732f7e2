@@ -1,0 +1,1 @@
+path(..) | getpavlimit(5; repeat(1)) | .path(..) | get as [$a, path(.) | strptim{b:")? c

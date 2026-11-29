@@ -1,0 +1,1 @@
+der[.[] | f(.x): x  [.[] | f(.x): x join([lengthf(.) f(.x): x  [.[] | f(.x.[.])]

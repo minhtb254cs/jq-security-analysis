@@ -1,0 +1,1 @@
+[.[] | nrs] | add / length | floor, sqrt, pow(.;2), log,nificand?, (. as $n | [lrange($n))]) , tostring | lttr("1") | tonumber? , ([splits("")] | combinations | join(""))?

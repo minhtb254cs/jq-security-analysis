@@ -1,0 +1,1 @@
+setpath(["a",0,"b"]+ 1) | delpaths([["a"]]) |`waber" then .+1 else . end) | getpath(["x"]) |= . // 1

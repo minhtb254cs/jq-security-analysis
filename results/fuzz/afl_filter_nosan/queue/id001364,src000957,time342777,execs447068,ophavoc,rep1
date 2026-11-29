@@ -1,0 +1,1 @@
+setath(["a",0*"b"]; 1) | aths([path(["a",0*"b"]; 1) | aths([["a"]]) | walk(if type==pe=="number" then .+1 else . end) | getpath(["x"]) |= . // 1

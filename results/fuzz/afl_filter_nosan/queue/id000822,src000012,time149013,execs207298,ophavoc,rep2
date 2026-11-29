@@ -1,0 +1,1 @@
+limit(4; repeat(1)) | . as [$a, { [$a, {b: $c}] | $__loc__

@@ -1,0 +1,645 @@
+scan-build: Using '/usr/lib/llvm-18/bin/clang' for static analysis
+  CC       builtin.lo
+  CC       compile.lo
+  CC       bytecode.lo
+  CC       execute.lo
+  CC       jv_parse.lo
+  CC       jv.lo
+  CC       jv_print.lo
+  CC       jv_dtoa.lo
+  CC       jv_aux.lo
+  CC       jv_unicode.lo
+  CC       jv_file.lo
+execute.c:784:22:compile.c: warning: In file included from builtin.c373:cast from 'cfunction_ptr' (aka 'void (*)()') to 'func_1' (aka 'jv (*)(struct jq_state *, jv)') converts to incompatible function type [-Wcast-function-type-mismatch]
+:4:
+In file included from 7  784/usr/include/x86_64-linux-gnu/sys/time.h:  |  :21warning: variable 'nrefs' set but not used [-Wunused-but-set-variable]  :
+
+ /usr/include/features.h:373 |  196:3:   c warning: inas"_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE" [-W#warnings]te 
+   1196n: | r #et fowspar  =ni= (n (g0fu ";nc_B
+      _1SD|       ^)f_S
+unOUctRCioE an->d fp_trSV)(IDjq_S, OUinRC[0E ar]e );de bprreecatead,k us;
+e       | _D                     ^~~~~~~~~~~~~~~~~~~~~~EF
+execute.cAU:LT785:_S22OU: RCwarning: E"cast from 'cfunction_ptr' (aka 'void (*)()') to 'func_2' (aka 'jv (*)(struct jq_state *, jv, jv)') converts to incompatible function type [-Wcast-function-type-mismatch]
+      | 
+  ^
+  785 |       case 2: top = ((func_2)function->fptr)(jq, in[0], in[1]); break;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~
+execute.c:786:22: warning: cast from 'cfunction_ptr' (aka 'void (*)()') to 'func_3' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  786 |       case 3: top = ((func_3)function->fptr)(jq, in[0], in[1], in[builtin.c:2]1190:);3: b warning: remisleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+ak 1190;
+ |         c|                      ^~~~~~~~~~~~~~~~~~~~~~o
+nsexecute.ct:787 c:ha22:r  warning: *cast from 'cfunction_ptr' (aka 'void (*)()') to 'func_4' (aka 'jv (*)(struct jq_state *, jv, jv, jv, jv)') converts to incompatible function type [-Wcast-function-type-mismatch]
+f  mt787 |    =   j v_ cstasrein g_4v: altoue(p b);= 
+((f      un|   ^c_
+4)builtin.c:fu1188nc:ti3:o note: n-previous statement is here
+>f 1188p |  tr i)f ((!jjvq,2t im(an[,0] &,tm i))n[
+      1]|   ^,
+In file included from  ibuiltin.c:n1243[2:
+./libm.h],:2 i:n1:[3 warning: ]cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch])
+    ; 2 | brLIeakBM;
+_D      |                      ^~~~~~~~~~~~~~~~~~~~~~D(
+acexecute.c:os788:)22:
+       warning: | ^~~~~~~~~~~~~cast from 'cfunction_ptr' (aka 'void (*)()') to 'func_5' (aka 'jv (*)(struct jq_state *, jv, jv, jv, jv, jv)') converts to incompatible function type [-Wcast-function-type-mismatch]
+
+  788builtin.c: |  1235: 4:   note:   expanded from macro 'LIBM_DD'
+ca 1235se |   5 {: (tocfp un= c(ti(onf_puntrc_1 warning)5)f generatedf_un.
+ #ct# ionanm-e>, fp"_t"r #)(njqam,e, i 1n[},0]
+      , | i   ^~~~~~~~~~~~~~~~~~~~~~~~~
+n[In file included from builtin.c1]:,1243:
+ i./libm.h:n[72]:, 1:i nwarning: [3cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]],
+ i    n7 | [4L]I);BM b_reDaDk(a;co
+      sh|                      ^~~~~~~~~~~~~~~~~~~~~~)
+
+      | ^~~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:12:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   12 | LIBM_DD(asin)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:17:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   17 | LIBM_DD(asinh)
+      | ^~~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:22:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   22 | LIBM_DD(atan)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c5 warning:1243s generated:
+./libm.h.
+:27:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   27 | LIBM_DD(atanh)
+      | ^~~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:32:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   32 | LIBM_DD(cbrt)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:37:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   37 | LIBM_DD(cos)
+      | ^~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:42:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   42 | LIBM_DD(cosh)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:47:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   47 | LIBM_DD(exp2)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:52:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   52 | LIBM_DD(exp)
+      | ^~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:57:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   57 | LIBM_DD(floor)
+      | ^~~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:62:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   62 | LIBM_DD(j0)
+      | ^~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:67:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   67 | LIBM_DD(j1)
+      | ^~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:72:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   72 | LIBM_DD(log10)
+      | ^~~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:77:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   77 | LIBM_DD(log2)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:82:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   82 | LIBM_DD(log)
+      | ^~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:87:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   87 | LIBM_DD(sin)
+      | ^~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:92:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   92 | LIBM_DD(sinh)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:97:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+   97 | LIBM_DD(sqrt)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:102:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  102 | LIBM_DD(tan)
+      | ^~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:107:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  107 | LIBM_DD(tanh)
+      | ^~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:112:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  112 | LIBM_DD(tgamma)
+      | ^~~~~~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:117:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  117 | LIBM_DD(y0)
+      | ^~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:122:1: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  122 | LIBM_DD(y1)
+      | ^~~~~~~~~~~
+builtin.c:1235:4: note: expanded from macro 'LIBM_DD'
+ 1235 |   {(cfunction_ptr)f_ ## name, "_" #name, 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:127:1: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  127 | LIBM_DDD(pow)
+      | ^~~~~~~~~~~~~
+builtin.c:1239:4: note: expanded from macro 'LIBM_DDD'
+ 1239 |   {(cfunction_ptr)f_ ## name, "_" #name, 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:138:1: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  138 | LIBM_DDD(atan2)
+      | ^~~~~~~~~~~~~~~
+builtin.c:1239:4: note: expanded from macro 'LIBM_DDD'
+ 1239 |   {(cfunction_ptr)f_ ## name, "_" #name, 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:143:1: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  143 | LIBM_DDD(hypot)
+      | ^~~~~~~~~~~~~~~
+builtin.c:1239:4: note: expanded from macro 'LIBM_DDD'
+ 1239 |   {(cfunction_ptr)f_ ## name, "_" #name, 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from builtin.c:1243:
+./libm.h:148:1: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+  148 | LIBM_DDD(remainder)
+      | ^~~~~~~~~~~~~~~~~~~
+builtin.c:1239:4: note: expanded from macro 'LIBM_DDD'
+ 1239 |   {(cfunction_ptr)f_ ## name, "_" #name, 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1244:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1244 |   {(cfunction_ptr)f_plus, "_plus", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~
+builtin.c:1245:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1245 |   {(cfunction_ptr)f_negate, "_negate", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1246:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1246 |   {(cfunction_ptr)f_minus, "_minus", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1247:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1247 |   {(cfunction_ptr)f_multiply, "_multiply", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1248:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1248 |   {(cfunction_ptr)f_divide, "_divide", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1249:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1249 |   {(cfunction_ptr)f_mod, "_mod", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~
+builtin.c:1250:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1250 |   {(cfunction_ptr)f_dump, "tojson", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~
+builtin.c:1251:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1251 |   {(cfunction_ptr)f_json_parse, "fromjson", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1252:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1252 |   {(cfunction_ptr)f_tonumber, "tonumber", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1253:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1253 |   {(cfunction_ptr)f_tostring, "tostring", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1254:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1254 |   {(cfunction_ptr)f_keys, "keys", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~
+builtin.c:1255:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1255 |   {(cfunction_ptr)f_keys_unsorted, "keys_unsorted", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1256:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1256 |   {(cfunction_ptr)f_startswith, "startswith", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1257:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1257 |   {(cfunction_ptr)f_endswith, "endswith", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1258:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1258 |   {(cfunction_ptr)f_ltrimstr, "ltrimstr", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1259:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1259 |   {(cfunction_ptr)f_rtrimstr, "rtrimstr", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1260:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1260 |   {(cfunction_ptr)f_string_split, "split", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1261:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1261 |   {(cfunction_ptr)f_string_explode, "explode", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1262:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1262 |   {(cfunction_ptr)f_string_implode, "implode", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1263:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1263 |   {(cfunction_ptr)f_string_indexes, "_strindices", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1264:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1264 |   {(cfunction_ptr)f_setpath, "setpath", 3}, // FIXME typechecking
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1265:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1265 |   {(cfunction_ptr)f_getpath, "getpath", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1266:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1266 |   {(cfunction_ptr)f_delpaths, "delpaths", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1267:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1267 |   {(cfunction_ptr)f_has, "has", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~
+builtin.c:1268:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1268 |   {(cfunction_ptr)f_equal, "_equal", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1269:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1269 |   {(cfunction_ptr)f_notequal, "_notequal", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1270:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1270 |   {(cfunction_ptr)f_less, "_less", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~
+builtin.c:1271:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1271 |   {(cfunction_ptr)f_greater, "_greater", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1272:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1272 |   {(cfunction_ptr)f_lesseq, "_lesseq", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1273:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1273 |   {(cfunction_ptr)f_greatereq, "_greatereq", 3},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1274:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1274 |   {(cfunction_ptr)f_contains, "contains", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1275:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1275 |   {(cfunction_ptr)f_length, "length", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1276:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1276 |   {(cfunction_ptr)f_type, "type", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~
+builtin.c:1277:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1277 |   {(cfunction_ptr)f_isinfinite, "isinfinite", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1278:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1278 |   {(cfunction_ptr)f_isnan, "isnan", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1279:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1279 |   {(cfunction_ptr)f_isnormal, "isnormal", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1280:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1280 |   {(cfunction_ptr)f_infinite, "infinite", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1281:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1281 |   {(cfunction_ptr)f_nan, "nan", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~
+builtin.c:1282:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1282 |   {(cfunction_ptr)f_sort, "sort", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~
+builtin.c:1283:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1283 |   {(cfunction_ptr)f_sort_by_impl, "_sort_by_impl", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1284:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1284 |   {(cfunction_ptr)f_group_by_impl, "_group_by_impl", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1285:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1285 |   {(cfunction_ptr)f_min, "min", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~
+builtin.c:1286:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1286 |   {(cfunction_ptr)f_max, "max", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~
+builtin.c:1287:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1287 |   {(cfunction_ptr)f_min_by_impl, "_min_by_impl", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1288:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1288 |   {(cfunction_ptr)f_max_by_impl, "_max_by_impl", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1289:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1289 |   {(cfunction_ptr)f_error, "error", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1290:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1290 |   {(cfunction_ptr)f_locfile.c:17:3: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   17 |   memcpy((char*)l->data,data,length);
+fo      |   ^~~~~~
+1 warning generated.
+rmat, "format", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1291:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1291 |   {(cfunction_ptr)f_env, "env", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~
+builtin.c:1292:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1292 |   {(cfunction_ptr)f_get_search_list, "get_search_list", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1293:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1293 |   {(cfunction_ptr)f_get_prog_origin, "get_prog_origin", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1294:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1294 |   {(cfunction_ptr)f_get_jq_origin, "get_jq_origin", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1295:4: warning: cast from 'jv (*)(jq_state *, jv, jv, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1295 |   {(cfunction_ptr)f_match, "_match_impl", 4},
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1296:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1296 |   {(cfunction_ptr)f_modulemeta, "modulemeta", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1297:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1297 |   {(cfunction_ptr)f_input, "_input", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1298:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1298 |   {(cfunction_ptr)f_debug, "debug", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1299:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1299 |   {(cfunction_ptr)f_stderr, "stderr", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1300:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1300 |   {(cfunction_ptr)f_strptime, "strptime", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1301:4: warning: cast from 'jv (*)(jq_state *, jv, jv)' (aka 'jv (*)(struct jq_state *, jv, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1301 |   {(cfunction_ptr)f_strftime, "strftime", 2},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1302:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1302 |   {(cfunction_ptr)f_mktime, "mktime", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1303:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1303 |   {(cfunction_ptr)f_gmtime, "gmtime", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1304:4: warning: cast from 'jv (*)(jq_state *, jv)' (aka 'jv (*)(struct jq_state *, jv)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1304 |   {(cfunction_ptr)f_now, "now", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~
+builtin.c:1305:4: warning: cast from 'jv (*)(jq_state *)' (aka 'jv (*)(struct jq_state *)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1305 |   {(cfunction_ptr)f_current_filename, "input_filename", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builtin.c:1306:4: warning: cast from 'jv (*)(jq_state *)' (aka 'jv (*)(struct jq_state *)') to 'cfunction_ptr' (aka 'void (*)()') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1306 |   {(cfunction_ptr)f_current_line, "input_line_number", 1},
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+94 warnings generated.
+jv_print.c:118:9: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  118 |         sprintf(buf, "\\u%04x", c);
+      |         ^~~~~~~
+jv_print.c:121:9: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  121 |         sprintf(buf, "\\u%04x\\u%04x",
+      |         ^~~~~~~
+jv_print.c:338:3: warning: Call to function 'strncpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'strncpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  338 |   strncpy(outbuf, p, bufsize);
+      |   ^~~~~~~
+3 warnings generated.
+In file included from execute.c:9:
+./exec_stack.h:87:3: warning: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   87 |   memmove(new_mem_start + (new_mem_length - old_mem_length),
+      |   ^~~~~~~
+execute.c:882:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  882 |     fprintf(stderr, "jq: error: out of memory\n");
+      |     ^~~~~~~
+execute.c:916:3: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  916 |   fprintf((FILE *)data, "%s\n", jv_string_value(msg));
+      |   ^~~~~~~
+3 warnings generated.
+jv_dtoa.c:631:4: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  631 |                         Bcopy(b1, b);
+      |                         ^~~~~~~~~~~~
+jv_dtoa.c:585:20: note: expanded from macro 'Bcopy'
+  585 | #define Bcopy(x,y) memcpy((char *)&x->sign, (char *)&y->sign, \
+      |                    ^~~~~~
+jv_dtoa.c:1073:9: warning: Out of bound access to memory preceding the field 'x' [alpha.security.ArrayBoundV2]
+ 1073 |         while(!*--xc)
+      |                ^~~~~
+jv_dtoa.c:2009:6: warning: Out of bound access to memory preceding the field 'x' [alpha.security.ArrayBoundV2]
+ 2009 |         q = *bxe / (*sxe + 1);  /* ensure q <= true quotient */
+      |             ^~~~
+jv_dtoa.c:2819:3: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 2819 |                 Bcopy(bd, bd0);
+      |                 ^~~~~~~~~~~~~~
+jv_dtoa.c:585:20: note: expanded from macro 'Bcopy'
+  585 | #define Bcopy(x,y) memcpy((char *)&x->sign, (char *)&y->sign, \
+      |                    ^~~~~~
+jv_dtoa.c:3639:51: warning: Right shift by '32' overflows the capacity of 'ULong' [core.BitwiseShift]
+ 3639 |                 x = i > 32  ? word0(&u) << (64 - i) | word1(&u) >> (i - 32)
+      |                                                       ~~~~~~~~~~^~~~~~~~~~~
+jv_dtoa.c:3822:13: warning: Out of bound access to memory after the end of the region [alpha.security.ArrayBoundV2]
+ 3822 |                                                 while(*--s == '0');
+      |                                                       ^~~~
+jv_dtoa.c:4005:4: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 4005 |                         Bcopy(mhi, mlo);
+      |                         ^~~~~~~~~~~~~~~
+jv_dtoa.c:585:20: note: expanded from macro 'Bcopy'
+  585 | #define Bcopy(x,y) memcpy((char *)&x->sign, (char *)&y->sign, \
+      |                    ^~~~~~
+7 warnings generated.
+  CC       jv_alloc.lo
+  CC       jq_test.lo
+  CC       util.lo
+builtin.c:1009:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1009 |   fprintf(stderr, "\n");
+      |   ^~~~~~~
+builtin.c:1062:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1062 |   memset(&tm, 0, sizeof(tm));
+      |   ^~~~~~
+builtin.c:1102:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1102 |   memset(tm, 0, sizeof(*tm));
+      |   ^~~~~~
+builtin.c:1148:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1148 |   memset(&tm, 0, sizeof(tm));
+      |   ^~~~~~
+4 warnings generated.
+  CC       linker.lo
+  CC       parser.lo
+parser.c:2086:9: warning: variable 'yynerrs' set but not used [-Wunused-but-set-variable]
+ 2086 |     int yynerrs;
+      |         ^
+1 warning generated.
+jv_alloc.c:40:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   40 |   fprintf(stderr, "error: cannot allocate memory\n");
+      |   ^~~~~~~
+1 warning generated.
+  CC       lexer.lo
+jq_test.c:50:5: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   50 |     snprintf(err_data->buf, sizeof(err_data->buf), "%s", jv_string_value(e));
+      |     ^~~~~~~~
+1 warning generated.
+  GEN      version.h
+  CC       main.o
+util.c:153:3: warning: Potential leak of memory pointed to by 'buf' [unix.Malloc]
+  153 |   jv_free(path);
+      |   ^~~~~~~
+util.c:202:3: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  202 |   fprintf((FILE *)data, "jq: error: Could not open file %s: %s\n", fname, strerror(errno));
+      |   ^~~~~~~
+util.c:212:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  212 |   memset(new_state, 0, sizeof(*new_state));
+      |   ^~~~~~
+util.c:278:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  278 |       fprintf(stderr,"Input error: %s\n", strerror(errno));
+      |       ^~~~~~~
+util.c:312:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  312 |     memset(state->buf, 0, sizeof(state->buf));
+      |     ^~~~~~
+5 warnings generated.
+compile.c:378:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  378 |     strcpy(matchname,libname);
+      |     ^~~~~~
+compile.c:379:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  379 |     strcpy(matchname+matchlen, "::");
+      |     ^~~~~~
+compile.c:387:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  387 |     strcpy(tname, matchname);
+      |     ^~~~~~
+compile.c:388:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  388 |     strcpy(tname+matchlen, curr->symbol);
+      |     ^~~~~~
+4 warnings generated.
+jv.c:457:30: warning: Although the value stored to 'cstart' is used in the enclosing expression, the value is never actually read from 'cstart' [deadcode.DeadStores]
+  457 |   while ((i = jvp_utf8_next((cstart = i), end, &c))) {
+      |                              ^        ~
+jv.c:476:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  476 |     memcpy(s->data, data, length);
+      |     ^~~~~~
+jv.c:485:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  485 |   memset(s->data, 0, length);
+      |   ^~~~~~
+jv.c:515:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  515 |     memcpy(s->data + currlen, data, len);
+      |     ^~~~~~
+jv.c:525:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  525 |     memcpy(news->data, s->data, currlen);
+      |     ^~~~~~
+jv.c:526:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  526 |     memcpy(news->data + currlen, data, len);
+      |     ^~~~~~
+jv.c:823:13: warning: Call to function 'vsnprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'vsnprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  823 |     int n = vsnprintf(buf, size, fmt, ap2);
+      |             ^~~~~~~~~
+jv.c:1010:3: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1010 |   memcpy(new_buckets, old_buckets, sizeof(int) * jvp_object_size(new_object)*2);
+      |   ^~~~~~
+8 warnings generated.
+main.c:41:13: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   41 |   int ret = fprintf(f,
+      |             ^~~~~~~
+main.c:71:3: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   71 |   fprintf(stderr, "Use %s --help for help with command-line options,\n", progname);
+      |   ^~~~~~~
+main.c:72:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   72 |   fprintf(stderr, "or see the jq manpage, or online docs  at https://stedolan.github.io/jq\n");
+      |   ^~~~~~~
+main.c:149:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  149 |       fprintf(stderr, "jq: error (at %s): %s\n",
+      |       ^~~~~~~
+main.c:153:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  153 |       fprintf(stderr, "jq: error (at %s) (not a string): %s\n",
+      |       ^~~~~~~
+main.c:167:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  167 |   fprintf(stderr, "\n");
+      |   ^~~~~~~
+main.c:237:11: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  237 |           fprintf(stderr, "-L takes a parameter: (e.g. -L /search/path or -L/search/path)\n");
+      |           ^~~~~~~
+main.c:301:11: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  301 |           fprintf(stderr, "%s: --indent takes one parameter\n", progname);
+      |           ^~~~~~~
+main.c:307:11: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  307 |           fprintf(stderr, "%s: --indent takes a number between -1 and 7\n", progname);
+      |           ^~~~~~~
+main.c:333:11: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  333 |           fprintf(stderr, "%s: --arg takes two parameters (e.g. --arg varname value)\n", progname);
+      |           ^~~~~~~
+main.c:345:11: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  345 |           fprintf(stderr, "%s: --argjson takes two parameters (e.g. --argjson varname text)\n", progname);
+      |           ^~~~~~~
+main.c:350:11: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  350 |           fprintf(stderr, "%s: invalid JSON text passed to --argjson\n", progname);
+      |           ^~~~~~~
+main.c:368:11: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  368 |           fprintf(stderr, "%s: --%s takes two parameters (e.g. --%s varname filename)\n", progname, which, which);
+      |           ^~~~~~~
+main.c:376:11: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  376 |           fprintf(stderr, "%s: Bad JSON in --%s %s %s: %s\n", progname, which,
+      |           ^~~~~~~
+main.c:420:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  420 |         fprintf(stderr, "%s: Unknown option %s\n", progname, argv[i]);
+      |         ^~~~~~~
+main.c:449:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  449 |     fprintf(stderr, "Error: out of memory\n");
+      |     ^~~~~~~
+main.c:483:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  483 |       fprintf(stderr, "%s: %s\n", progname, jv_string_value(data));
+      |       ^~~~~~~
+main.c:539:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  539 |         fprintf(stderr, "parse error: %s\n", jv_string_value(msg));
+      |         ^~~~~~~
+main.c:543:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  543 |       fprintf(stderr, "ignoring parse error: %s\n", jv_string_value(msg));
+      |       ^~~~~~~
+main.c:554:5: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  554 |     fprintf(stderr,"Error: writing output failed: %s\n", strerror(errno));
+      |     ^~~~~~~
+20 warnings generated.
+  CCLD     libjq.la
+  CCLD     jq
+scan-build: Analysis run complete.
+scan-build: 57 bugs found.
+scan-build: Run 'scan-view /work/results/static/jq-1.5/scan-build/2026-11-28-054210-381242-1' to examine bug reports.

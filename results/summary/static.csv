@@ -1,0 +1,6 @@
+version,loc,cppcheck_warnings,clang_sa_bugs,flawfinder_hits,semgrep_findings
+jq-1.5,13931,13,57,79,0
+jq-1.6,14579,12,69,90,0
+jq-1.7,16764,12,105,100,0
+jq-1.7.1,16736,11,98,95,0
+jq-1.8.2,17623,9,104,99,0

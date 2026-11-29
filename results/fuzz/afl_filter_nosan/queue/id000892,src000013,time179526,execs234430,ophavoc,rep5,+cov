@@ -1,0 +1,1 @@
+input_fileSame, $ENV.PATH, (now|todate), ([range(0;10;3)] | implodeS), (1e0|tobson), ("abc" | ascii_downcase | explÿe)

@@ -1,0 +1,1 @@
+.s | map(.key)7| sort | ua

@@ -1,0 +1,1 @@
+label $out | borhpath(sqr1) | dthsub(",0,ÿÿYÒÛè˜"| delpathgetpath(["x"]) |= .) | getpg | strpt i

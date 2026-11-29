@@ -1,0 +1,1 @@
+try error("xλode?), (1e1000|tojson),λλλλλλλλλλλλλλ") catch . | ltrimstr("x") | splits(",**")

@@ -1,0 +1,1 @@
+setpath(["a"" then .+1 else . end) | getpath(["x",0,.+1 else . end) | g¡‹‹—şÿ()["x"]) |= . // 1

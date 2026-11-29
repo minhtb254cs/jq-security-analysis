@@ -1,0 +1,48 @@
+Violated property:
+  NOT CHECKED  [main.arithmetic-overflow.1]    line 26  arithmetic overflow on mul
+  PASSED       [main.array-bounds-violated.1]  line 28  array bounds violated: array `buf' lower bound
+  PASSED       [main.array-bounds-violated.2]  line 28  array bounds violated: array `buf' upper bound
+  NOT CHECKED  [main.arithmetic-overflow.2]    line 28  arithmetic overflow on add
+  NOT CHECKED  [main.array-bounds-violated.3]  line 32  array bounds violated: array `buf' lower bound
+
+  PASSED       [main.arithmetic-overflow.1]    line 24  arithmetic overflow on sub
+  PASSED       [main.arithmetic-overflow.2]    line 24  arithmetic overflow on mul
+  PASSED       [main.array-bounds-violated.1]  line 28  array bounds violated: array `buf' lower bound
+  PASSED       [main.array-bounds-violated.2]  line 28  array bounds violated: array `buf' upper bound
+  PASSED       [main.arithmetic-overflow.3]    line 28  arithmetic overflow on add
+  PASSED       [main.array-bounds-violated.3]  line 32  array bounds violated: array `buf' lower bound
+
+Violated property:
+  arithmetic overflow on add
+  FAILED       [jvp_array_write_len.arithmetic-overflow.1]  line 15  arithmetic overflow on add
+VERIFICATION FAILED
+
+  PASSED       [jvp_array_write_len.arithmetic-overflow.1]  line 13  arithmetic overflow on shl
+  PASSED       [jvp_array_write_len.arithmetic-overflow.2]  line 13  arithmetic overflow on neg
+  PASSED       [jvp_array_write_len.arithmetic-overflow.3]  line 15  arithmetic overflow on add
+VERIFICATION SUCCESSFUL
+
+Violated property:
+  NOT CHECKED  [main.arithmetic-overflow.1]    line 26  arithmetic overflow on mul
+  PASSED       [main.array-bounds-violated.1]  line 28  array bounds violated: array `buf' lower bound
+  PASSED       [main.array-bounds-violated.2]  line 28  array bounds violated: array `buf' upper bound
+  NOT CHECKED  [main.arithmetic-overflow.2]    line 28  arithmetic overflow on add
+  NOT CHECKED  [main.array-bounds-violated.3]  line 32  array bounds violated: array `buf' lower bound
+
+  PASSED       [main.arithmetic-overflow.1]    line 24  arithmetic overflow on sub
+  PASSED       [main.arithmetic-overflow.2]    line 24  arithmetic overflow on mul
+  PASSED       [main.array-bounds-violated.1]  line 28  array bounds violated: array `buf' lower bound
+  PASSED       [main.array-bounds-violated.2]  line 28  array bounds violated: array `buf' upper bound
+  PASSED       [main.arithmetic-overflow.3]    line 28  arithmetic overflow on add
+  PASSED       [main.array-bounds-violated.3]  line 32  array bounds violated: array `buf' lower bound
+
+Violated property:
+  arithmetic overflow on add
+  FAILED       [jvp_array_write_len.arithmetic-overflow.1]  line 15  arithmetic overflow on add
+VERIFICATION FAILED
+
+  PASSED       [jvp_array_write_len.arithmetic-overflow.1]  line 13  arithmetic overflow on shl
+  PASSED       [jvp_array_write_len.arithmetic-overflow.2]  line 13  arithmetic overflow on neg
+  PASSED       [jvp_array_write_len.arithmetic-overflow.3]  line 15  arithmetic overflow on add
+VERIFICATION SUCCESSFUL
+

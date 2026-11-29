@@ -1,0 +1,1 @@
+setpath(["a",0,"b"]; 1) | delpaths([["a"]]) | watpath(["a",0,"b"]; 1) | delplk(if type=="number" then .+1 else . end) | getpath(["x"tonumber]) |= . // 1

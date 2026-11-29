@@ -1,0 +1,1 @@
+"\(.a) is \(.) is \plodetostring¡" | tJYt("^[a-z]+"; "x")

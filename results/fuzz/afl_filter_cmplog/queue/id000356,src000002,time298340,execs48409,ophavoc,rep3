@@ -1,0 +1,2 @@
+reduce .[] as $x (0; . + $x)reduce .[] as $x (0d .
++ $x)

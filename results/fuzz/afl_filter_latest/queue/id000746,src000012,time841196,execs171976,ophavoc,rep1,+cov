@@ -1,0 +1,1 @@
+limit(5; repeat(1)) | . as [$a, {b: $c}] ?//[$a, {b: $c}] ?// $d | $__l $d | $__loc__

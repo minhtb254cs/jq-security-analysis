@@ -1,0 +1,1 @@
+setpath(["a",0,"b"]; 1) | delpaths([["a"]]) | wape=="number" then .+1 el end) | getpath(["x"]) |= . // 1

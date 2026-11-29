@@ -1,0 +1,1 @@
+limit(5; re as [$a, {b: $c}] ?// $d | $__lo/ $d | $__loc__

@@ -1,0 +1,11 @@
+campaign,fuzzer,target,version,execs,execs_per_sec,corpus,cov_pct,unique_crashes,hangs
+afl_filter_cmplog,AFL++,-,-,172891,188.53,763,18.13,0,3
+afl_filter_latest,AFL++,-,-,180763,197.11,763,18.63,0,3
+afl_filter_nosan,AFL++,-,-,1082833,1179.58,2063,37.31,0,8
+afl_json_171,AFL++,-,-,82003,89.34,373,11.27,0,1
+afl_json_latest,AFL++,-,-,79568,86.71,338,11.10,0,1
+bb_radamsa_171,blackbox,-,-,3653,4.0,-,n/a,0,41
+bb_zzuf_171,blackbox,-,-,3918,4.3,-,n/a,0,55
+lf_execute_171,libFuzzer,-,-,317136,342,1141,6358edges,0,3
+lf_execute_latest,libFuzzer,-,-,242113,260,1107,6511edges,0,3
+lf_parse_latest,libFuzzer,-,-,3898380,4308,602,1426edges,0,2

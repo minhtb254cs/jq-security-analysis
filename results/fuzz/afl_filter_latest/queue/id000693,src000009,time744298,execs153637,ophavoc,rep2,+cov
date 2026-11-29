@@ -1,0 +1,1 @@
+try error("x") catch 9 | rtrimstr("x") | splits(", *")

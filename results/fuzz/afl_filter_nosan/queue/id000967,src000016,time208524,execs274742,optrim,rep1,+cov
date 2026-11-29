@@ -1,0 +1,1 @@
+[.[] | numbers] | add / length |sqrt, pow(.;2), log, significand?, (. as $n | [limit(3; range($n))]) , tostring | ltrimstr("1") | tonumber? , ([splits("")] | combinations | join(""))?

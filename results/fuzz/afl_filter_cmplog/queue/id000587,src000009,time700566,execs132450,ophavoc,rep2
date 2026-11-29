@@ -1,0 +1,2 @@
+try error("x") catch . | ltrimstr("x")[paths(..)]  | splits(", 
+")

@@ -1,0 +1,1 @@
+try error("xллллллллллллллл$ENV") catch . | ltrimstr("x") | splits(",**")

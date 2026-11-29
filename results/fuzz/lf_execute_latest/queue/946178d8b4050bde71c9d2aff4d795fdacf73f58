@@ -1,0 +1,1 @@
+label $out | [reduce .S] a (0; . + $*anonx)eachts | strXXXXXXX i

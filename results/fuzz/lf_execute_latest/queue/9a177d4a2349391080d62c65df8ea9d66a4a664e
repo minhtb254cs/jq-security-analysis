@@ -1,0 +1,1 @@
+setpath(["a"" then .+1 else . end) | getpath(["x",0,"b"]; 1) | delpawalk(if typcatchumber" then .+1 else . end .+1 else . end) ƒ getpath(["x"]) |= . // 1

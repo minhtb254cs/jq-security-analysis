@@ -1,0 +1,107 @@
+Dictionary: 79 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2754772173
+INFO: Loaded 1 modules   (28147 inline 8-bit counters): 28147 [0x5f0998d46530, 0x5f0998d4d323), 
+INFO: Loaded 1 PC tables (28147 PCs): 28147 [0x5f0998d4d328,0x5f0998dbb258), 
+INFO: -fork=1: fuzzing in separate process(s)
+INFO: -fork=1: 17 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork1775323.dir
+#111: cov: 4134 ft: 9169 corp: 17 exec/s: 55 oom/timeout/crash: 0/0/0 time: 5s job: 1 dft_time: 0
+  NEW_FUNC: 0x5f0998b5b818 in jvp_string_copy_replace_bad /build/jq-1.7.1-libfuzzer/src/jv.c:1075
+  NEW_FUNC: 0x5f0998b61978 in jv_object_has /build/jq-1.7.1-libfuzzer/src/jv.c:1759
+  NEW_FUNC: 0x5f0998b9d2c8 in jvp_utf8_encode /build/jq-1.7.1-libfuzzer/src/jv_unicode.c:100
+  NEW_FUNC: 0x5f0998c063c8 in yyerror /build/jq-1.7.1-libfuzzer/src/parser.y:140
+#257: cov: 4281 ft: 13782 corp: 56 exec/s: 48 oom/timeout/crash: 0/0/0 time: 55s job: 2 dft_time: 0
+#551: cov: 4281 ft: 14049 corp: 79 exec/s: 12 oom/timeout/crash: 0/0/0 time: 85s job: 3 dft_time: 0
+#553: cov: 4291 ft: 14285 corp: 103 exec/s: 0 oom/timeout/crash: 0/0/0 time: 186s job: 4 dft_time: 0
+#703: cov: 4291 ft: 14285 corp: 103 exec/s: 21 oom/timeout/crash: 0/1/0 time: 206s job: 5 dft_time: 0
+#718: cov: 4296 ft: 14479 corp: 118 exec/s: 0 oom/timeout/crash: 0/1/0 time: 289s job: 6 dft_time: 0
+#1262: cov: 4296 ft: 14479 corp: 118 exec/s: 68 oom/timeout/crash: 0/2/0 time: 300s job: 7 dft_time: 0
+#1661: cov: 4297 ft: 15035 corp: 147 exec/s: 39 oom/timeout/crash: 0/2/0 time: 311s job: 8 dft_time: 0
+#1953: cov: 4299 ft: 15111 corp: 162 exec/s: 29 oom/timeout/crash: 0/2/0 time: 330s job: 9 dft_time: 0
+#3515: cov: 4299 ft: 15228 corp: 169 exec/s: 111 oom/timeout/crash: 0/2/0 time: 345s job: 10 dft_time: 0
+#5102: cov: 4301 ft: 15747 corp: 193 exec/s: 132 oom/timeout/crash: 0/2/0 time: 358s job: 11 dft_time: 0
+#8202: cov: 4304 ft: 16089 corp: 215 exec/s: 238 oom/timeout/crash: 0/2/0 time: 372s job: 12 dft_time: 0
+  NEW_FUNC: 0x5f0998b54f88 in jv_bool /build/jq-1.7.1-libfuzzer/src/jv.c:134
+  NEW_FUNC: 0x5f0998b56d88 in jvp_number_is_nan /build/jq-1.7.1-libfuzzer/src/jv.c:725
+  NEW_FUNC: 0x5f0998b56f58 in jvp_number_cmp /build/jq-1.7.1-libfuzzer/src/jv.c:737
+  NEW_FUNC: 0x5f0998b6cdf8 in jv_cmp /build/jq-1.7.1-libfuzzer/src/jv_aux.c:583
+  NEW_FUNC: 0x5f0998babfb8 in decNumberZero /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:3588
+  NEW_FUNC: 0x5f0998bc0b38 in decNumberCompare /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:856
+  NEW_FUNC: 0x5f0998bc0dc8 in decCompareOp /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6006
+  NEW_FUNC: 0x5f0998be2498 in decCompare /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6170
+  NEW_FUNC: 0x5f0998c1be68 in binop_less /build/jq-1.7.1-libfuzzer/src/builtin.c:456
+#9190: cov: 4372 ft: 16337 corp: 244 exec/s: 54 oom/timeout/crash: 0/2/0 time: 392s job: 13 dft_time: 0
+#12603: cov: 4373 ft: 16402 corp: 250 exec/s: 213 oom/timeout/crash: 0/2/0 time: 408s job: 14 dft_time: 0
+  NEW_FUNC: 0x5f0998b6f148 in jvp_strtod /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:2331
+  NEW_FUNC: 0x5f0998bad9e8 in decNumberToString /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:448
+  NEW_FUNC: 0x5f0998bada28 in decToString /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:3621
+  NEW_FUNC: 0x5f0998bb40b8 in decSetCoeff /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6890
+  NEW_FUNC: 0x5f0998bb6a38 in decFinalize /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:7275
+  NEW_FUNC: 0x5f0998bdfa98 in decCopyFit /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6844
+  NEW_FUNC: 0x5f0998bedf78 in decNumberReduce /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:2310
+  NEW_FUNC: 0x5f0998bee368 in decTrim /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6592
+  NEW_FUNC: 0x5f0998c06108 in tsd_dtoa_context_get /build/jq-1.7.1-libfuzzer/src/jv_dtoa_tsd.c:39
+  NEW_FUNC: 0x5f0998c06218 in jv_tsd_dtoa_ctx_init /build/jq-1.7.1-libfuzzer/src/jv_dtoa_tsd.c:31
+#15233: cov: 4526 ft: 16995 corp: 294 exec/s: 164 oom/timeout/crash: 0/2/0 time: 425s job: 15 dft_time: 0
+#20453: cov: 4528 ft: 17103 corp: 308 exec/s: 93 oom/timeout/crash: 0/2/0 time: 482s job: 16 dft_time: 0
+#24123: cov: 4545 ft: 17331 corp: 336 exec/s: 174 oom/timeout/crash: 0/3/0 time: 504s job: 17 dft_time: 0
+  NEW_FUNC: 0x5f0998b936c8 in make_error /build/jq-1.7.1-libfuzzer/src/jv_parse.c:755
+  NEW_FUNC: 0x5f0998ba9f18 in decContextSetStatus /build/jq-1.7.1-libfuzzer/src/decNumber/decContext.c:211
+  NEW_FUNC: 0x5f0998bf2a18 in decShiftToLeast /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6741
+  NEW_FUNC: 0x5f0998c16fa8 in gen_index_opt /build/jq-1.7.1-libfuzzer/src/parser.y:187
+  NEW_FUNC: 0x5f0998c1aef8 in binop_multiply /build/jq-1.7.1-libfuzzer/src/builtin.c:356
+#28596: cov: 4766 ft: 17738 corp: 363 exec/s: 178 oom/timeout/crash: 0/3/0 time: 530s job: 18 dft_time: 0
+#36858: cov: 4879 ft: 17980 corp: 377 exec/s: 413 oom/timeout/crash: 0/3/0 time: 552s job: 19 dft_time: 0
+  NEW_FUNC: 0x5f0998b54e78 in jv_kind_name /build/jq-1.7.1-libfuzzer/src/jv.c:102
+  NEW_FUNC: 0x5f0998b55dd8 in jv_number_get_literal /build/jq-1.7.1-libfuzzer/src/jv.c:655
+  NEW_FUNC: 0x5f0998b60618 in jv_string_append_buf /build/jq-1.7.1-libfuzzer/src/jv.c:1430
+  NEW_FUNC: 0x5f0998b96008 in unhex4 /build/jq-1.7.1-libfuzzer/src/jv_parse.c:431
+  NEW_FUNC: 0x5f0998b97128 in jv_dump_term /build/jq-1.7.1-libfuzzer/src/jv_print.c:191
+  NEW_FUNC: 0x5f0998b99d68 in jv_dump_string_trunc /build/jq-1.7.1-libfuzzer/src/jv_print.c:389
+  NEW_FUNC: 0x5f0998b9a1e8 in put_str /build/jq-1.7.1-libfuzzer/src/jv_print.c:101
+  NEW_FUNC: 0x5f0998b9a348 in jvp_dump_string /build/jq-1.7.1-libfuzzer/src/jv_print.c:116
+  NEW_FUNC: 0x5f0998c014a8 in decUnitCompare /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6234
+  NEW_FUNC: 0x5f0998c39888 in gen_error /build/jq-1.7.1-libfuzzer/src/compile.c:147
+#51986: cov: 5070 ft: 19135 corp: 436 exec/s: 720 oom/timeout/crash: 0/3/0 time: 575s job: 20 dft_time: 0
+#71832: cov: 5097 ft: 19620 corp: 493 exec/s: 902 oom/timeout/crash: 0/3/0 time: 598s job: 21 dft_time: 0
+  NEW_FUNC: 0x5f0998c1a928 in binop_minus /build/jq-1.7.1-libfuzzer/src/builtin.c:328
+  NEW_FUNC: 0x5f0998c1b858 in binop_mod /build/jq-1.7.1-libfuzzer/src/builtin.c:410
+  NEW_FUNC: 0x5f0998c1bec8 in binop_greater /build/jq-1.7.1-libfuzzer/src/builtin.c:460
+#92006: cov: 5220 ft: 20536 corp: 564 exec/s: 877 oom/timeout/crash: 0/3/0 time: 631s job: 22 dft_time: 0
+  NEW_FUNC: 0x5f0998b6eba8 in Bfree /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:553
+  NEW_FUNC: 0x5f0998b75988 in Balloc /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:532
+  NEW_FUNC: 0x5f0998b76068 in d2b /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:1187
+  NEW_FUNC: 0x5f0998b76ce8 in i2b /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:753
+  NEW_FUNC: 0x5f0998b76e98 in pow5mult /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:872
+  NEW_FUNC: 0x5f0998b773b8 in mult /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:765
+  NEW_FUNC: 0x5f0998b783e8 in lshift /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:907
+  NEW_FUNC: 0x5f0998b79108 in diff /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:993
+  NEW_FUNC: 0x5f0998b79f48 in cmp /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:963
+  NEW_FUNC: 0x5f0998b7a5c8 in sulp /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:2109
+  NEW_FUNC: 0x5f0998b7f1b8 in multadd /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:592
+  NEW_FUNC: 0x5f0998b81f28 in lo0bits /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:709
+  NEW_FUNC: 0x5f0998b821e8 in b2d /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:1121
+  NEW_FUNC: 0x5f0998bffb98 in decUnitAddSub /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6339
+  NEW_FUNC: 0x5f0998c024f8 in decApplyRound /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:7071
+  NEW_FUNC: 0x5f0998c045c8 in decSetOverflow /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:7348
+  NEW_FUNC: 0x5f0998c1b3e8 in binop_divide /build/jq-1.7.1-libfuzzer/src/builtin.c:394
+#119689: cov: 5835 ft: 22571 corp: 637 exec/s: 1153 oom/timeout/crash: 0/3/0 time: 657s job: 23 dft_time: 0
+  NEW_FUNC: 0x5f0998b75678 in match /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:1435
+  NEW_FUNC: 0x5f0998b7a908 in jvp_freedtoa /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:3438
+  NEW_FUNC: 0x5f0998b7abd8 in jvp_dtoa /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:3481
+  NEW_FUNC: 0x5f0998b7ec88 in rv_alloc /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:3404
+  NEW_FUNC: 0x5f0998b80c18 in jvp_dtoa_fmt /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:4215
+  NEW_FUNC: 0x5f0998bb3d78 in decBiStr /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:7667
+#145751: cov: 6074 ft: 24347 corp: 758 exec/s: 1042 oom/timeout/crash: 0/3/0 time: 684s job: 24 dft_time: 0
+  NEW_FUNC: 0x5f0998b7ee28 in dshift /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:1978
+  NEW_FUNC: 0x5f0998b7fa68 in quorem /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:1988
+#167332: cov: 6182 ft: 25055 corp: 833 exec/s: 830 oom/timeout/crash: 0/3/0 time: 712s job: 25 dft_time: 0
+#189416: cov: 6250 ft: 25653 corp: 889 exec/s: 817 oom/timeout/crash: 0/3/0 time: 748s job: 26 dft_time: 0
+  NEW_FUNC: 0x5f0998b7eaa8 in nrv_alloc /build/jq-1.7.1-libfuzzer/src/jv_dtoa.c:3420
+#200573: cov: 6308 ft: 26181 corp: 948 exec/s: 309 oom/timeout/crash: 0/3/0 time: 786s job: 27 dft_time: 0
+#214714: cov: 6310 ft: 26298 corp: 973 exec/s: 487 oom/timeout/crash: 0/3/0 time: 817s job: 28 dft_time: 0
+#250439: cov: 6314 ft: 26603 corp: 991 exec/s: 1190 oom/timeout/crash: 0/3/0 time: 848s job: 29 dft_time: 0
+#262796: cov: 6334 ft: 26930 corp: 1056 exec/s: 398 oom/timeout/crash: 0/3/0 time: 894s job: 30 dft_time: 0
+#317136: cov: 6358 ft: 27044 corp: 1084 exec/s: 1698 oom/timeout/crash: 0/3/0 time: 927s job: 31 dft_time: 0
+INFO: fuzzed for 927 seconds, wrapping up soon
+INFO: exiting: 0 time: 927s

@@ -1,0 +1,1 @@
+splits("a+"; "g") , sub("(?<x>a)"; "\(.x)"; "g") , [match("(a)(b)?"; "g").captures[].string] , @json , @html , @text , ltrimstr(1) , (tojson|fromjson) , infinite , (nan < 1) , (-1 % 0)?

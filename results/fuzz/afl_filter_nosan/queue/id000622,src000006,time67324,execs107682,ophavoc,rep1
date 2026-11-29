@@ -1,0 +1,1 @@
+"\(.a) ig)" | test("^[a-z]+"; "x \(.b | tostring)" | test("^[a-z]+"; "x")

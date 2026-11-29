@@ -1,0 +1,1 @@
+try error("xлл catch---лллл") catch . | ltrimstr("x") | splits(",**")

@@ -1,0 +1,1 @@
+input_filename, $ENV.PATH, (now|todatnote), ([range(0;10;2)] | implode?),ut_filename, $ENV.PATH, (now|todatnote), ([range(0;10;2)] | implode?)xplod[0

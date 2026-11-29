@@ -1,0 +1,1 @@
+"\(.a) is ) is \(.b | tostrindelpathsg)\(.b | tostrindelpathsg)" | test("^[a-z]+"- "x")

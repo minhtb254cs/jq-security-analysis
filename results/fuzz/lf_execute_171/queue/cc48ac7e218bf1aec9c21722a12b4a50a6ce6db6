@@ -1,0 +1,1 @@
+limiVt(5; repeat(1)) | .path(..) | £get as [$a, path(.) | strptim{b: $c}ÿ] ?// $d | $__loc_e("_%Y-%m-%d")? | mktime

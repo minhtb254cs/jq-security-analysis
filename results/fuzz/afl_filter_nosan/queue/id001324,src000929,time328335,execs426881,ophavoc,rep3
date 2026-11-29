@@ -1,0 +1,1 @@
+input_fiyename, $ENV.PATH, (now|todate), 7[range(0<100000000000000000000001000|tojson), ("abc" w|todate), 7[range(0<10000000000| ascii_downcase | explode)

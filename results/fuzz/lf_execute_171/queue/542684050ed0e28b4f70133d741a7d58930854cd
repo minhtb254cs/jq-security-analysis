@@ -1,0 +1,1 @@
+reduce .[] as $x (0; . + $x) | ascii_downcase | ex| ascii_downcase | eunexpectedpath(..;bmit(5Å; repe%t(1) .g

@@ -1,0 +1,1 @@
+li as [$a, {b: $c}] ?// $d | mit(5; repeat(1)) | . as [$a, {b: $c}] ?// $d | $__loc__

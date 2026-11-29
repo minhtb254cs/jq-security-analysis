@@ -1,0 +1,397 @@
+scan-build: Using '/usr/lib/llvm-18/bin/clang' for static analysis
+mkdir -p src
+  GEN      src/config_opts.inc
+  CC       src/builtin.lo
+  CC       src/compile.lo
+  CC       src/bytecode.lo
+  CC       src/execute.lo
+  CC       src/jq_test.lo
+  CC       src/jv_alloc.lo
+  CC       src/jv_aux.lo
+  CC       src/jv_file.lo
+  CC       src/jv_dtoa.lo
+  CC       src/jv.lo
+  CC       src/jv_parse.lo
+  CC       src/jv_print.lo
+src/jv_alloc.c:72:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   72 |     fprintf(stderr, "jq: error: cannot create thread specific key");
+      |     ^~~~~~~
+src/jv_alloc.c:76:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   76 |     fprintf(stderr, "jq: error: cannot set an exit handler");
+      |     ^~~~~~~
+src/jv_alloc.c:86:7: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   86 |       fprintf(stderr, "jq: error: cannot set thread specific data");
+      |       ^~~~~~~
+src/jv_alloc.c:101:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  101 |     fprintf(stderr, "jq: error: cannot allocate memory\n");
+      |     ^~~~~~~
+src/jv_alloc.c:118:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  118 |   fprintf(stderr, "jq: error: cannot allocate memory\n");
+      |   ^~~~~~~
+5 warnings generated.
+src/jv_print.c:86:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   86 |     memcpy(cb + 2, codes[ci], len);
+      |     ^~~~~~
+src/jv_print.c:197:9: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  197 |         snprintf(buf, sizeof(buf), "\\u%04x", c);
+      |         ^~~~~~~~
+src/jv_print.c:200:9: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  200 |         snprintf(buf, sizeof(buf), "\\u%04x\\u%04x",
+      |         ^~~~~~~~
+src/jv_print.c:430:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  430 |     memcpy(outbuf, str, l);
+      |     ^~~~~~
+src/jv_print.c:438:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  438 |     memcpy(outbuf, str, l);
+      |     ^~~~~~
+5 warnings generated.
+src/jq_test.c:29:9: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   29 |         fprintf(stderr, "--skip requires an argument\n");
+      |         ^~~~~~~
+src/jq_test.c:35:9: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   35 |         fprintf(stderr, "--take requires an argument\n");
+      |         ^~~~~~~
+src/jq_test.c:87:5: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   87 |     snprintf(err_data->buf, sizeof(err_data->buf), "%s", jv_string_value(e));
+      |     ^~~~~~~~
+src/jq_test.c:576:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  576 |     memset(&threads, 0, sizeof(threads));
+      |     ^~~~~~
+src/jq_test.c:577:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  577 |     memset(&data, 0, sizeof(data));
+      |     ^~~~~~
+5 warnings generated.
+src/builtin.c:1631:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1631 |   memset(&tm, 0, sizeof(tm));
+      |   ^~~~~~
+src/builtin.c:1678:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1678 |   memset(tm, 0, sizeof(*tm));
+      |   ^~~~~~
+src/builtin.c:1752:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1752 |   memset(&tm, 0, sizeof(tm));
+      |   ^~~~~~
+src/builtin.c:1787:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1787 |   memset(&tm, 0, sizeof(tm));
+      |   ^~~~~~
+4 warnings generated.
+src/jv_aux.c:128:11: warning: 2nd function call argument is an uninitialized value [core.CallAndMessage]
+  128 |       v = jv_array_slice(t, start, end);
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/jv_aux.c:137:11: warning: 2nd function call argument is an uninitialized value [core.CallAndMessage]
+  137 |       v = jv_string_slice(t, start, end);
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/jv_aux.c:198:18: warning: The right operand of '<=' is a garbage value [core.UndefinedBinaryOperatorResult]
+  198 |         assert(0 <= start && start <= end && end <= array_len);
+      |                  ^  ~~~~~
+/usr/include/assert.h:120:11: note: expanded from macro 'assert'
+  120 |       if (expr)                                                         \
+      |           ^~~~
+src/jv_aux.c:308:44: warning: 1st function call argument is an uninitialized value [core.CallAndMessage]
+  308 |           starts = jv_array_append(starts, jv_number(start));
+      |                                            ^~~~~~~~~~~~~~~~
+4 warnings generated.
+In file included from src/execute.c:9:
+src/exec_stack.h:91:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   91 |     fprintf(stderr, "jq: error: cannot allocate memory\n");
+      |     ^~~~~~~
+src/exec_stack.h:95:3: warning: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   95 |   memmove(new_mem_start + (new_mem_length - old_mem_length),
+      |   ^~~~~~~
+src/execute.c:915:21: warning: Passed-by-value struct argument contains uninitialized data (e.g., field: 'kind_flags') [core.CallAndMessage]
+  915 |       case 1: top = function->fptr.a1(jq, in[0]); break;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/execute.c:916:21: warning: Passed-by-value struct argument contains uninitialized data (e.g., field: 'kind_flags') [core.CallAndMessage]
+  916 |       case 2: top = function->fptr.a2(jq, in[0], in[1]); break;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/execute.c:917:21: warning: Passed-by-value struct argument contains uninitialized data (e.g., field: 'kind_flags') [core.CallAndMessage]
+  917 |       case 3: top = function->fptr.a3(jq, in[0], in[1], in[2]); break;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/execute.c:918:21: warning: Passed-by-value struct argument contains uninitialized data (e.g., field: 'kind_flags') [core.CallAndMessage]
+  918 |       case 4: top = function->fptr.a4(jq, in[0], in[1], in[2], in[3]); break;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/execute.c:1009:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1009 |     fprintf(stderr, "jq: error: out of memory\n");
+      |     ^~~~~~~
+src/execute.c:1050:3: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1050 |   fprintf((FILE *)data, "%s\n", jv_string_value(msg));
+      |   ^~~~~~~
+8 warnings generated.
+src/jv_dtoa.c:632:4: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  632 |                         Bcopy(b1, b);
+      |                         ^~~~~~~~~~~~
+src/jv_dtoa.c:586:20: note: expanded from macro 'Bcopy'
+  586 | #define Bcopy(x,y) memcpy((char *)&x->sign, (char *)&y->sign, \
+      |                    ^~~~~~
+src/jv_dtoa.c:1074:9: warning: Out of bound access to memory preceding the field 'x' [alpha.security.ArrayBoundV2]
+ 1074 |         while(!*--xc)
+      |                ^~~~~
+src/jv_dtoa.c:2011:6: warning: Out of bound access to memory preceding the field 'x' [alpha.security.ArrayBoundV2]
+ 2011 |         q = *bxe / (*sxe + 1);  /* ensure q <= true quotient */
+      |             ^~~~
+src/jv_dtoa.c:2819:3: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 2819 |                 Bcopy(bd, bd0);
+      |                 ^~~~~~~~~~~~~~
+src/jv_dtoa.c:586:20: note: expanded from macro 'Bcopy'
+  586 | #define Bcopy(x,y) memcpy((char *)&x->sign, (char *)&y->sign, \
+      |                    ^~~~~~
+src/jv_dtoa.c:3638:51: warning: Right shift by '32' overflows the capacity of 'ULong' [core.BitwiseShift]
+ 3638 |                 x = i > 32  ? word0(&u) << (64 - i) | word1(&u) >> (i - 32)
+      |                                                       ~~~~~~~~~~^~~~~~~~~~~
+src/jv_dtoa.c:3823:13: warning: Out of bound access to memory after the end of the region [alpha.security.ArrayBoundV2]
+ 3823 |                                                 while(*--s == '0');
+      |                                                       ^~~~
+src/jv_dtoa.c:4006:4: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 4006 |                         Bcopy(mhi, mlo);
+      |                         ^~~~~~~~~~~~~~~
+src/jv_dtoa.c:586:20: note: expanded from macro 'Bcopy'
+  586 | #define Bcopy(x,y) memcpy((char *)&x->sign, (char *)&y->sign, \
+      |                    ^~~~~~
+7 warnings generated.
+  CC       src/jv_unicode.lo
+  CC       src/linker.lo
+src/compile.c:378:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  378 |     strcpy(matchname,libname);
+      |     ^~~~~~
+src/compile.c:379:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  379 |     strcpy(matchname+matchlen, "::");
+      |     ^~~~~~
+src/compile.c:387:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  387 |     strcpy(tname, matchname);
+      |     ^~~~~~
+src/compile.c:388:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  388 |     strcpy(tname+matchlen, curr->symbol);
+      |     ^~~~~~
+src/compile.c:597:29: warning: Access to field 'op' results in a dereference of a null pointer (loaded from field 'first') [core.NullDereference]
+  597 |   if (block_is_single(a) && a.first->op == LOADK) {
+      |                             ^~~~~~~~~~~
+5 warnings generated.
+  CC       src/locfile.lo
+  CC       src/util.lo
+  CC       src/jv_dtoa_tsd.lo
+  CC       vendor/decNumber/decContext.lo
+src/jv.c:498:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  498 |     fprintf(stderr, "error: cannot create thread specific key");
+      |     ^~~~~~~
+src/jv.c:522:7: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  522 |       fprintf(stderr, "error: cannot store thread specific data");
+      |       ^~~~~~~
+src/jv.c:1145:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1145 |     memcpy(s->data, data, length);
+      |     ^~~~~~
+src/jv.c:1154:3: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1154 |   memset(s->data, 0, length);
+      |   ^~~~~~
+src/jv.c:1189:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1189 |     memcpy(s->data + currlen, data, len);
+      |     ^~~~~~
+src/jv.c:1199:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1199 |     memcpy(news->data, s->data, currlen);
+      |     ^~~~~~
+src/jv.c:1200:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1200 |     memcpy(news->data + currlen, data, len);
+      |     ^~~~~~
+src/jv.c:1569:13: warning: Call to function 'vsnprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'vsnprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1569 |     int n = vsnprintf(buf, size, fmt, ap2);
+      |             ^~~~~~~~~
+src/jv.c:1748:3: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+ 1748 |   memcpy(new_buckets, old_buckets, sizeof(int) * jvp_object_size(new_object)*2);
+      |   ^~~~~~
+9 warnings generated.
+  CC       vendor/decNumber/decNumber.lo
+  CC       src/lexer.lo
+  CC       src/parser.lo
+src/parser.c:2241:9: warning: variable 'yynerrs' set but not used [-Wunused-but-set-variable]
+ 2241 |     int yynerrs = 0;
+      |         ^
+1 warning generated.
+src/jv_unicode.c:18:54: warning: Out of bound access to memory after the end of the region [alpha.security.ArrayBoundV2]
+   18 |   while ((length = utf8_coding_length[(unsigned char)*start]) == UTF8_CONTINUATION_BYTE) {
+      |                                                      ^~~~~~
+1 warning generated.
+mkdir -p src
+  GEN      src/version.h
+  CC       src/main.o
+src/locfile.c:17:3: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   17 |   memcpy((char*)l->data,data,length);
+      |   ^~~~~~
+1 warning generated.
+src/jv_dtoa_tsd.c:33:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   33 |     fprintf(stderr, "error: cannot create thread specific key");
+      |     ^~~~~~~
+src/jv_dtoa_tsd.c:47:7: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   47 |       fprintf(stderr, "error: cannot set thread specific data");
+      |       ^~~~~~~
+2 warnings generated.
+src/util.c:199:3: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  199 |   fprintf((FILE *)data, "jq: error: Could not open file %s: %s\n", fname, strerror(errno));
+      |   ^~~~~~~
+src/util.c:266:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  266 |       fprintf(stderr,"jq: error: %s\n", strerror(errno));
+      |       ^~~~~~~
+src/util.c:298:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  298 |     memset(state->buf, 0xff, sizeof(state->buf));
+      |     ^~~~~~
+3 warnings generated.
+src/main.c:55:13: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   55 |   int ret = fprintf(f,
+      |             ^~~~~~~
+src/main.c:69:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   69 |     fprintf(f, "For listing the command options, use jq --help.\n");
+      |     ^~~~~~~
+src/main.c:71:12: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   71 |     (void) fprintf(f,
+      |            ^~~~~~~
+src/main.c:120:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  120 |   fprintf(stderr, "Use jq --help for help with command-line options,\n");
+      |   ^~~~~~~
+src/main.c:121:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  121 |   fprintf(stderr, "or see the jq manpage, or online docs at https://jqlang.org\n");
+      |   ^~~~~~~
+src/main.c:229:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  229 |       fprintf(stderr, "%s\n", jv_string_value(error_message));
+      |       ^~~~~~~
+src/main.c:238:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  238 |       fprintf(stderr, "jq: error (at %s): %s\n",
+      |       ^~~~~~~
+src/main.c:242:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  242 |       fprintf(stderr, "jq: error (at %s) (not a string): %s\n",
+      |       ^~~~~~~
+src/main.c:256:3: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  256 |   fprintf(stderr, "\n");
+      |   ^~~~~~~
+src/main.c:266:5: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  266 |     fprintf(stderr, "%s", jv_string_value(input));
+      |     ^~~~~~~
+src/main.c:356:11: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  356 |           fprintf(stderr, "jq: invalid JSON text passed to --jsonargs\n");
+      |           ^~~~~~~
+src/main.c:414:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  414 |             fprintf(stderr, "-L takes a parameter: (e.g. -L /search/path or -L/search/path)\n");
+      |             ^~~~~~~
+src/main.c:433:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  433 |             fprintf(stderr, "jq: --indent takes one parameter\n");
+      |             ^~~~~~~
+src/main.c:441:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  441 |             fprintf(stderr, "jq: --indent takes a number between -1 and 7\n");
+      |             ^~~~~~~
+src/main.c:463:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  463 |             fprintf(stderr, "jq: --arg takes two parameters (e.g. --arg varname value)\n");
+      |             ^~~~~~~
+src/main.c:471:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  471 |             fprintf(stderr, "jq: --argjson takes two parameters (e.g. --argjson varname text)\n");
+      |             ^~~~~~~
+src/main.c:477:15: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  477 |               fprintf(stderr, "jq: invalid JSON text passed to --argjson\n");
+      |               ^~~~~~~
+src/main.c:487:13: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  487 |             fprintf(stderr, "jq: --%s takes two parameters (e.g. --%s varname filename)\n", which, which);
+      |             ^~~~~~~
+src/main.c:494:15: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  494 |               fprintf(stderr, "jq: Bad JSON in --%s %s %s: %s\n", which,
+      |               ^~~~~~~
+src/main.c:529:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  529 |             fprintf(stderr, "jq: Unknown option -%c\n", text[0]);
+      |             ^~~~~~~
+src/main.c:531:13: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  531 |             fprintf(stderr, "jq: Unknown option --%s\n", text);
+      |             ^~~~~~~
+src/main.c:569:7: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  569 |       fprintf(stderr, "Failed to set $JQ_COLORS\n");
+      |       ^~~~~~~
+src/main.c:581:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  581 |     fprintf(stderr, "jq: error: out of memory\n");
+      |     ^~~~~~~
+src/main.c:609:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  609 |       fprintf(stderr, "jq: %s\n", jv_string_value(data));
+      |       ^~~~~~~
+src/main.c:617:7: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  617 |       fprintf(stderr, "jq: program file contains NUL bytes\n");
+      |       ^~~~~~~
+src/main.c:694:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  694 |         fprintf(stderr, "jq: parse error: %s\n", jv_string_value(msg));
+      |         ^~~~~~~
+src/main.c:699:7: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  699 |       fprintf(stderr, "jq: ignoring parse error: %s\n", jv_string_value(msg));
+      |       ^~~~~~~
+src/main.c:710:5: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  710 |     fprintf(stderr,"jq: error: writing output failed: %s\n", strerror(errno));
+      |     ^~~~~~~
+28 warnings generated.
+vendor/decNumber/decNumber.c:2905:34: warning: Out of bound access to memory after the end of 'd2utable' [alpha.security.ArrayBoundV2]
+ 2905 |     needbytes=sizeof(decNumber)+(D2U(maxp)-1)*sizeof(Unit);
+      |                                  ^~~~~~~~~
+vendor/decNumber/decNumberLocal.h:264:36: note: expanded from macro 'D2U'
+  264 |     #define D2U(d) ((d)<=DECMAXD2U?d2utable[d]:((d)+DECDPUN-1)/DECDPUN)
+      |                                    ^~~~~~~~~~~
+vendor/decNumber/decNumber.c:3642:7: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+ 3642 |       strcpy(c,   "Inf");
+      |       ^~~~~~
+vendor/decNumber/decNumber.c:3643:7: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+ 3643 |       strcpy(c+3, "inity");
+      |       ^~~~~~
+vendor/decNumber/decNumber.c:3650:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+ 3650 |     strcpy(c, "NaN");
+      |     ^~~~~~
+vendor/decNumber/decNumber.c:3724:9: warning: Out of bound access to memory after the end of 'DECPOWERS' [alpha.security.ArrayBoundV2]
+ 3724 |         TODIGIT(u, cut, c, pow);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+vendor/decNumber/decNumberLocal.h:290:9: note: expanded from macro 'TODIGIT'
+  290 |     pow=DECPOWERS[cut]*2;                 \
+      |         ^~~~~~~~~~~~~~
+vendor/decNumber/decNumber.c:3874:7: warning: Value stored to 'bits' is never read [deadcode.DeadStores]
+ 3874 |       bits=lhs->bits;                   // ..
+      |       ^    ~~~~~~~~~
+vendor/decNumber/decNumber.c:3910:7: warning: Value stored to 'bits' is never read [deadcode.DeadStores]
+ 3910 |       bits=rhs->bits;                   // be clean
+      |       ^    ~~~~~~~~~
+vendor/decNumber/decNumber.c:4062:41: warning: Out of bound access to memory preceding 'd2utable' [alpha.security.ArrayBoundV2]
+ 4062 |     res->digits=decUnitAddSub(lhs->lsu, D2U(lhs->digits),
+      |                                         ^~~~~~~~~~~~~~~~
+vendor/decNumber/decNumberLocal.h:264:36: note: expanded from macro 'D2U'
+  264 |     #define D2U(d) ((d)<=DECMAXD2U?d2utable[d]:((d)+DECDPUN-1)/DECDPUN)
+      |                                    ^~~~~~~~~~~
+vendor/decNumber/decNumber.c:4472:26: warning: Out of bound access to memory preceding 'varbuff' [alpha.security.ArrayBoundV2]
+ 4472 |     for (pow=&powers[1]; *msu1>=*pow; pow++) exponent--;
+      |                          ^~~~~
+vendor/decNumber/decNumber.c:4472:26: warning: Out of bound access to memory preceding the heap area [alpha.security.ArrayBoundV2]
+ 4472 |     for (pow=&powers[1]; *msu1>=*pow; pow++) exponent--;
+      |                          ^~~~~
+vendor/decNumber/decNumber.c:4542:50: warning: Out of bound access to memory preceding 'varbuff' [alpha.security.ArrayBoundV2]
+ 4542 |           mult=(Int)(((eInt)*msu1*(DECDPUNMAX+1)+*(msu1-1))/msu2pair);
+      |                                                  ^~~~~~~~~
+vendor/decNumber/decNumber.c:4547:50: warning: Out of bound access to memory preceding 'varbuff' [alpha.security.ArrayBoundV2]
+ 4547 |           mult=(Int)(((eInt)*msu1*(DECDPUNMAX+1)+*(msu1-1))/msu2plus);
+      |                                                  ^~~~~~~~~
+vendor/decNumber/decNumber.c:4560:24: warning: Out of bound access to memory preceding 'varbuff' [alpha.security.ArrayBoundV2]
+ 4560 |         decUnitAddSub(&var1[shift], var1units-shift,
+      |                        ^~~~~~~~~~~
+vendor/decNumber/decNumber.c:4642:13: warning: Value stored to 'accunits' is never read [deadcode.DeadStores]
+ 4642 |             accunits=D2U(accdigits);
+      |             ^        ~~~~~~~~~~~~~~
+vendor/decNumber/decNumber.c:4768:13: warning: Value stored to 'accunits' is never read [deadcode.DeadStores]
+ 4768 |             accunits=D2U(accdigits);    // and recalculate the units for copy
+      |             ^        ~~~~~~~~~~~~~~
+vendor/decNumber/decNumber.c:5027:14: warning: The left expression of the compound assignment is an uninitialized value. The computed value will also be garbage [core.uninitialized.Assign]
+ 5027 |           *lp+=(uLong)(*lip)*(*rip);         // [this should in-line]
+      |           ~~~^
+vendor/decNumber/decNumber.c:5043:20: warning: The left expression of the compound assignment is an uninitialized value. The computed value will also be garbage [core.uninitialized.Assign]
+ 5043 |             *(lp+2)+=carry2;                        // add to item+2
+      |             ~~~~~~~^
+vendor/decNumber/decNumber.c:5047:18: warning: The left expression of the compound assignment is an uninitialized value. The computed value will also be garbage [core.uninitialized.Assign]
+ 5047 |           *(lp+1)+=carry;                    // add to item above [inline]
+      |           ~~~~~~~^
+vendor/decNumber/decNumber.c:7598:19: warning: Out of bound access to memory after the end of 'DECPOWERS' [alpha.security.ArrayBoundV2]
+ 7598 |       theInt+=*up*powers[got];
+      |                   ^~~~~~~~~~~
+vendor/decNumber/decNumber.c:177:21: note: expanded from macro 'powers'
+  177 | #define powers      DECPOWERS      // old internal name
+      |                     ^
+vendor/decNumber/decNumber.c:7602:49: warning: Out of bound access to memory preceding the field 'lsu' [alpha.security.ArrayBoundV2]
+ 7602 |       if (theInt/(Int)powers[got-DECDPUN]!=(Int)*(up-1)) ilength=11;
+      |                                                 ^~~~~~~
+20 warnings generated.
+  CCLD     libjq.la
+  CCLD     jq
+scan-build: Analysis run complete.
+scan-build: 104 bugs found.
+scan-build: Run 'scan-view /work/results/static/jq-1.8.2/scan-build/2026-11-28-062127-1826546-1' to examine bug reports.

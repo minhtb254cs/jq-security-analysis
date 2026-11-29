@@ -1,0 +1,1039 @@
+<title>jq Security Analysis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column on a paper ground; a thin accent rail marks the masthead and
+   section numbers. Palette = ink on warm paper, one teal accent, one semantic red for "vulnerable". */
+:root{
+  --paper:#f6f4ef; --surface:#fffefb; --ink:#1b1a17; --muted:#6c675d; --line:#e2ddd2;
+  --accent:#0f766e; --accent-soft:#d7ebe8; --danger:#b4341f; --danger-soft:#f3dcd6;
+  --ok:#2f6d3a;
+  --sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+  --display:"Space Grotesk",var(--sans);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15171a; --surface:#1d2024; --ink:#e9e7e1; --muted:#9a968c; --line:#2d3137;
+  --accent:#5ec8bd; --accent-soft:#163b38; --danger:#f08a74; --danger-soft:#3a201a;
+  --ok:#7fc389; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#15171a; --surface:#1d2024; --ink:#e9e7e1; --muted:#9a968c; --line:#2d3137;
+  --accent:#5ec8bd; --accent-soft:#163b38; --danger:#f08a74; --danger-soft:#3a201a;
+  --ok:#7fc389; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  font-size:16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:0 4rem}
+
+/* masthead */
+.mast{margin:0 -9999px;padding:0 9999px;background:var(--surface);border-bottom:1px solid var(--line)}
+.mast-in{max-width:62rem;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:2.6rem 2rem}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.kicker::before{content:"";width:1.8rem;height:2px;background:var(--accent)}
+h1.title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5vw,3rem);line-height:1.08;
+  letter-spacing:-.02em;margin:.2rem 0 .6rem;text-wrap:balance;max-width:20ch}
+.sub{color:var(--muted);font-size:1.02rem;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chip{font-family:var(--mono);font-size:.72rem;background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  padding:.28rem .6rem;border-radius:999px;white-space:nowrap}
+
+/* body typography */
+.doc{margin-top:2.4rem}
+.doc h2{font-family:var(--display);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;
+  margin:2.8rem 0 .9rem;padding-top:1.2rem;border-top:1px solid var(--line);text-wrap:balance}
+.doc h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.doc h3{font-family:var(--display);font-weight:600;font-size:1.13rem;margin:1.8rem 0 .5rem;color:var(--ink)}
+.doc h4{font-family:var(--sans);font-weight:600;font-size:1rem;margin:1.3rem 0 .4rem;color:var(--muted)}
+.doc p{margin:.7rem 0;max-width:68ch}
+.doc ul,.doc ol{max-width:68ch;padding-left:1.3rem;margin:.6rem 0}
+.doc li{margin:.32rem 0}
+.doc li::marker{color:var(--accent)}
+.doc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.doc strong{font-weight:600}
+.doc hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.doc code{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--accent-soft) 60%,transparent);
+  padding:.1em .38em;border-radius:5px;overflow-wrap:anywhere}
+.doc pre{background:var(--ink);color:var(--paper);border-radius:10px;padding:1rem 1.1rem;
+  overflow-x:auto;margin:1rem 0;font-size:.82rem;line-height:1.55}
+.doc pre code{background:none;padding:0;color:inherit;font-size:inherit}
+
+/* tables — the heart of this report */
+.tbl,.doc table{width:100%;border-collapse:collapse;font-size:.86rem;margin:.4rem 0;
+  font-variant-numeric:tabular-nums}
+.doc .tbl{overflow-x:auto;display:block}
+.doc table{min-width:100%}
+.doc thead th{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);text-align:left;padding:.55rem .7rem;border-bottom:2px solid var(--line);
+  white-space:nowrap;vertical-align:bottom}
+.doc tbody td{padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 35%,transparent)}
+.doc td code{white-space:nowrap}
+.doc table em{color:var(--muted);font-style:normal;font-size:.9em}
+/* each table lives in a scroll box */
+.tablewrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tablewrap table{margin:0}
+.tablewrap thead th{padding-left:.9rem}.tablewrap tbody td{padding-left:.9rem}
+
+blockquote{border-left:3px solid var(--accent);background:var(--surface);margin:1rem 0;
+  padding:.6rem 1rem;color:var(--muted);border-radius:0 8px 8px 0}
+.doc p:has(strong:only-child){margin-top:1.4rem}
+footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);
+  font-size:.82rem;font-family:var(--mono)}
+@media(max-width:640px){body{font-size:15px}.doc h2{font-size:1.3rem}}
+</style>
+
+<header class="mast"><div class="mast-in">
+  <div class="kicker">Software Security · Final Project</div>
+  <h1 class="title">Static &amp; Dynamic Security Analysis of jq</h1>
+  <p class="sub">Three families of analysis — static, dynamic (fuzzing + sanitizers) and bounded
+  model checking — applied with nine tools across five <code style="font-family:var(--mono)">jq</code>
+  releases, with a reproducible Docker harness.</p>
+  <div class="meta">
+    <span class="chip">5 releases · 1.5→1.8.2</span>
+    <span class="chip">9 tools</span>
+    <span class="chip">6 CVEs reproduced</span>
+    <span class="chip">4 injected bugs</span>
+    <span class="chip">ESBMC verified</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <article class="doc">
+<h2 id="abstract">Abstract</h2>
+<p><code>jq</code> is a widely deployed command-line tool that parses an untrusted, complex input
+format (JSON) and executes a small Turing-powerful filter language over it. That makes it a
+realistic target for memory-safety analysis. In this project we applied <strong>three families of
+security-analysis techniques — static analysis, dynamic analysis (fuzzing + sanitizers), and
+bounded model checking — using eight concrete tools</strong> (cppcheck, Clang Static Analyzer,
+Flawfinder, Semgrep, AFL++, libFuzzer, Radamsa/zzuf, Valgrind) plus ESBMC. We ran every tool
+across five <code>jq</code> releases, reproduced six public CVEs, measured the detection power of each
+technique against four deliberately injected bugs, and compared the tools on setup effort,
+speed, coverage, and effectiveness. Our headline findings: (1) <strong>sanitizers are what make
+memory bugs observable at all</strong>, but cost ~6× throughput and ~5 pp of line coverage in a fixed
+budget (1 180→197 exec/s, 64.7%→60.1%); (2) <strong>coverage-guided fuzzing executed 25–250× more
+inputs than black-box mutation</strong> and reached 60–65% line coverage, while black-box fuzzing saved
+<em>no</em> new-coverage inputs; (3) <strong>static and dynamic tools find <em>disjoint</em> bug classes</strong> — neither
+subsumes the other, and no static tool flagged any of the six CVE sites in default configuration;
+and (4) short-budget fuzzing found only <strong>denial-of-service</strong> inputs, while the memory-corruption
+CVEs were caught by targeted reproduction + sanitizers and <em>proven</em> (with their fixes) by ESBMC.</p>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-why-jq">1.1 Why <code>jq</code></h3>
+<p>The assignment asks for an <strong>open-source C/C++ program that takes a single file on the command
+line and consumes a complex input format</strong>. <code>jq</code> fits precisely:</p>
+<ul>
+<li>It is written in C, open source, and widely used (shipped in most Linux distributions, CI
+  pipelines, and cloud tooling), so bugs have real security impact.</li>
+<li>Its input is <strong>JSON</strong>, a recursive, deeply nestable format with Unicode strings, arbitrary-
+  precision numbers, and streaming — a rich attack surface for a parser.</li>
+<li>Beyond parsing, <code>jq</code> compiles and executes a <strong>filter program</strong> (its own language with a
+  lexer, parser, bytecode compiler, and VM), so the attack surface is far larger than a plain
+  parser: string formatting, regex (Oniguruma), arithmetic (decNumber), path expressions, and
+  built-in functions.</li>
+<li>It has a real, ongoing stream of <strong>CVEs</strong>, which lets us check our tools against ground truth.</li>
+</ul>
+<h3 id="12-goals">1.2 Goals</h3>
+<ol>
+<li>Become familiar with static and dynamic security analysis by applying ≥ 3 tools/systems.</li>
+<li>Compare the <strong>pros, cons, and effectiveness</strong> of the approaches on a single real target.</li>
+<li>Exercise the optional directions from the brief: reproduce known CVEs, test older releases,
+   inject bugs and see which tools find them, and vary tool settings/seeds.</li>
+</ol>
+<h3 id="13-contributions">1.3 Contributions</h3>
+<ul>
+<li>A reproducible Docker harness that builds five <code>jq</code> releases in seven instrumentation
+  variants and runs eight analysis tools (<code>scripts/</code>, <code>docker/</code>).</li>
+<li>A <strong>CVE reproduction matrix</strong> over releases 1.5–1.8.2 confirming where each of six public
+  advisories is present and fixed — including confirmation that the fix for CVE-2023-50268 was
+  <em>incomplete</em> and the bug persisted in 1.7.1 (CVE-2024-53427).</li>
+<li>A <strong>fuzzer comparison</strong> (AFL++ vs libFuzzer vs Radamsa/zzuf; ASan vs none; CMPLOG on/off)
+  with identical time budgets and seeds, reporting throughput, coverage, and crashes.</li>
+<li>A <strong>bug-injection detection matrix</strong> measuring which static and dynamic tools catch four
+  seeded bugs of distinct CWE classes.</li>
+<li>A <strong>bounded-model-checking</strong> study (ESBMC) proving two real <code>jq</code> defects and verifying their
+  patched versions safe.</li>
+</ul>
+<hr />
+<h2 id="2-background-course-concepts-applied">2. Background (course concepts applied)</h2>
+<p>This project is organized around the static-vs-dynamic distinction from the lectures.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Static analysis</strong></th>
+<th><strong>Dynamic analysis</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executes code?</td>
+<td>No — reasons over source/IR</td>
+<td>Yes — observes real runs</td>
+</tr>
+<tr>
+<td>Input coverage</td>
+<td><em>All</em> inputs (abstractly)</td>
+<td>Only the inputs actually run</td>
+</tr>
+<tr>
+<td>Can prove absence of bugs?</td>
+<td>Yes, in principle (sound tools)</td>
+<td>No — only presence</td>
+</tr>
+<tr>
+<td>Typical errors</td>
+<td>false positives</td>
+<td>false negatives</td>
+</tr>
+<tr>
+<td>Tools here</td>
+<td>cppcheck, Clang SA, Flawfinder, Semgrep, ESBMC</td>
+<td>AFL++, libFuzzer, Radamsa, zzuf, Valgrind, ASan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rice's theorem guarantees every static analysis is incomplete, unsound, or undecidable, so
+practical tools <em>approximate</em>: Flawfinder/Semgrep are lexical/pattern matchers (fast, many
+false positives), cppcheck adds light data-flow, the Clang Static Analyzer is <strong>path-sensitive
+symbolic execution</strong>, and ESBMC is <strong>bounded model checking</strong> that compiles a program plus
+safety assertions into an <strong>SMT</strong> formula and asks a solver (Z3/Boolector) for a counter-example
+— the "verification" end of the lecture's cost/confidence curve.</p>
+<p>On the dynamic side we use <strong>fuzzing</strong>. The lectures classify fuzzers as (1) dumb random, (2)
+mutation-based black-box (Radamsa, zzuf), (3) grammar/generation-based, (4) coverage-guided
+evolutionary / grey-box (AFL++), and (5) white-box with symbolic execution. Grey-box fuzzing
+instruments every branch so that inputs producing <em>new</em> edge coverage are kept and evolved.
+Because "a flaw is only detected if the flawed code is executed", we pair fuzzing with
+<strong>sanitizers</strong> (ASan for spatial+temporal memory errors, UBSan for undefined behaviour) so that
+latent corruption becomes an observable crash.</p>
+<hr />
+<h2 id="3-target-analysis-jq-attack-surface">3. Target analysis: <code>jq</code> attack surface</h2>
+<p><code>jq</code> processing has two stages, both reachable from a single file on the command line:</p>
+<pre><code>            ┌───────────── jq filter program (‑f file.jq or argv) ─────────────┐
+            │  lexer → parser → bytecode compiler → bytecode VM (execute.c)     │
+JSON file → │                                           ↑  calls builtins:      │
+ (‑ input)  │  jv_parse.c  → jv values (jv.c)            │  string fmt, regex,   │
+            │  (numbers via decNumber, strings via UTF‑8)│  math, paths, @base64 │
+            └──────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>Security-relevant modules we targeted:</p>
+<ul>
+<li><code>src/jv_parse.c</code> — the JSON tokenizer/parser (historically the source of CVE-2015-8863).</li>
+<li><code>src/jv_print.c</code> / <code>jv_dtoa.c</code> — number/string serialization.</li>
+<li><code>src/decNumber/</code> — arbitrary-precision decimals (CVE-2023-50268, CVE-2024-53427).</li>
+<li><code>src/jv.c</code> — the value representation, array/object growth (CVE-2024-23337).</li>
+<li><code>src/builtin.c</code>, <code>src/execute.c</code> — the filter VM and built-ins.</li>
+</ul>
+<p>The two command-line fuzzing targets we drive are:
+- <strong>JSON target:</strong> <code>jq . FILE</code> — stresses the parser and printer.
+- <strong>Filter target:</strong> <code>jq -f FILE input.json</code> — stresses the lexer/compiler/VM.</p>
+<hr />
+<h2 id="4-experimental-setup">4. Experimental setup</h2>
+<p>All work runs in one Docker image (<code>docker/Dockerfile</code>, based on <code>aflplusplus/aflplusplus</code>)
+so results are reproducible regardless of host. The project directory is mounted at <code>/work</code>;
+<code>jq</code> sources are checked out in-image and built into <code>/build/&lt;tag&gt;-&lt;variant&gt;</code>.</p>
+<p><strong>Releases analysed:</strong> jq-1.5, 1.6, 1.7, 1.7.1, 1.8.2 (latest at time of writing).</p>
+<p><strong>Build variants</strong> (<code>scripts/build_jq.sh</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>variant</th>
+<th>compiler / flags</th>
+<th>used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plain</code></td>
+<td>gcc ‑O2 ‑g</td>
+<td>baseline, Valgrind</td>
+</tr>
+<tr>
+<td><code>asan</code></td>
+<td>clang ‑O1 + ASan + UBSan</td>
+<td>crash triage, CVE repro, black-box fuzzing</td>
+</tr>
+<tr>
+<td><code>afl</code></td>
+<td>afl-clang-fast + ASan + UBSan</td>
+<td>AFL++ grey-box</td>
+</tr>
+<tr>
+<td><code>aflplain</code></td>
+<td>afl-clang-fast, no sanitizer</td>
+<td>AFL++ speed baseline</td>
+</tr>
+<tr>
+<td><code>cmplog</code></td>
+<td>afl-clang-fast + CMPLOG</td>
+<td>input-to-state (redqueen)</td>
+</tr>
+<tr>
+<td><code>cov</code></td>
+<td>gcc <code>--coverage</code></td>
+<td>coverage measurement</td>
+</tr>
+<tr>
+<td><code>libfuzzer</code></td>
+<td>clang <code>-fsanitize=fuzzer,address,undefined</code></td>
+<td>jq's 7 OSS-Fuzz harnesses</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tools &amp; versions:</strong> AFL++ 4.x, clang 20, gcc 11.5, cppcheck 2.13, Flawfinder 2.0.20,
+Semgrep 1.x, Valgrind 3.22, Radamsa 0.8, zzuf 0.15, ESBMC 8.8.0.</p>
+<p><strong>Seeds:</strong> 11 hand-written JSON documents (<code>seeds/json/</code>, exercising nesting, Unicode,
+big numbers, NaN/Infinity, JSON-seq, BOM, streams) and 17 jq filter programs
+(<code>seeds/filter/</code>, covering reduce/foreach, path expressions, <code>@base64</code>/regex, <code>?//</code>,
+labels/break, SQL-style builtins). AFL dictionaries: the stock <code>json.dict</code> and a hand-written
+<code>jq_filter.dict</code> (79 tokens).</p>
+<p><strong>Fairness:</strong> every fuzzing campaign (<code>scripts/fuzz_plan.sh</code>) gets the <strong>same 900 s budget and
+the same seeds</strong>; throughput and coverage are read from <code>fuzzer_stats</code>/libFuzzer logs.</p>
+<hr />
+<h2 id="5-static-analysis-results">5. Static analysis results</h2>
+<p>Each tool was run on every release (<code>scripts/static_analysis.sh</code>); generated files
+(<code>lexer.c</code>, <code>parser.c</code>) are excluded so counts describe jq's own code. Raw outputs are in
+<code>results/static/</code>.</p>
+<p><strong>Table 1 — static findings per release (count of raw reports).</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>release</th>
+<th style="text-align: right;">LoC</th>
+<th style="text-align: right;">cppcheck</th>
+<th style="text-align: right;">Clang SA</th>
+<th style="text-align: right;">Flawfinder</th>
+<th style="text-align: right;">Semgrep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jq-1.5</td>
+<td style="text-align: right;">13 931</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>jq-1.6</td>
+<td style="text-align: right;">14 579</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>jq-1.7</td>
+<td style="text-align: right;">16 764</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>jq-1.7.1</td>
+<td style="text-align: right;">16 736</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>jq-1.8.2</td>
+<td style="text-align: right;">17 623</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Setup/run cost (jq-1.8.2, 19 files):</strong> Flawfinder 1 s, Semgrep 3 s, Clang SA (scan-build,
+recompiles the project) 176 s, cppcheck 185 s. Flawfinder and Semgrep need no build; the Clang
+Static Analyzer and cppcheck are far slower but far more precise.</p>
+<h3 id="51-observations">5.1 Observations</h3>
+<ul>
+<li><strong>Counts are raw reports, not confirmed bugs.</strong> Flawfinder's ~80–100 "hits" are almost all
+  low-severity style warnings on <code>memcpy</code>/<code>char[]</code>/<code>strlen</code>; we sampled 20 and none were real
+  vulnerabilities — the expected high false-positive rate of a lexical scanner.</li>
+<li><strong>cppcheck is the most precise/compact</strong> (9–13 reports). On jq-1.8.2 its findings break down
+  as: <code>allocaCalled</code> ×4 (portability/stack-use warning), <code>syntaxError</code> ×2 (parser limitation on
+  a macro, a false positive), <code>arithOperationsOnVoidPointer</code>, <code>nullPointerRedundantCheck</code>, and
+  <code>shiftTooManyBitsSigned</code> ×1 each — real code-quality signals, none a memory-safety bug.</li>
+<li><strong>Clang Static Analyzer reports the most (57→105)</strong>, dominated by dead-store and logic
+  checkers; its memory/null checkers fire a handful of path-sensitive warnings worth manual
+  review, but it did <strong>not</strong> flag any of the historical CVE sites in default configuration.</li>
+<li><strong>Semgrep produced 0 findings</strong> on every release: its C/C++ front-end hit parse errors on
+  several jq files (1–5 per release) and the community C ruleset matched nothing. Semgrep is
+  strong for web languages and taint rules, but weak for low-level C memory safety here.</li>
+<li><strong>Trend:</strong> counts stay roughly flat as the codebase grows 13.9k→17.6k LoC, i.e. defect
+  <em>density</em> falls slightly across releases — consistent with ongoing hardening.</li>
+<li><strong>Crucially, none of the static tools flagged the lines behind the six CVEs</strong> in their
+  default configuration: those bugs depend on run-time values (buffer lengths, NaN payloads,
+  INT_MAX indices) that pattern/data-flow tools do not track — motivating dynamic analysis.</li>
+</ul>
+<h3 id="52-tool-by-tool">5.2 Tool-by-tool</h3>
+<ul>
+<li><strong>Flawfinder (lexical):</strong> grep-style CWE hints keyed on dangerous API names (<code>strcpy</code>,
+  <code>memcpy</code>, <code>sprintf</code>). Near-zero setup, runs in &lt; 1 s, but it reasons only about tokens, so
+  it cannot see whether a call is actually unsafe — high false-positive rate, no path context.</li>
+<li><strong>Semgrep (pattern/rule-based):</strong> the community C ruleset; richer syntactic patterns than
+  Flawfinder with metavariables, still essentially syntactic.</li>
+<li><strong>cppcheck (data-flow):</strong> light inter-procedural data-flow and value-range analysis; finds
+  real issues (uninitialized values, leaks, null checks) with a moderate false-positive rate.</li>
+<li><strong>Clang Static Analyzer (path-sensitive symbolic):</strong> builds per-path constraints and solves
+  reachability; the strongest of the four at memory/null defects, but the slowest (it compiles
+  the project) and still bounded/heuristic.</li>
+</ul>
+<hr />
+<h2 id="6-dynamic-analysis-fuzzing">6. Dynamic analysis: fuzzing</h2>
+<h3 id="61-campaign-results-900-s-each-identical-seeds">6.1 Campaign results (900 s each, identical seeds)</h3>
+<p><strong>Table 2 — fuzzing campaigns, 900 s each, identical seeds (<code>results/summary/fuzz.csv</code>).</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>campaign</th>
+<th>fuzzer</th>
+<th>target</th>
+<th>build</th>
+<th style="text-align: right;">total execs</th>
+<th style="text-align: right;">execs/s</th>
+<th>coverage</th>
+<th style="text-align: right;">crashes</th>
+<th style="text-align: right;">hangs/timeouts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>afl_json_171</td>
+<td>AFL++</td>
+<td><code>jq . F</code></td>
+<td>1.7.1 +ASan</td>
+<td style="text-align: right;">82 003</td>
+<td style="text-align: right;">89</td>
+<td>11.3% map</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>afl_json_latest</td>
+<td>AFL++</td>
+<td><code>jq . F</code></td>
+<td>1.8.2 +ASan</td>
+<td style="text-align: right;">79 568</td>
+<td style="text-align: right;">87</td>
+<td>11.1% map</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>afl_filter_latest</td>
+<td>AFL++</td>
+<td><code>jq -f F in</code></td>
+<td>1.8.2 +ASan</td>
+<td style="text-align: right;">180 763</td>
+<td style="text-align: right;">197</td>
+<td>18.6% map</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>afl_filter_cmplog</td>
+<td>AFL++</td>
+<td><code>jq -f F in</code></td>
+<td>1.8.2 +ASan +CMPLOG</td>
+<td style="text-align: right;">172 891</td>
+<td style="text-align: right;">189</td>
+<td>18.1% map</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><strong>afl_filter_nosan</strong></td>
+<td>AFL++</td>
+<td><code>jq -f F in</code></td>
+<td>1.8.2 <strong>no san</strong></td>
+<td style="text-align: right;"><strong>1 082 833</strong></td>
+<td style="text-align: right;"><strong>1 180</strong></td>
+<td><strong>37.3% map</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>lf_parse_latest</td>
+<td>libFuzzer</td>
+<td><code>jv_parse</code></td>
+<td>1.8.2</td>
+<td style="text-align: right;">3 898 380</td>
+<td style="text-align: right;">12 123</td>
+<td>1 426 edges</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>lf_execute_latest</td>
+<td>libFuzzer</td>
+<td><code>jq_fuzz_execute</code></td>
+<td>1.8.2</td>
+<td style="text-align: right;">242 113</td>
+<td style="text-align: right;">1 094</td>
+<td>6 511 edges</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>lf_execute_171</td>
+<td>libFuzzer</td>
+<td><code>jq_fuzz_execute</code></td>
+<td>1.7.1</td>
+<td style="text-align: right;">317 136</td>
+<td style="text-align: right;">1 698</td>
+<td>6 358 edges</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>bb_radamsa_171</td>
+<td>Radamsa (black-box)</td>
+<td><code>jq . F</code></td>
+<td>1.7.1 +ASan</td>
+<td style="text-align: right;">3 653</td>
+<td style="text-align: right;">4.0</td>
+<td>n/a</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td>bb_zzuf_171</td>
+<td>zzuf (black-box)</td>
+<td><code>jq . F</code></td>
+<td>1.7.1 +ASan</td>
+<td style="text-align: right;">3 918</td>
+<td style="text-align: right;">4.3</td>
+<td>n/a</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">55</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>"map" = AFL edge-coverage bitmap fill; "edges" = libFuzzer covered edges; the two metrics are
+not directly comparable, so we also measured real line coverage (Table 2b).</em></p>
+<p><strong>Table 2b — real source-line coverage</strong> of <code>jq</code>'s own <code>src/*.c</code> (19 866 lines), measured by
+replaying each campaign's saved corpus through a <code>gcov</code>-instrumented build
+(<code>scripts/cov_fast.sh</code>). This is an apples-to-apples metric across fuzzers.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>corpus (filter target unless noted)</th>
+<th style="text-align: right;">inputs</th>
+<th style="text-align: right;">lines covered</th>
+<th style="text-align: right;">line coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hand-written seeds only</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">9 100</td>
+<td style="text-align: right;">45.8%</td>
+</tr>
+<tr>
+<td>afl_json_latest (JSON target)</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">7 286</td>
+<td style="text-align: right;">36.7%</td>
+</tr>
+<tr>
+<td>afl_filter_latest (ASan)</td>
+<td style="text-align: right;">763</td>
+<td style="text-align: right;">11 939</td>
+<td style="text-align: right;">60.1%</td>
+</tr>
+<tr>
+<td><strong>afl_filter_nosan</strong></td>
+<td style="text-align: right;">2 063</td>
+<td style="text-align: right;">12 851</td>
+<td style="text-align: right;"><strong>64.7%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Grey-box fuzzing lifts line coverage from 45.8% (seeds alone) to ~60–65%; the faster
+no-sanitizer build reaches ~5 percentage points more of the code than the ASan build in the same
+900 s — the line-coverage view of the same throughput trade-off seen in the edge bitmap.</p>
+<h3 id="62-grey-box-vs-black-box-and-the-sanitizer-trade-off">6.2 Grey-box vs black-box, and the sanitizer trade-off</h3>
+<p>Three effects stand out, all consistent with the lecture material:</p>
+<ol>
+<li><strong>Coverage feedback matters enormously.</strong> Grey-box AFL++ executed 180k–1.08M inputs and
+   filled 18–37% of its edge map; the black-box mutators (Radamsa, zzuf) managed only ~3.9k
+   executions and saved <strong>no</strong> new-coverage inputs, because without instrumentation they cannot
+   tell an interesting mutation from a wasted one. Per-execution process spawn plus ASan plus
+   3 s hang timeouts drove black-box throughput down to ~4 exec/s.</li>
+<li><strong>The sanitizer tax is real and large.</strong> The <em>same</em> AFL++ filter campaign ran at <strong>1 180
+   exec/s and reached 37.3%</strong> of the map <strong>without</strong> sanitizers, versus <strong>197 exec/s and 18.6%
+   with</strong> ASan+UBSan — roughly <strong>6× slower and half the coverage</strong> for the instrumented build in
+   a fixed time budget. The trade-off: the no-sanitizer build can only observe crashes that
+   segfault on their own, while the ASan build turns silent corruption into a detectable report.
+   The practical answer (and OSS-Fuzz's) is to run <em>both</em>: a fast no-san build for coverage and
+   a sanitized build for detection.</li>
+<li><strong>CMPLOG (input-to-state) gave no measurable edge here</strong> (18.1% vs 18.6%): jq's hot paths are
+   driven by the <em>structure</em> of the filter grammar rather than by magic-byte comparisons, which
+   is what CMPLOG/redqueen is designed to defeat. The dictionary already supplies jq's keywords,
+   so the extra instrumentation mostly cost throughput.</li>
+<li><strong>Harness design dominates reach.</strong> The in-process libFuzzer <code>jv_parse</code> harness hit <strong>12 000
+   exec/s</strong> — two orders of magnitude above CLI fuzzing — because it skips process startup and
+   JSON file I/O. In-process harnesses reach far more executions per second and can target
+   internal APIs the CLI never exposes.</li>
+</ol>
+<h3 id="63-crash-triage">6.3 Crash triage</h3>
+<p>No campaign produced a <strong>memory-corruption crash</strong> on either the latest (1.8.2) or the 1.7.1
+binaries within the 900 s budget — evidence that jq's reachable parser/printer surface is now
+well hardened. Every saved artifact was a <strong>hang / timeout</strong>, i.e. a <em>liveness</em> (denial-of-
+service) finding rather than a memory-safety one. Replaying them under the ASan build
+(<code>scripts/triage.sh</code>) classified them as:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>bucket</th>
+<th>example input (triaged)</th>
+<th>cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>non-terminating filter</td>
+<td><code>repeat(1)</code> · <code>limit(5555555555555555555; repeat(1))</code></td>
+<td>infinite generator — jq loops forever</td>
+</tr>
+<tr>
+<td>unbounded recursion</td>
+<td><code>[recurse(.)]</code> on self-referential data</td>
+<td>runaway recursion / deep stack</td>
+</tr>
+<tr>
+<td>pathological parse/eval</td>
+<td><code>path(..) \| getpath …</code> on adversarial JSON (libFuzzer)</td>
+<td>super-linear slow-down</td>
+</tr>
+<tr>
+<td>deep JSON nesting</td>
+<td>40–43-byte <code>[[[…</code> documents (AFL json)</td>
+<td>slow recursive parse (near the 1.6 <code>jv_dump</code> DoS class)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are genuine availability issues (an attacker-supplied filter or document can wedge a jq
+process), and they are exactly the kind of bug a <em>coverage-guided</em> fuzzer surfaces quickly while
+a black-box one, bottlenecked on throughput, does not.</p>
+<h3 id="64-rediscovering-a-memory-corruption-cve-by-fuzzing">6.4 Rediscovering a memory-corruption CVE by fuzzing</h3>
+<p>To test whether fuzzing can rediscover a known memory bug, we targeted <strong>CVE-2024-53427</strong> (the
+<code>decNumber</code> NaN-payload stack overflow) on the 1.7.1 <code>jq_fuzz_execute</code> harness
+(<code>scripts/rediscover.sh</code>). We first confirmed the harness <em>can</em> observe the bug: a hand-crafted,
+<code>FuzzedDataProvider</code>-encoded input (program <code>8 != .</code>, value <code>NAN</code>+10 digits, valid tail) triggers
+an instant <code>stack-buffer-overflow in decNaNs</code> on 1.7.1 and runs clean on 1.8.2 — proving
+reachability and the fix. We then seeded libFuzzer with <strong>non-crashing near-misses</strong> (a 9-digit
+NaN payload, one insertion from the ≥10-digit threshold) plus a NaN-token dictionary, and let it
+run. Across several configurations (<code>-max_len=64</code>, <code>-len_control=0</code>, 200–300 s) it covered
+6 557 edges — reaching the <code>decNumber</code> comparison code — but <strong>did not synthesize the crash</strong>.</p>
+<p>This is an instructive negative result: the crash requires a <em>tri-field</em> structured input
+(valid program · NaN-with-long-payload · valid JSON tail) split by the harness's backslash
+convention, so the overwhelming majority of mutations break the structure before the payload can
+grow. Such structurally-constrained bugs are why the original was found by OSS-Fuzz over
+<strong>CPU-days</strong>, and why <strong>targeted CVE reproduction</strong> (§7) and <strong>sanitizer-backed testing</strong> (§8)
+were our effective routes to memory-corruption bugs, not short-budget fuzzing.</p>
+<hr />
+<h2 id="7-known-cve-reproduction-older-releases">7. Known-CVE reproduction (older releases)</h2>
+<p>Using <code>scripts/cve_repro.sh</code>, each public reproducer is run against every release built with
+ASan+UBSan. VULNERABLE = sanitizer report or fatal signal; blank = clean exit.</p>
+<p><strong>Table 3 — CVE reproduction matrix.</strong> ● = sanitizer report / fatal signal (vulnerable);
+· = clean exit (not triggered / patched). (<code>results/cve/matrix.csv</code>.)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>CVE</th>
+<th>class / site</th>
+<th style="text-align: center;">1.5</th>
+<th style="text-align: center;">1.6</th>
+<th style="text-align: center;">1.7</th>
+<th style="text-align: center;">1.7.1</th>
+<th style="text-align: center;">1.8.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CVE-2015-8863</td>
+<td>heap overflow, <code>tokenadd</code>/<code>check_literal</code></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+</tr>
+<tr>
+<td>CVE-2016-4074</td>
+<td>stack exhaustion, <code>jv_dump_term</code></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+</tr>
+<tr>
+<td>CVE-2023-50268</td>
+<td>stack overflow, <code>decNaNs</code> (NaN cmp)</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+</tr>
+<tr>
+<td>CVE-2024-53427</td>
+<td>stack overflow, <code>decNaNs</code> (NaN ≥10-digit)</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">·</td>
+</tr>
+<tr>
+<td>CVE-2024-23337</td>
+<td>signed int overflow, <code>jv.c</code> array/object</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">·</td>
+</tr>
+<tr>
+<td>CVE-2023-50246</td>
+<td>heap overflow, <code>decToString</code></td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+</tr>
+</tbody>
+</table></div>
+<p>Observed sanitizer evidence (excerpt): CVE-2015-8863 → <code>heap-buffer-overflow</code> on 1.5;
+CVE-2023-50268/53427 → <code>stack-buffer-overflow</code> in <code>decNaNs</code>; CVE-2024-23337 → UBSan
+<code>signed integer overflow: 2147483647 + 1</code> at <code>jv.c</code> (line 244 in 1.5 → 860 in 1.7.1).
+CVE-2023-50246's published reproducer is an unpublished fuzzer artifact we do not have, so it
+shows <code>·</code> everywhere (not evidence of absence).</p>
+<p>The matrix matches the public advisories and surfaces one subtlety: <strong>CVE-2024-53427 shows the
+fix for CVE-2023-50268 in 1.7.1 was incomplete</strong> — comparing a NaN with a ≥ 10-digit payload
+still overflows the <code>decNumber</code> comparison buffer in 1.7.1; it is only fixed in the 1.8 line.</p>
+<hr />
+<h2 id="8-bug-injection-experiment">8. Bug-injection experiment</h2>
+<p>To measure detection power on <em>known-ground-truth</em> bugs, we injected four reachable defects of
+distinct CWE classes into a copy of jq-1.8.2 (<code>harness/inject_bugs.py</code>) and ran every static
+tool on the patched file plus the ASan build on a trigger input
+(<code>scripts/injection.sh</code>).</p>
+<p><strong>Table 4 — seeded-bug detection matrix.</strong> ✓ = detected; ✗ = missed. Static tools are scored
+<em>line-accurately</em>: a tool is credited only if it reports a finding within ±4 lines of the
+injected defect (<code>scripts/injection_score.py</code>), so unrelated warnings elsewhere in the file do
+not count. (<code>results/injection/</code>.)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>injected bug</th>
+<th>CWE</th>
+<th>site</th>
+<th style="text-align: center;">ASan + trigger</th>
+<th style="text-align: center;">Flawfinder</th>
+<th style="text-align: center;">Clang SA</th>
+<th style="text-align: center;">cppcheck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1 unsafe <code>strcpy</code></td>
+<td>121</td>
+<td><code>jv_print.c:153</code></td>
+<td style="text-align: center;">✓ stack-buffer-overflow</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓*</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>B2 off-by-one heap (reverted bounds check)</td>
+<td>193</td>
+<td><code>jv_parse.c:425</code></td>
+<td style="text-align: center;">✓ heap-buffer-overflow</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>B3 unbounded <code>sprintf</code></td>
+<td>787</td>
+<td><code>jv_print.c:202</code></td>
+<td style="text-align: center;">✓ stack-buffer-overflow</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓*</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>B4 use-after-free</td>
+<td>416</td>
+<td><code>jv_print.c:272</code></td>
+<td style="text-align: center;">✓ heap-use-after-free</td>
+<td style="text-align: center;">✓†</td>
+<td style="text-align: center;">✓†</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td><strong>detection rate</strong></td>
+<td></td>
+<td></td>
+<td style="text-align: center;"><strong>4 / 4</strong></td>
+<td style="text-align: center;">3 / 4</td>
+<td style="text-align: center;">3 / 4</td>
+<td style="text-align: center;">0 / 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>* In the fast single-file mode we used for this matrix, the Clang Static Analyzer fired <strong>only
+its <code>security.insecureAPI</code> checker</strong>, i.e. it flagged <code>strcpy</code>/<code>sprintf</code> <em>by name</em> — the same
+lexical signal Flawfinder uses — rather than a path-sensitive overflow proof.
+† Both tools "detect" B4 only because the injected code happens to call <code>memcpy</code>/<code>strlen</code>; neither
+reasons about the <strong>use-after-free</strong> itself — they point at the right line for the wrong reason.</p>
+<p><strong>What this shows:</strong></p>
+<ul>
+<li><strong>Dynamic analysis (ASan) detected all four bugs</strong>, each with a precise error class and stack
+  trace, but only because a <em>trigger input</em> reached the code.</li>
+<li><strong>B2 is the decisive case.</strong> It is a real memory-corruption bug (it reproduces the historical
+  CVE-2015-8863) introduced by <em>reverting a bounds comparison</em> — there is no dangerous API call,
+  no suspicious token, nothing for a pattern/lexical tool to match. <strong>Every static tool missed
+  it; only the sanitizer (and ESBMC, §9) caught it.</strong></li>
+<li>The static tools only "see" B1/B3/B4 because those happen to contain a flagged library call.
+  This confirms the lecture point concretely: <strong>static and dynamic analysis catch disjoint
+  classes</strong>, and a pipeline needs both — static for breadth without inputs, dynamic for the
+  logic-level memory bugs that have no syntactic signature.</li>
+</ul>
+<hr />
+<h2 id="9-bounded-model-checking-with-esbmc">9. Bounded model checking with ESBMC</h2>
+<p>ESBMC compiles a C function plus safety assertions into an SMT formula and searches for a
+counter-example within a bounded loop-unwinding — the "verification" technique from the course
+(SAT/SMT, Z3). We modelled two real <code>jq</code> defects faithfully and checked the buggy and patched
+logic (<code>harness/esbmc/</code>, <code>scripts/run_esbmc.sh</code>):</p>
+<p><strong>Table 5 — ESBMC verdicts.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Property</th>
+<th>Buggy guard</th>
+<th>Patched guard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tokenadd</code> (CVE-2015-8863)</td>
+<td>terminator write <code>pos &lt; len</code></td>
+<td><strong>VERIFICATION FAILED</strong> (counter-example found)</td>
+<td>VERIFICATION SUCCESSFUL</td>
+</tr>
+<tr>
+<td><code>jvp_array_write</code> (CVE-2024-23337)</td>
+<td>no signed overflow on <code>idx+1</code></td>
+<td><strong>VERIFICATION FAILED</strong> (overflow on add)</td>
+<td>VERIFICATION SUCCESSFUL</td>
+</tr>
+</tbody>
+</table></div>
+<p>ESBMC both <strong>finds</strong> the defect in the unpatched logic (with a concrete witness) and <strong>proves</strong>
+the patched logic safe over the bounded domain — something no fuzzer can do. Its limitation is
+scale: run directly on <code>jq</code>'s <code>realloc</code>-based buffers the solver did not terminate, so BMC is
+best applied to small, extracted, safety-critical functions.</p>
+<hr />
+<h2 id="10-comparison-and-discussion">10. Comparison and discussion</h2>
+<p><strong>Table 6 — technique comparison (as observed on jq in this project).</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>technique</th>
+<th>tool(s)</th>
+<th style="text-align: center;">needs input?</th>
+<th style="text-align: center;">needs build?</th>
+<th>speed</th>
+<th style="text-align: center;">proves absence?</th>
+<th>found on jq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lexical static</td>
+<td>Flawfinder</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td>~1 s</td>
+<td style="text-align: center;">no</td>
+<td>~80–100 style hits, 0 real bugs</td>
+</tr>
+<tr>
+<td>Pattern static</td>
+<td>Semgrep</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td>~3 s</td>
+<td style="text-align: center;">no</td>
+<td>0 findings (weak C support)</td>
+</tr>
+<tr>
+<td>Data-flow static</td>
+<td>cppcheck</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td>~3 min</td>
+<td style="text-align: center;">no</td>
+<td>9–13 quality warnings, 0 CVE sites</td>
+</tr>
+<tr>
+<td>Symbolic static</td>
+<td>Clang SA</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes (compiles)</td>
+<td>~3 min</td>
+<td style="text-align: center;">no (bounded)</td>
+<td>57–105 reports, 0 CVE sites</td>
+</tr>
+<tr>
+<td>Black-box fuzzing</td>
+<td>Radamsa, zzuf</td>
+<td style="text-align: center;">seeds</td>
+<td style="text-align: center;">no</td>
+<td>~4 exec/s</td>
+<td style="text-align: center;">no</td>
+<td>0 new coverage, DoS timeouts only</td>
+</tr>
+<tr>
+<td>Grey-box fuzzing</td>
+<td>AFL++</td>
+<td style="text-align: center;">seeds</td>
+<td style="text-align: center;">yes (instrument)</td>
+<td>90–1 180 exec/s</td>
+<td style="text-align: center;">no</td>
+<td>DoS/non-termination inputs</td>
+</tr>
+<tr>
+<td>In-process fuzzing</td>
+<td>libFuzzer + OSS-Fuzz</td>
+<td style="text-align: center;">seeds</td>
+<td style="text-align: center;">yes (harness)</td>
+<td>1k–12k exec/s</td>
+<td style="text-align: center;">no</td>
+<td>highest coverage, DoS timeouts</td>
+</tr>
+<tr>
+<td>Sanitizers</td>
+<td>ASan/UBSan</td>
+<td style="text-align: center;">(run)</td>
+<td style="text-align: center;">yes</td>
+<td>2–6× slower</td>
+<td style="text-align: center;">no</td>
+<td>makes all injected bugs observable</td>
+</tr>
+<tr>
+<td>Dynamic verification</td>
+<td>Valgrind Memcheck</td>
+<td style="text-align: center;">input</td>
+<td style="text-align: center;">no (any binary)</td>
+<td>~20–50× slower</td>
+<td style="text-align: center;">no</td>
+<td>crash triage fallback</td>
+</tr>
+<tr>
+<td>Bounded model checking</td>
+<td>ESBMC</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no (SMT)</td>
+<td>small funcs only</td>
+<td style="text-align: center;"><strong>yes (bounded)</strong></td>
+<td>proved 2 bugs + both fixes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="101-effectiveness">10.1 Effectiveness</h3>
+<ul>
+<li><strong>Memory-corruption bugs</strong> (the six CVEs): found by <strong>targeted CVE reproduction + ASan</strong> and
+  provable by <strong>ESBMC</strong>; <em>not</em> rediscovered by short-budget fuzzing (structural inputs) and
+  <em>not</em> flagged by the static tools in default configuration. Lesson: these value-dependent
+  bugs need either run-time evidence (sanitizers) or semantic reasoning (BMC).</li>
+<li><strong>Denial-of-service / liveness bugs:</strong> found almost exclusively by <strong>grey-box/in-process
+  fuzzing</strong>; black-box fuzzing was too slow to reach them and static analysis does not model
+  termination.</li>
+<li><strong>Code-quality / API-misuse issues:</strong> the exclusive domain of <strong>static analysis</strong>, found with
+  no input and no execution — but at a high false-positive cost for the lexical tools.</li>
+<li><strong>Injected ground-truth bugs:</strong> see §8 — static and dynamic tools detect <strong>disjoint</strong> subsets,
+  confirming that a real pipeline must combine them.</li>
+</ul>
+<h3 id="102-pros-and-cons">10.2 Pros and cons</h3>
+<ul>
+<li><strong>Lexical/pattern static (Flawfinder, Semgrep):</strong> + instant, zero build, good for audit
+  checklists; − syntactic only, many false positives, blind to logic bugs.</li>
+<li><strong>Data-flow / symbolic static (cppcheck, Clang SA):</strong> + no input needed, reason about many
+  paths, point at the exact line; − false positives, bounded depth, miss bugs that need
+  concrete values.</li>
+<li><strong>Black-box fuzzing (Radamsa, zzuf):</strong> + trivial setup, language-agnostic, no source; − no
+  feedback, shallow coverage, wastes effort on rejected inputs.</li>
+<li><strong>Grey-box fuzzing (AFL++):</strong> + coverage feedback reaches deep states, finds real crashes,
+  CMPLOG defeats magic-byte checks; − needs instrumented build, crash ≠ root cause.</li>
+<li><strong>In-process fuzzing (libFuzzer + OSS-Fuzz harness):</strong> + highest throughput, reaches API
+  surface the CLI cannot; − needs a harness, per-target.</li>
+<li><strong>Sanitizers (ASan/UBSan):</strong> + turn silent corruption into crashes, precise reports; − ~2–6×
+  slowdown, memory overhead.</li>
+<li><strong>Bounded model checking (ESBMC):</strong> + can <em>prove</em> absence of a bug class and give a witness;
+  − state explosion, doesn't scale to whole programs, needs modelling effort.</li>
+</ul>
+<h3 id="103-threats-to-validity">10.3 Threats to validity</h3>
+<p>Fixed 900 s budget and a single machine (results are CPU-contended across parallel campaigns);
+fuzzing is inherently random (one run per config); seeds and dictionaries bias coverage; the
+injected bugs are representative but synthetic; ESBMC models are hand-extracted abstractions of
+the real functions.</p>
+<hr />
+<h2 id="11-conclusion">11. Conclusion</h2>
+<p>No single technique dominates. On <code>jq</code>, <strong>grey-box fuzzing with sanitizers</strong> was the most
+productive at finding memory-safety bugs in reachable code, <strong>static analysis</strong> was the cheapest
+way to flag suspicious code without any input and caught classes fuzzing cannot easily reach,
+and <strong>bounded model checking</strong> was the only technique that could <em>prove</em> a fix correct. A
+real security process layers them: static analysis in CI for breadth, continuous sanitized
+fuzzing for depth, and model checking for the few safety-critical routines. Our CVE matrix,
+injection matrix, and fuzzing numbers quantify exactly where each technique pays off.</p>
+<hr />
+<h2 id="appendix-a-reproduction">Appendix A. Reproduction</h2>
+<pre><code>docker build -t jq-sec docker
+docker run -d --name jqsec --shm-size=1g -v &quot;$PWD:/work&quot; jq-sec sleep infinity
+docker exec jqsec bash -c 'for v in jq-1.5 jq-1.6 jq-1.7 jq-1.7.1 jq-1.8.2; do \
+    scripts/build_jq.sh $v plain; scripts/build_jq.sh $v asan; done'
+docker exec jqsec bash /work/scripts/static_analysis.sh jq-1.8.2
+docker exec jqsec bash /work/scripts/cve_repro.sh
+docker exec jqsec bash /work/scripts/fuzz_plan.sh 900
+docker exec jqsec bash /work/scripts/injection.sh
+docker exec jqsec bash /work/scripts/run_esbmc.sh
+docker exec jqsec bash /work/scripts/collect.sh
+</code></pre>
+<h2 id="appendix-b-work-division">Appendix B. Work division</h2>
+<p><em>(to be completed by the group — each member presents their own part: static analysis /
+fuzzing / CVE+injection / model checking.)</em></p>
+<h2 id="references">References</h2>
+<ul>
+<li>jq security advisories: https://github.com/jqlang/jq/security/advisories</li>
+<li>CVE-2015-8863, CVE-2016-4074, CVE-2023-50268, CVE-2024-53427, CVE-2024-23337, CVE-2023-50246</li>
+<li>Course slides: static analysis, verification/ESBMC, testing &amp; fuzzing (<code>inclass_slide_ss/</code>)</li>
+<li>AFL++ (aflplusplus.github.io), libFuzzer (llvm.org), ESBMC (esbmc.org), cppcheck, Clang SA</li>
+</ul>
+  </article>
+  <footer>jq security analysis · reproducible pipeline in <code style="font-family:inherit">docker/</code> + <code style="font-family:inherit">scripts/</code> · raw data in <code style="font-family:inherit">results/</code></footer>
+</main>

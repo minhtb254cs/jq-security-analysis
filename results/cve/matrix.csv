@@ -1,0 +1,31 @@
+cve,version,exit_code,verdict,first_report_line
+CVE-2015-8863,jq-1.5,1,VULNERABLE,==125293==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7166c3deba40 at pc 0x5fd4fb1a7079 bp 0x7fffe7e15b70 sp 0x7fffe7e15b68
+CVE-2015-8863,jq-1.6,0,not-triggered,
+CVE-2015-8863,jq-1.7,0,not-triggered,
+CVE-2015-8863,jq-1.7.1,0,not-triggered,
+CVE-2015-8863,jq-1.8.2,0,not-triggered,
+CVE-2016-4074,jq-1.5,1,VULNERABLE,AddressSanitizer:DEADLYSIGNAL
+CVE-2016-4074,jq-1.6,4,not-triggered,
+CVE-2016-4074,jq-1.7,5,not-triggered,
+CVE-2016-4074,jq-1.7.1,5,not-triggered,
+CVE-2016-4074,jq-1.8.2,5,not-triggered,
+CVE-2023-50246,jq-1.5,0,not-triggered,
+CVE-2023-50246,jq-1.6,0,not-triggered,
+CVE-2023-50246,jq-1.7,0,not-triggered,
+CVE-2023-50246,jq-1.7.1,0,not-triggered,
+CVE-2023-50246,jq-1.8.2,0,not-triggered,
+CVE-2023-50268,jq-1.5,4,not-triggered,
+CVE-2023-50268,jq-1.6,4,not-triggered,
+CVE-2023-50268,jq-1.7,1,VULNERABLE,==125431==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x6e10dd32f66c at pc 0x6467afb2b8e2 bp 0x7ffc9de784f0 sp 0x7ffc9de784e8
+CVE-2023-50268,jq-1.7.1,0,not-triggered,
+CVE-2023-50268,jq-1.8.2,5,not-triggered,
+CVE-2024-53427,jq-1.5,4,not-triggered,
+CVE-2024-53427,jq-1.6,4,not-triggered,
+CVE-2024-53427,jq-1.7,1,VULNERABLE,==125472==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x716f69b2f66c at pc 0x63e7fce0a8e2 bp 0x7ffd37f27e30 sp 0x7ffd37f27e28
+CVE-2024-53427,jq-1.7.1,1,VULNERABLE,==125481==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x6de12b52f230 at pc 0x5c28bd6e2752 bp 0x7ffd4440b130 sp 0x7ffd4440b128
+CVE-2024-53427,jq-1.8.2,5,not-triggered,
+CVE-2024-23337,jq-1.5,1,VULNERABLE,jv.c:244:29: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+CVE-2024-23337,jq-1.6,1,VULNERABLE,src/jv.c:245:29: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+CVE-2024-23337,jq-1.7,1,VULNERABLE,src/jv.c:865:29: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+CVE-2024-23337,jq-1.7.1,1,VULNERABLE,src/jv.c:860:29: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+CVE-2024-23337,jq-1.8.2,5,not-triggered,

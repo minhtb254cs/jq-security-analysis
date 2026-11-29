@@ -1,0 +1,2 @@
+def f(x): x * 2;4[.[] | reduce .[] as $x (0; J +
+$x)f(.)]

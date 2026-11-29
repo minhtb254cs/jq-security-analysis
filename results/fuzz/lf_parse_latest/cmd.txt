@@ -1,0 +1,2 @@
+[2026-11-28T05:58:57Z] start lf_parse_latest: /build/jq-1.8.2-libfuzzer/jq_fuzz_parse -max_total_time=900 -timeout=10 -rss_limit_mb=1536 -malloc_limit_mb=1024 -print_final_stats=1 -fork=1 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -artifact_prefix=/fuzz/lf_parse_latest/artifacts/ -dict=/AFLplusplus/dictionaries/json.dict
+[2026-11-28T06:14:07Z] end lf_parse_latest

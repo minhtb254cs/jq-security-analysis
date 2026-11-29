@@ -1,0 +1,1 @@
+(1e1000|tojson), ("abc" |  (now|todate), ([range(0;10;3)] | implode?), input_filename, $ENV.PWTH,ascii_downcase | explode)

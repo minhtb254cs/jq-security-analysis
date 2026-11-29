@@ -1,0 +1,17 @@
+# === Software Security / jq analysis project ===
+
+# --- Local / session scratch (harness junk, not project data) ---
+.claude/
+*.lock
+
+# --- Provided reference material: kept local only, NOT published to the repo ---
+# (Claude project notes, the lecturer's copyrighted slides, and the assignment spec.)
+CLAUDE.md
+inclass_slide_ss/
+Projects-20261 (1).pdf
+
+# --- OS / editor junk ---
+Thumbs.db
+.DS_Store
+*~
+*.swp

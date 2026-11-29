@@ -1,0 +1,1 @@
+limit(5; repeat(1)) | . csv? //666666as [$a, {b: $c}] ?// $d | $__loc__

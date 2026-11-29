@@ -1,0 +1,1 @@
+try error("x") catch . | ltrimstr("x") |  @base64d |64 | splits(", 0")

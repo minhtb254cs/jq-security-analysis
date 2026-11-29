@@ -1,0 +1,5 @@
+execs=3918
+secs=900
+execs_per_sec=4.3
+crashing_inputs=0
+hangs=55

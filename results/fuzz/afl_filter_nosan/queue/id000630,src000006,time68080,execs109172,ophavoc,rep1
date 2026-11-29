@@ -1,0 +1,1 @@
+"\(.a) is \(.b | tostring)" | test("^[a-z]+". "x")

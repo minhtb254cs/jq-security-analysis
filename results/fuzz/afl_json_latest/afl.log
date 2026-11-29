@@ -1,0 +1,106 @@
+[1;92m[+] [0mEnabled environment variable AFL_SKIP_CPUFREQ with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_NO_AFFINITY with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_TRY_AFFINITY with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_NO_UI with value 1[0m
+[1;92m[+] [0mEnabled environment variable ASAN_OPTIONS with value abort_on_error=1:symbolize=0:detect_leaks=0:allocator_may_return_null=1:malloc_limit_mb=1024:max_allocation_size_mb=1024[0m
+[1;94m[*] [0mSpinning up the fork server...[0m
+[1;92m[+] [0mAll right - new fork server model v1 is up.[0m
+[1;94m[*] [0mTarget map size: 14446[0m
+[0;36mafl-fuzz++5.04a[0m
+[0;32mLicensed under AGPL-3.0-or-later. A (good cause donation) commercial license is
+available to companies that do not want to use the AGPL, see LICENSE.COMMERCIAL.
+[0m[1;92m[+] [0mAFL++ is maintained by Marc "van Hauser" Heuse, Dominik Maier, Andrea Fioraldi and Heiko "hexcoder" Eißfeldt[0m
+[1;92m[+] [0mAFL++ is open source, get it at https://github.com/AFLplusplus/AFLplusplus[0m
+[1;92m[+] [0mNOTE: AFL++ >= v3 has changed defaults and behaviours - see README.md[0m
+[1;92m[+] [0mNo -M/-S set, autoconfiguring for "-S default"[0m
+[1;94m[*] [0mGetting to work...[0m
+[1;92m[+] [0mUsing exploration-based constant power schedule (EXPLORE)[0m
+[1;92m[+] [0mEnabled testcache with 50 MB[0m
+[1;92m[+] [0mGenerating fuzz data with a length of min=1 max=1048576[0m
+[1;92m[+] [0mFrameShift status: enabled (10% overhead configured)[0m
+[1;94m[*] [0mChecking core_pattern...[0m
+
+[1;91m[-] [0mYour system is configured to send core dump notifications to an
+    external utility. This will cause issues: there will be an extended delay
+    between stumbling upon a crash and having this information relayed to the
+    fuzzer via the standard waitpid() API.
+    If you're just experimenting, set 'AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1'.
+
+    To avoid having crashes misinterpreted as timeouts, please 
+    temporarily modify /proc/sys/kernel/core_pattern, like so:
+
+    echo core | sudo tee /proc/sys/kernel/core_pattern
+[1;92m[+] [0mDisabling the UI because AFL_NO_UI is set.[0m
+[1;92m[+] [0mYou have 12 CPU cores and 5 runnable tasks (utilization: 42%).[0m
+[1;92m[+] [0mTry parallel jobs - see /usr/local/share/doc/afl/fuzzing_in_depth.md#c-using-multiple-cores[0m
+[1;94m[*] [0mSetting up output directories...[0m
+[1;94m[*] [0mChecking CPU core loadout...[0m
+[1;92m[+] [0mTrying to bind to CPU #7 (fully free).[0m
+[1;94m[*] [0mValidating target binary...[0m
+[1;94m[*] [0mScanning '/work/seeds/json'...[0m
+[1;94m[*] [0mCreating hard links for all input files...[0m
+[1;92m[+] [0mLoaded a total of 11 seeds.[0m
+[1;92m[+] [0mCoverage target: /build/jq-1.8.2-afl/jq[0m
+[1;94m[*] [0mNo auto-generated dictionary tokens to reuse.[0m
+[1;94m[*] [0mLoading extra dictionary from '/AFLplusplus/dictionaries/json.dict' (level 0)...[0m
+[1;94m[*] [0mLoaded 44 extra tokens, size range 1 B to 12 B.[0m
+[1;92m[+] [0mLoaded a total of 44 extras.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000000,time:0,execs:0,orig:bignum.json'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /fuzz/afl_json_latest/default/queue/id:000000,time:0,execs:0,orig:bignum.json[0m
+[1;90m    len = 85, map size = 1087, exec speed = 9020 us, hash = 88d2ac829be64978
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000001,time:0,execs:0,orig:bom.json'...[0m
+[1;90m    len = 15, map size = 1050, exec speed = 8529 us, hash = bcb630ea2b4682b1
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000002,time:0,execs:0,orig:json_seq.json'...[0m
+[1;90m    len = 16, map size = 934, exec speed = 8485 us, hash = 46a0b0132012e505
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000003,time:0,execs:0,orig:nested.json'...[0m
+[1;90m    len = 34, map size = 1057, exec speed = 9053 us, hash = cbaadcb5f7359643
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000004,time:0,execs:0,orig:numbers.json'...[0m
+[1;90m    len = 56, map size = 1124, exec speed = 10017 us, hash = 540c866db0d2846a
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000005,time:0,execs:0,orig:obj.json'...[0m
+[1;90m    len = 39, map size = 1093, exec speed = 8402 us, hash = 7fe00d2e786b7bd1
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000006,time:0,execs:0,orig:special.json'...[0m
+[1;90m    len = 43, map size = 1284, exec speed = 8676 us, hash = 690951cb6ae5c201
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000007,time:0,execs:0,orig:stream.json'...[0m
+[1;90m    len = 59, map size = 1100, exec speed = 8459 us, hash = 37ccbb27bbe2b561
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000008,time:0,execs:0,orig:trailing_comma.json'...[0m
+[1;90m    len = 10, map size = 947, exec speed = 9627 us, hash = 7b8b40daeb0d2d3b
+[0m[1;94m[*] [0mAttempting dry run with 'id:000009,time:0,execs:0,orig:unicode.json'...[0m
+[1;90m    len = 22, map size = 952, exec speed = 7979 us, hash = b787c54cda96a524
+[0m[1;94m[*] [0mAttempting dry run with 'id:000010,time:0,execs:0,orig:users.json'...[0m
+[1;90m    len = 80, map size = 1094, exec speed = 9061 us, hash = e5454e5ac8378507
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;92m[+] [0mAll test cases processed.[0m
+[1;92m[+] [0mHere are some useful stats:
+
+[1;90m    Test case count : [0m10 favored, 9 variable, 0 ignored, 11 total
+[1;90m       Bitmap range : [0m934 to 1284 bits (average: 1065.64 bits)
+[1;90m        Exec timing : [0m7979 to 10.0k us (average: 8861 us)
+[0m
+[1;94m[*] [0m-t option specified. We'll use an exec timeout of 2000 ms.[0m
+[1;92m[+] [0mAll set and ready to roll![0m
+[1;94m[*] [0mEntering queue cycle 1
+[0m
+[1;94m[*] [0mFuzzing test case #0 (11 total, 0 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=9020, hits=0, map=1087, ascii=0, run_time=0:00:00:00, cvg=9.95%) FS (t=0:00:00:00 (0.00%), st=0, avg=0 ms, found=0/0)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /fuzz/afl_json_latest/default/queue/id:000098,src:000000,time:11929,execs:1652,op:havoc,rep:1[0m
+[1;94m[*] [0mFuzzing test case #1 (180 total, 0 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=8529, hits=0, map=1050, ascii=0, run_time=0:00:01:56, cvg=10.57%) FS (t=0:00:00:00 (0.00%), st=0, avg=0 ms, found=0/0)...[0m
+[1;94m[*] [0mFuzzing test case #3 (301 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=9053, hits=0, map=1057, ascii=0, run_time=0:00:12:23, cvg=11.04%) FS (t=0:00:00:00 (0.02%), st=4, avg=162 ms, found=0/1)...[0m
+[1;94m[*] [0mFuzzing test case #5 (305 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=8402, hits=0, map=1093, ascii=0, run_time=0:00:12:32, cvg=11.04%) FS (t=0:00:00:00 (0.03%), st=12, avg=131 ms, found=0/2)...[0m
+[1;94m[*] [0mFuzzing test case #6 (305 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=4, favorite=1, was_fuzzed=0, exec_us=8676, hits=0, map=1284, ascii=0, run_time=0:00:12:34, cvg=11.04%) FS (t=0:00:00:00 (0.07%), st=36, avg=169 ms, found=0/3)...[0m
+[?25h[1;91m
+
++++ Testing aborted programmatically +++
+[0m[1;93m[!] [0mTime limit was reached
+[1;94m[*] [0mStatistics: 327 new corpus items found, 11.10% coverage achieved, 0 crashes saved, 1 timeouts saved, total runtime 0 days, 0 hrs, 15 min, 17 sec[0m
+[1;94m[*] [0mWriting /fuzz/afl_json_latest/default/fastresume.bin ...[0m
+[1;92m[+] [0mfastresume.bin successfully written with 247474 bytes.[0m
+[1;92m[+] [0mWe're done here. Have a nice day!
+[0m

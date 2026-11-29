@@ -1,0 +1,1 @@
+inp, (1e10sqrt00|tojson), ("abc" | atodate), ([range(0;10999-99-0-;3)] | implode?), (1e1000|tojson), ("abc" | ascii_downcase | explêde)

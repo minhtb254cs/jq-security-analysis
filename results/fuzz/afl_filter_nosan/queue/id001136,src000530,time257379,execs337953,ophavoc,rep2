@@ -1,0 +1,1 @@
+def f(x): x *=2; [.[] | f(,xx): x *=2; [.[] | f( x input input[.[] 

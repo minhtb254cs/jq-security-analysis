@@ -1,0 +1,1 @@
+try error("x") catch . | 00%00000."x")| splits(", *")

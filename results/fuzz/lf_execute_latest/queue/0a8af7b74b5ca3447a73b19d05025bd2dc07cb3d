@@ -1,0 +1,1 @@
+label $out | borhpath(..) | g | strpt i

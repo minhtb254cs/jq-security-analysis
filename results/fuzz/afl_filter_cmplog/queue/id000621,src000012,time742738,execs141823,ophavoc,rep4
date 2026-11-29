@@ -1,0 +1,1 @@
+limit(5; repeat(1)) | . as [$a, {b: $c}] ?// $ase64d | @Vri | @csv? /. @sid4| $__Uoc__

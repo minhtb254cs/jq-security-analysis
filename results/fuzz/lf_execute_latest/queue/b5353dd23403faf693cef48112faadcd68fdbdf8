@@ -1,0 +1,1 @@
+setpcth(["a["a"" then .+1 elsm ."" then .+1 else .  then end) | getpath(["x",0,"b"]=="number" then .+1 else . end) | getpath(["x"]) |= . // 1

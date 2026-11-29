@@ -1,0 +1,1 @@
+setpath(["a"=="number" t,0,"b"]; 1) | delpaths([["a"]]) | walk(if type=="number" then .+1 else . e~d) | getpath(["x"]) |= . // 1

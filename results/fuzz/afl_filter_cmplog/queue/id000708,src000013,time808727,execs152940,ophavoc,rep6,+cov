@@ -1,0 +1,1 @@
+anput_filename, $ENV.PPATH, (nowdate|todate), ([rnge(0;10;3)] |implode?), (1e1111111000|tojson), ("abc" | ascii_downcase | explode,

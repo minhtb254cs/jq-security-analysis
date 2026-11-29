@@ -1,0 +1,1 @@
+reduce .[] as $xxxxxxxxxxxxxxx (0; . + $x)b

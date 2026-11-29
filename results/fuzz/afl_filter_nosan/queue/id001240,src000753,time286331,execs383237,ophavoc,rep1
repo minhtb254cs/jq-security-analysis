@@ -1,0 +1,1 @@
+try error("xככength,def f(x)כככככככככככככ") catch . | ltrimstr("x") | splits(",**")

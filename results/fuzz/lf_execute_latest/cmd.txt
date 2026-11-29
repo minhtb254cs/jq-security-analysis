@@ -1,0 +1,2 @@
+[2026-11-28T05:58:58Z] start lf_execute_latest: /build/jq-1.8.2-libfuzzer/jq_fuzz_execute -max_total_time=900 -timeout=10 -rss_limit_mb=1536 -malloc_limit_mb=1024 -print_final_stats=1 -fork=1 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -artifact_prefix=/fuzz/lf_execute_latest/artifacts/ -dict=/work/dict/jq_filter.dict
+[2026-11-28T06:14:31Z] end lf_execute_latest

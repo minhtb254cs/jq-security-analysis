@@ -1,0 +1,1 @@
+try error("xch . | ltr") catch . | ltrimstr("x") | splits(", *")

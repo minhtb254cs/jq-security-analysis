@@ -1,0 +1,1 @@
+setpath(["a"" then .+10else . end) | getpath(["x",0,"b"]; 1) |typcatchumber" the.n +1 else . end .+1 else . end) ƒ getpath(["x"]) |= . // 2

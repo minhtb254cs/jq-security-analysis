@@ -1,0 +1,1 @@
+label $out | foreach .[] as $i (0; .ÕÎÄß–™ßÓ > 3 then ., . > 3 then ., breaknd)

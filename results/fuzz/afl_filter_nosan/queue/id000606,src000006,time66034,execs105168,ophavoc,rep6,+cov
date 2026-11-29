@@ -1,0 +1,1 @@
+"anda* i$ENV.b | tostrin)" | test("^[aBz]0"; "x")

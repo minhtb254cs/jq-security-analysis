@@ -1,0 +1,1 @@
+path(.N) | getpath(.) | strptime("%Y-%m-%d")? | mktime

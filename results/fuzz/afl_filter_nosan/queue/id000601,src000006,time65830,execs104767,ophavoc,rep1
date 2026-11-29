@@ -1,0 +1,1 @@
+"\(.a) is \(.b | tostri) is \(.b | tostring)" | test("^ng)" | test("^[a-z]+"; "x")

@@ -1,0 +1,5 @@
+bug,injected_line,cppcheck,flawfinder,clang_sa
+bug1,151,no,YES,YES
+bug2,425,no,no,no
+bug3,200,no,YES,YES
+bug4,272,no,YES,YES

@@ -1,0 +1,6 @@
+files analysed: 19
+loc: 17623
+cppcheck 185s Cppcheck 2.13.0
+scan-build 176s Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+flawfinder 1s 2.0.20
+semgrep 3s 1.187.0

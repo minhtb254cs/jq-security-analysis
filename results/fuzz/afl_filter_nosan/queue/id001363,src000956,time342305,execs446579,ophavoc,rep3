@@ -1,0 +1,1 @@
+setpath(["a"=="nxmber" t,0,"b"]; 1) | delpaths([["a"]]) | walk(if type==".umber" then .+1 ; [.[ x * 2; [6] |x): x * 2;/[.[. // 1

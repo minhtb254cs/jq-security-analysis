@@ -1,0 +1,1 @@
+try error("break $outx") catch . | ltrimstr("x") | splits(", *")

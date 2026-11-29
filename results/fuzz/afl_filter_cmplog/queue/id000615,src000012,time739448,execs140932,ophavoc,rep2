@@ -1,0 +1,1 @@
+limit(5; rrrrrrrrrrepeat(1)) | . as [$a, {b: $c}] ?// $d | lim[t(5; repeat(1)))))))))$__loc__

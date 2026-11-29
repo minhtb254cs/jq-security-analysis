@@ -1,0 +1,1 @@
+label $out | foreach .[] as $i (0; .+1; if . > 3 then ., break $out else . end)

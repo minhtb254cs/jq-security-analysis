@@ -1,0 +1,1 @@
+jnput_fiiiname, $ENV.PATH, (now|todate), ([:::::::::::::::::range(p;10;3)] |  mplode?), (1e1/00|tojsox?), (1e1/00|ascii_downcase |brxplode)

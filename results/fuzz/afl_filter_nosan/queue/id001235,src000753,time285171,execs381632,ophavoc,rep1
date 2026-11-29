@@ -1,0 +1,1 @@
+try error("xллллллллллллллл") catch . | ltrimstr("x") | splits("€А*")

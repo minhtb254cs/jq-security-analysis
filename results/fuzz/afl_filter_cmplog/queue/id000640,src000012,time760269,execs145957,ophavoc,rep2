@@ -1,0 +1,1 @@
+limit(5; at(1)) | . as [$a, $a, {b: $c}_loc__

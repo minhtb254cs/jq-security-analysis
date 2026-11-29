@@ -1,0 +1,1 @@
+try paths("x") catch . | ltrimstr("x") | splits(", *")

@@ -1,0 +1,1 @@
+input_filename, $ENV.PATH, (now|todate), ([range(0;10;3)] | implode?), (1e1000|tojson), ("abc"""""""""""""""""""""" |it(5; repeat(1) | $d | $ase | explode)

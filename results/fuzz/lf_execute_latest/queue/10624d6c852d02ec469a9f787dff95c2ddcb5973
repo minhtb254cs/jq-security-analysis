@@ -1,0 +1,1 @@
+label $out | borhpget?ath([reduce .[] as $x (0; . + $x)eachts(qrthÿÿ(.) | getpg | strpt i
