@@ -1,0 +1,9 @@
+# per-iteration cost of the black-box loop components (100 iterations each, idle machine, 2026-12-12T16:55:20Z)
+radamsa, seed read from /work bind mount      8.3 ms/iter
+radamsa, seed copied into the container       3.8 ms/iter
+zzuf, seed in the container                   2.4 ms/iter
+jq-1.7.1 ASan+UBSan build: jq . seed         11.1 ms/iter
+jq-1.7.1 plain build: jq . seed               3.0 ms/iter
+# black-box loop alone, new run_blackbox.sh (local seeds, 1 s timeout), 30 s, no other load:
+execs=1400
+execs_per_sec=46.6

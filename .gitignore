@@ -15,3 +15,8 @@ Thumbs.db
 .DS_Store
 *~
 *.swp
+
+# --- submission archives & scratch (not source) ---
+*.zip
+jq-project-revision_1/
+~$*

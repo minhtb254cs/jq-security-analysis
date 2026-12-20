@@ -1,0 +1,14 @@
+run,basis,inputs,exp_literal,neg,multi,exp10,neg_exp10,all3
+seeds,all seeds,11,3,0,1,0,0,0
+C_afl_nobignum_r1,kept corpus,522,161,3,28,0,0,0
+C_afl_nobignum_r2,kept corpus,519,202,4,36,0,0,0
+C_afl_nobignum_r3,kept corpus,496,237,3,128,3,0,0
+C_afl_r1,kept corpus,522,219,3,105,4,0,0
+C_afl_r2,kept corpus,550,219,4,102,2,0,0
+C_afl_r3,kept corpus,577,216,9,95,4,0,0
+C_radamsa_r1,every input,52968,12325,621,4904,96,2,1
+C_radamsa_r2,every input,52893,12455,605,4978,83,11,9
+C_radamsa_r3,every input,52859,12453,608,5007,119,6,5
+C_zzuf_r1,every input,62280,13815,74,2640,0,0,0
+C_zzuf_r2,every input,62127,13704,67,2647,0,0,0
+C_zzuf_r3,every input,62132,13696,77,2566,0,0,0

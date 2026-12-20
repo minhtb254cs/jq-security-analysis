@@ -1,0 +1,68 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2865751553
+INFO: Loaded 1 modules   (28147 inline 8-bit counters): 28147 [0x5cf78d08a530, 0x5cf78d091323), 
+INFO: Loaded 1 PC tables (28147 PCs): 28147 [0x5cf78d091328,0x5cf78d0ff258), 
+/build/jq-1.7.1-libfuzzer/jq_fuzz_execute: Running 1 inputs 1 time(s) each.
+Running: /work/results/fuzz/lf_harness_poc/poc_53427.fdp
+=================================================================
+==3962705==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x70123a727470 at pc 0x5cf78cf0904a bp 0x7ffd33f41100 sp 0x7ffd33f410f8
+WRITE of size 2 at 0x70123a727470 thread T0
+    #0 0x5cf78cf09049 in decNumberCopy /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:3375:45
+    #1 0x5cf78cf210f5 in decNaNs /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:7706:33
+    #2 0x5cf78cf054e5 in decCompareOp /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:6085:7
+    #3 0x5cf78cf04c14 in decNumberCompare /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:858:3
+    #4 0x5cf78ce9b109 in jvp_number_cmp /build/jq-1.7.1-libfuzzer/src/jv.c:748:5
+    #5 0x5cf78ce9e9b3 in jvp_number_equal /build/jq-1.7.1-libfuzzer/src/jv.c:773:10
+    #6 0x5cf78ce9e9b3 in jv_equal /build/jq-1.7.1-libfuzzer/src/jv.c:1917:11
+    #7 0x5cf78cf6a8e0 in binop_notequal /build/jq-1.7.1-libfuzzer/src/builtin.c:438:19
+    #8 0x5cf78cf6a8e0 in f_notequal /build/jq-1.7.1-libfuzzer/src/builtin.c:55:1
+    #9 0x5cf78ce8ca83 in jq_next /build/jq-1.7.1-libfuzzer/src/execute.c:918:21
+    #10 0x5cf78ce819fa in LLVMFuzzerTestOneInput /build/jq-1.7.1-libfuzzer/tests/jq_fuzz_execute.cpp:28:23
+    #11 0x5cf78cd7cbcf in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/build/jq-1.7.1-libfuzzer/jq_fuzz_execute+0x185bcf) (BuildId: eb902cba0e88c68e4957d45457e41fbd69e9cd9d)
+    #12 0x5cf78cd64693 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/build/jq-1.7.1-libfuzzer/jq_fuzz_execute+0x16d693) (BuildId: eb902cba0e88c68e4957d45457e41fbd69e9cd9d)
+    #13 0x5cf78cd6a971 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/build/jq-1.7.1-libfuzzer/jq_fuzz_execute+0x173971) (BuildId: eb902cba0e88c68e4957d45457e41fbd69e9cd9d)
+    #14 0x5cf78cd96ed6 in main (/build/jq-1.7.1-libfuzzer/jq_fuzz_execute+0x19fed6) (BuildId: eb902cba0e88c68e4957d45457e41fbd69e9cd9d)
+    #15 0x74123c8111c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x74123c81128a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x5cf78cd5ef04 in _start (/build/jq-1.7.1-libfuzzer/jq_fuzz_execute+0x167f04) (BuildId: eb902cba0e88c68e4957d45457e41fbd69e9cd9d)
+
+Address 0x70123a727470 is located in stack of thread T0 at offset 48 in frame
+    #0 0x5cf78ce9af67 in jvp_number_cmp /build/jq-1.7.1-libfuzzer/src/jv.c:737
+
+  This frame has 1 object(s):
+    [32, 48) 'res' (line 743) <== Memory access at offset 48 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /build/jq-1.7.1-libfuzzer/src/decNumber/decNumber.c:3375:45 in decNumberCopy
+Shadow bytes around the buggy address:
+  0x70123a727180: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x70123a727200: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x70123a727280: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x70123a727300: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x70123a727380: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0x70123a727400: f1 f1 f1 f1 00 00 f3 f3 f1 f1 f1 f1 00 00[f3]f3
+  0x70123a727480: f1 f1 f1 f1 04 f3 f3 f3 f1 f1 f1 f1 f8 f3 f3 f3
+  0x70123a727500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x70123a727580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x70123a727600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x70123a727680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3962705==ABORTING

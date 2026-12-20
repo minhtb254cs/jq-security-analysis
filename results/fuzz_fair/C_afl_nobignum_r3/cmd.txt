@@ -1,0 +1,2 @@
+[2026-12-12T11:54:45Z] start C_afl_nobignum_r3: afl-fuzz -i /fuzz/seeds_nobignum -o /fuzz/C_afl_nobignum_r3 -m none -t 1000 -V 1800 -s 3 -- /build/jq-1.7-afl/jq . @@
+[2026-12-12T12:24:48Z] end C_afl_nobignum_r3 rc=0

@@ -1,6 +1,9 @@
 label,mode,inputs,lines_pct,lines_covered,lines_total
-afl_filter_nosan,filter,2063,64.7,12851,19866
-afl_filter_latest,filter,763,60.1,11939,19866
-afl_json_latest,json,338,36.7,7286,19866
-seeds_only,filter,17,45.8,9100,19866
-afl_filter_nosan,filter,2063,lcov-failed,-,-,-
+seeds_only,filter,17,45.81,4550,9933
+afl_filter_latest,filter,763,60.10,5970,9933
+afl_filter_nosan,filter,2063,64.69,6426,9933
+afl_json_latest,json,338,36.68,3643,9933
+A_seeds_json,json,11,36.82,3453,9378
+A_afl_r1,json,414,38.08,3571,9378
+A_radamsa_r1,json,30277,37.94,3558,9378
+A_zzuf_r1,json,35890,37.79,3544,9378

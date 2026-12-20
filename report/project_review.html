@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rà soát dự án jq</title>
+<meta name="claude:search" content="Internal project-audit report for a software-security coursework project that applied static and dynamic security analysis to the jq JSON processor. It lays out the Docker pipeline, the five experiments and their key numbers, how build and measurement problems were fixed, the methodology for drawing conclusions, and a table mapping each claim to the results file that backs it so the reader can verify it. Written in Vietnamese; reads like an engineering audit or verification report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* layout: single reading column; tables scroll inside; mono for file paths + data */
+  --bg:#eef1f5; --surface:#ffffff; --ink:#1b2432; --muted:#586577; --faint:#7a8698;
+  --line:#dce2ea; --accent:#2f5fd0; --accent-soft:#e7eefc;
+  --good:#1f854a; --warn:#9a6705; --bad:#be3a3a;
+  --good-bg:#e6f3ec; --warn-bg:#f6edda; --bad-bg:#f7e5e5;
+  --code-bg:#eceff4;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#161c25; --ink:#e7ecf3; --muted:#9aa7b9; --faint:#7d8a9c;
+  --line:#28323f; --accent:#6f95ff; --accent-soft:#1c2740;
+  --good:#46c483; --warn:#e3a846; --bad:#f06d6d;
+  --good-bg:#15271d; --warn-bg:#2a2314; --bad-bg:#2c1818;
+  --code-bg:#1b222c; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#161c25; --ink:#e7ecf3; --muted:#9aa7b9; --faint:#7d8a9c;
+  --line:#28323f; --accent:#6f95ff; --accent-soft:#1c2740;
+  --good:#46c483; --warn:#e3a846; --bad:#f06d6d;
+  --good-bg:#15271d; --warn-bg:#2a2314; --bad-bg:#2c1818;
+  --code-bg:#1b222c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:900px; margin:0 auto; padding:0 max(18px,4vw) 72px}
+header.top{padding:56px 0 28px; border-bottom:1px solid var(--line); margin-bottom:8px}
+.eyebrow{font-family:var(--font-mono); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 12px}
+h1{font-size:clamp(28px,5vw,40px); line-height:1.12; margin:0 0 14px; font-weight:700; text-wrap:balance; letter-spacing:-.01em}
+.lede{font-size:17px; color:var(--muted); margin:0; max-width:64ch}
+section{padding:34px 0; border-bottom:1px solid var(--line)}
+h2{font-size:22px; font-weight:700; margin:0 0 6px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+h2 .n{font-family:var(--font-mono); font-size:15px; color:var(--accent); font-weight:600}
+h3{font-size:16px; font-weight:600; margin:22px 0 6px}
+p{margin:10px 0; max-width:66ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--font-mono); font-size:.88em}
+p code,li code,td code{background:var(--code-bg); padding:.08em .38em; border-radius:5px; font-size:.84em}
+ul,ol{max-width:66ch; padding-left:22px; margin:10px 0}
+li{margin:6px 0}
+.rule{color:var(--muted); font-size:14.5px; background:var(--accent-soft); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 8px 8px 0; margin:18px 0}
+.rule b{color:var(--ink)}
+pre.diagram{
+  font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted);
+  background:var(--code-bg); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; overflow-x:auto; margin:16px 0; white-space:pre;
+}
+.scroll{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:10px}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:520px}
+th,td{text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{background:var(--code-bg); font-weight:600; font-size:12.5px; letter-spacing:.02em; color:var(--muted); white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.file,td .file{font-family:var(--font-mono); font-size:12.5px; color:var(--muted)}
+.pill{display:inline-block; font-family:var(--font-mono); font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; letter-spacing:.02em}
+.pill.good{background:var(--good-bg); color:var(--good)}
+.pill.warn{background:var(--warn-bg); color:var(--warn)}
+.pill.bad{background:var(--bad-bg); color:var(--bad)}
+.exp{margin:18px 0; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:12px}
+.exp h3{margin-top:0; display:flex; align-items:center; gap:10px}
+.exp .src{font-family:var(--font-mono); font-size:12px; color:var(--faint); display:block; margin-top:2px}
+.exp p{margin:8px 0; font-size:14.5px}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:16px 0}
+.stat{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+.stat .k{font-size:13px; color:var(--muted); margin:0 0 4px}
+.stat .v{font-family:var(--font-mono); font-size:19px; font-weight:600; color:var(--ink); line-height:1.2}
+.stat .v small{font-size:13px; color:var(--muted); font-weight:400}
+footer{padding-top:28px; color:var(--faint); font-size:13px}
+footer p{max-width:none}
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin:14px 0 0}
+@media (max-width:460px){ body{font-size:15px} .wrap{padding-bottom:56px} header.top{padding-top:40px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Rà soát &amp; kiểm chứng nội bộ</p>
+  <h1>Rà soát dự án: phân tích bảo mật tĩnh &amp; động cho jq</h1>
+  <p class="lede">Toàn cảnh pipeline, việc đã làm, cách xử lý sự cố, phương pháp rút kết luận, và bảng đối chiếu để tự kiểm tra từng con số. Nguyên tắc nền: mọi số liệu truy ngược về một file trong <code>results/</code>.</p>
+  <div class="legend">
+    <span><span class="pill good">PASS</span> làm được / khớp</span>
+    <span><span class="pill warn">CAVEAT</span> hạn chế đã ghi</span>
+    <span><span class="pill bad">FIXED</span> từng sai, đã sửa</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span> Pipeline tổng thể</h2>
+  <p>Toàn bộ công cụ Linux chạy trong một image Docker; cùng một bộ mã nguồn jq được biên dịch thành 7 biến thể, mỗi biến thể phục vụ một công cụ.</p>
+  <pre class="diagram">Windows 11 (host)
+  └── Docker image "jq-sec"  ← docker/Dockerfile
+        AFL++ base + cppcheck · clang/scan-build · flawfinder · semgrep
+                     · valgrind · radamsa · zzuf · ESBMC
+        │
+   container "jqsec"  ──mount──  thư mục dự án  ↔  /work
+        │
+   5 phiên bản jq (1.5 → 1.8.2)  ×  7 biến thể build
+   plain · asan · afl · aflplain · cmplog · cov · libfuzzer
+        │
+   5 thí nghiệm ─► results/ (raw) ─► collect.sh ─► results/summary/*.csv ─► report/</pre>
+  <div class="rule"><b>Nguyên tắc vàng (CLAUDE.md):</b> mọi con số trong báo cáo phải đến từ một file trong <code>results/</code> — đây là thứ cho phép kiểm tra lại.</div>
+</section>
+
+<section>
+  <h2><span class="n">02</span> Luồng thực thi <code>run_all.sh</code></h2>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>Bước</th><th>Script</th><th>Kết quả</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Build 7 biến thể × 5 bản</td><td class="file">build_jq.sh</td><td class="file">/build/&lt;tag&gt;-&lt;variant&gt;/jq</td></tr>
+      <tr><td>2</td><td>Phân tích tĩnh</td><td class="file">static_analysis.sh</td><td class="file">results/static/</td></tr>
+      <tr><td>3</td><td>Tái hiện CVE</td><td class="file">cve_repro.sh</td><td class="file">results/cve/matrix.csv</td></tr>
+      <tr><td>4</td><td>Fuzzing (900s/seed)</td><td class="file">fuzz_plan.sh · run_afl/libfuzzer/blackbox.sh</td><td class="file">results/fuzz/</td></tr>
+      <tr><td>5</td><td>Coverage (gcov)</td><td class="file">cov_fast.sh</td><td class="file">results/fuzz/coverage.csv</td></tr>
+      <tr><td>6</td><td>Tiêm lỗi</td><td class="file">injection.sh · injection_score.py</td><td class="file">results/injection/</td></tr>
+      <tr><td>7</td><td>Model checking</td><td class="file">run_esbmc.sh</td><td class="file">results/esbmc/</td></tr>
+      <tr><td>8</td><td>Gom bảng tổng hợp</td><td class="file">collect.sh</td><td class="file">results/summary/*.csv</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">03</span> Đã làm được gì — 5 thí nghiệm</h2>
+
+  <div class="exp">
+    <h3><span class="pill good">PASS</span> 3.1 · Phân tích tĩnh (4 công cụ × 5 bản)</h3>
+    <span class="src">results/summary/static.csv</span>
+    <p>cppcheck 9–13 · Clang SA 57–105 · Flawfinder 79–100 · Semgrep 0. Triage (mẫu 20): gần như toàn false positive theo tên hàm; <b>0 công cụ tĩnh chạm đúng điểm CVE</b> ở cấu hình mặc định.</p>
+  </div>
+
+  <div class="exp">
+    <h3><span class="pill good">PASS</span> 3.2 · Fuzzing có đối chứng (900s, cùng seed)</h3>
+    <span class="src">results/summary/fuzz.csv · results/fuzz/coverage.csv</span>
+    <div class="grid">
+      <div class="stat"><p class="k">AFL no-san vs black-box</p><p class="v">~290× <small>execs (1.08M vs ~3.7k)</small></p></div>
+      <div class="stat"><p class="k">Cái giá sanitizer</p><p class="v">~6× <small>chậm · 64.7% → 60.1% dòng</small></p></div>
+      <div class="stat"><p class="k">libFuzzer parse (đã sửa)</p><p class="v">4308 <small>exec/s</small></p></div>
+    </div>
+    <p>Black-box lưu <b>0</b> input coverage mới. Trên bản mới chỉ tìm ra DoS (hang), 0 crash bộ nhớ.</p>
+  </div>
+
+  <div class="exp">
+    <h3><span class="pill good">PASS</span> 3.3 · Tái hiện CVE (6 CVE × 5 bản, ASan/UBSan)</h3>
+    <span class="src">results/summary/cve_matrix.csv</span>
+    <p>Khớp advisory; phát hiện <b>CVE-2024-53427 vẫn sống trên 1.7.1</b> → bản vá CVE-2023-50268 chưa triệt để. Trung thực: CVE-2023-50246 không có reproducer → ghi <code>–</code>, không bịa.</p>
+  </div>
+
+  <div class="exp">
+    <h3><span class="pill good">PASS</span> 3.4 · Tiêm lỗi (4 lỗi CWE)</h3>
+    <span class="src">results/summary/injection_matrix.csv · static_scored.csv</span>
+    <p>ASan bắt <b>4/4</b>; tĩnh true-detect <b>0/4</b>, location-only 3/4; <b>bug2</b> (off-by-one, không có tên hàm nguy hiểm) mọi công cụ tĩnh đều miss.</p>
+  </div>
+
+  <div class="exp">
+    <h3><span class="pill good">PASS</span> 3.5 · ESBMC — chứng minh hình thức</h3>
+    <span class="src">results/esbmc/summary.txt</span>
+    <p>2 mô hình (tokenadd, array_write): bản lỗi → <b>VERIFICATION FAILED</b> (phản ví dụ); bản vá → <b>SUCCESSFUL</b>.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span> Cách xử lý sự cố</h2>
+  <p>Mỗi sự cố đều tìm nguyên nhân gốc rồi sửa — không che giấu.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Vấn đề</th><th>Nguyên nhân gốc</th><th>Cách xử lý</th></tr></thead>
+    <tbody>
+      <tr><td>Build Radamsa fail</td><td>DNS / tải Owl Lisp</td><td>apt + fallback nguồn, non-fatal</td></tr>
+      <tr><td>jq-1.5 build lỗi</td><td><code>--with-oniguruma=yes</code> thành prefix; <code>builtin.inc</code> chưa sinh</td><td>bỏ flag cho 1.5; <code>make src/builtin.inc</code> trước</td></tr>
+      <tr><td>Build ASan không instrument (nm → 0)</td><td>đặt CFLAGS nhưng không chạy lại <code>./configure</code></td><td>reconfigure dưới env ASan; <code>-U_FORTIFY_SOURCE</code>; dùng <code>.libs/jq</code> thật</td></tr>
+      <tr><td><span class="pill bad">FIXED</span> Throughput libFuzzer sai <em>(peer-review)</em></td><td>fork-mode: <code>exec/s</code> là tốc độ job con cuối, không phải trung bình</td><td>sửa <code>collect.sh</code> = tổng ÷ thời gian → 12123→4308, 1094→260, 1698→342</td></tr>
+      <tr><td>lcov fail</td><td>gcov hệ thống ≠ gcov của gcc-11</td><td>dùng <code>gcov-11</code></td></tr>
+      <tr><td><span class="pill bad">FIXED</span> Chấm tĩnh "cộng điểm ảo"</td><td>tính "bắt được" nếu báo bất cứ đâu trong file</td><td><code>injection_score.py</code>: chỉ tính ±4 dòng quanh lỗi (cấp dòng)</td></tr>
+      <tr><td>ESBMC state explosion</td><td>chạy thẳng realloc của jq quá lớn</td><td>trích hàm lỗi thành mô hình nhỏ + assert bất biến</td></tr>
+      <tr><td>6 lỗi peer-review</td><td>thiếu ESBMC trong Dockerfile; README chỉ build plain+asan; v.v.</td><td>Dockerfile cài ESBMC; thêm <code>run_all.sh</code>; bảng injection 3 mức; chỉnh từ ngữ</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">05</span> Cách đưa ra kết luận</h2>
+  <ol>
+    <li><b>Mọi số từ <code>results/</code></b> — không gõ tay (raw → collect.sh → CSV → report).</li>
+    <li><b>Triage, không đếm suông:</b> "đếm cảnh báo ≠ tìm được lỗi"; lấy mẫu phân true/false positive.</li>
+    <li><b>Thí nghiệm đối chứng:</b> cùng ngân sách/seed, đổi một biến (ASan on/off; CMPLOG on/off).</li>
+    <li><b>Đối chiếu ground-truth:</b> CVE so advisory; injection so lỗi tự gài (biết đáp án).</li>
+    <li><b>Chấm nghiêm:</b> cấp dòng; tách 3 mức true / location-only / missed.</li>
+    <li><b>Kết quả âm tính ghi trung thực:</b> 0 crash bộ nhớ; 50246 không tái hiện; CMPLOG không giúp.</li>
+    <li><b>Hedge đúng mực:</b> "complementary" (không "disjoint"); "verifies bounded safety property" (không "proves fix correct").</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">06</span> Cách tự kiểm tra</h2>
+  <p>Mỗi khẳng định trong báo cáo đối chiếu đúng một file:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Khẳng định</th><th>File đối chiếu</th></tr></thead>
+    <tbody>
+      <tr><td>Static 79–105 cảnh báo, 0 điểm CVE</td><td class="file">results/summary/static.csv · results/static/jq-1.8.2/flawfinder.csv</td></tr>
+      <tr><td>Fuzzing 64.7% vs 60.1%</td><td class="file">results/fuzz/coverage.csv</td></tr>
+      <tr><td>libFuzzer 4308 exec/s (đã sửa)</td><td class="file">results/summary/fuzz.csv · results/fuzz/lf_parse_latest/libfuzzer.log</td></tr>
+      <tr><td>CVE-2024-53427 @1.7.1 vuln</td><td class="file">results/cve/matrix.csv · results/cve/logs/CVE-2024-53427-jq-1.7.1.log</td></tr>
+      <tr><td>ASan 4/4, bug2 tĩnh miss</td><td class="file">results/summary/injection_matrix.csv · static_scored.csv</td></tr>
+      <tr><td>ESBMC FAILED/SUCCESSFUL</td><td class="file">results/esbmc/tokenadd_buggy.log · tokenadd_fixed.log</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Chạy lại nhanh (container <code>jqsec</code> có builds sẵn)</h3>
+  <pre class="diagram">docker exec jqsec esbmc /work/harness/esbmc/tokenadd_model.c \
+    --unwind 66 --no-unwinding-assertions --overflow-check | grep VERIFICATION
+docker exec jqsec bash /work/scripts/collect.sh        # gom lại results/summary/*.csv
+docker exec jqsec bash /work/scripts/run_all.sh 900     # toàn bộ (vài giờ)</pre>
+</section>
+
+<section>
+  <h2><span class="n">07</span> Hạn chế đã biết <span class="pill warn">CAVEAT</span></h2>
+  <ul>
+    <li><b>CVE-2023-50246:</b> không có reproducer công khai → chưa tái hiện (ghi <code>–</code>).</li>
+    <li><b>Fuzzing 1 lần/cấu hình</b>, 1 máy, có tranh CPU (đã nêu §10.3 Threats to Validity).</li>
+    <li><b>ESBMC</b> là mô hình trích tay, giới hạn unwind — không scale cho cả jq.</li>
+    <li><b>report.html</b> (artifact cũ) chưa cập nhật theo report.md mới nhất.</li>
+    <li><b>Lịch sử GitHub:</b> cần tự chạy <code>git push --force origin main</code> để xóa triệt để tài liệu bản quyền (nếu chưa).</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Tài liệu rà soát nội bộ, sinh từ <span class="mono">report/PROJECT_REVIEW.md</span>. Tác vụ phụ tách biệt — kiểm chứng bản <span class="mono">jq-project-revision</span> bên ngoài: đã chạy driver mới, tái hiện đúng kết quả lõi, phát hiện 6 lỗi thực thi; không thuộc dự án này.</p>
+</footer>
+
+</div>
+</body>
+</html>

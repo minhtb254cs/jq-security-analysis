@@ -1,0 +1,2 @@
+[2026-12-12T11:39:38Z] start B_nosan_r2: afl-fuzz -i /work/seeds/filter -o /fuzz/B_nosan_r2 -m none -t 1000 -V 900 -s 2 -x /work/dict/jq_filter.dict -- /build/jq-1.8.2-aflplain/jq -f @@ /fuzz/input.json
+[2026-12-12T11:54:42Z] end B_nosan_r2 rc=0

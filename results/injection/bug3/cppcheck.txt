@@ -1,3 +1,9 @@
-/build/inj-bug3/src/jv_print.c:202:17: error: Buffer is accessed out of bounds: small [bufferAccessOutOfBounds]
-        sprintf(small, "\\u%04x\\u%04x",
-                ^
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.13.0"/>
+    <errors>
+        <error id="bufferAccessOutOfBounds" severity="error" msg="Buffer is accessed out of bounds: small" verbose="Buffer is accessed out of bounds: small" cwe="788" file0="/build/inj-bug3/src/jv_print.c">
+            <location file="/build/inj-bug3/src/jv_print.c" line="202" column="17" info="Buffer overrun"/>
+        </error>
+    </errors>
+</results>

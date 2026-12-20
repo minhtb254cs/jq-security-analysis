@@ -1,0 +1,167 @@
+[1;92m[+] [0mEnabled environment variable AFL_SKIP_CPUFREQ with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES with value 1[0m
+Did you mean AFL_CC?
+[1;92m[+] [0mEnabled environment variable AFL_NO_AFFINITY with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_TRY_AFFINITY with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_NO_UI with value 1[0m
+Did you mean AFL_CODE_END?
+Did you mean AFL_NO_REDUNDANT?
+Did you mean AFL_NO_TRIM?
+Did you mean AFL_HANG_TMOUT?
+Did you mean AFL_LLVM_BUG?
+Did you mean AFL_NO_C11?
+Did you mean AFL_NO_AFFINITY?
+Did you mean AFL_NO_ARITH?
+Did you mean AFL_NO_AUTODICT?
+Did you mean AFL_NO_BUILTIN?
+Did you mean AFL_NO_SYNC?
+Did you mean AFL_NO_FORKSRV?
+Did you mean AFL_NO_UI?
+Did you mean AFL_NO_PYTHON?
+Did you mean AFL_NO_X86?
+Did you mean AFL_NYX_LOG?
+Did you mean AFL_TARGET_ENV?
+Did you mean AFL_NO_SNAPSHOT?
+Did you mean AFL_NO_FASTRESUME?
+[1;92m[+] [0mEnabled environment variable ASAN_OPTIONS with value abort_on_error=1:symbolize=0:detect_leaks=0:allocator_may_return_null=1:malloc_limit_mb=1024:max_allocation_size_mb=1024[0m
+[1;94m[*] [0mSpinning up the fork server...[0m
+[1;92m[+] [0mAll right - new fork server model v1 is up.[0m
+[1;94m[*] [0mTarget map size: 14044[0m
+[1;93m[!] [1;97mWARNING: [0mMistyped AFL environment variable: AFL_TMO_MS=1000[0m
+[1;93m[!] [1;97mWARNING: [0mMistyped AFL environment variable: AFL_RNG=1[0m
+[0;36mafl-fuzz++5.04a[0m
+[0;32mLicensed under AGPL-3.0-or-later. A (good cause donation) commercial license is
+available to companies that do not want to use the AGPL, see LICENSE.COMMERCIAL.
+[0m[1;92m[+] [0mAFL++ is maintained by Marc "van Hauser" Heuse, Dominik Maier, Andrea Fioraldi and Heiko "hexcoder" Eißfeldt[0m
+[1;92m[+] [0mAFL++ is open source, get it at https://github.com/AFLplusplus/AFLplusplus[0m
+[1;92m[+] [0mNOTE: AFL++ >= v3 has changed defaults and behaviours - see README.md[0m
+[1;92m[+] [0mRunning with fixed seed: 1[0m
+[1;92m[+] [0mNo -M/-S set, autoconfiguring for "-S default"[0m
+[1;94m[*] [0mGetting to work...[0m
+[1;92m[+] [0mUsing exploration-based constant power schedule (EXPLORE)[0m
+[1;92m[+] [0mEnabled testcache with 50 MB[0m
+[1;92m[+] [0mGenerating fuzz data with a length of min=1 max=1048576[0m
+[1;92m[+] [0mFrameShift status: enabled (10% overhead configured)[0m
+[1;94m[*] [0mChecking core_pattern...[0m
+
+[1;91m[-] [0mYour system is configured to send core dump notifications to an
+    external utility. This will cause issues: there will be an extended delay
+    between stumbling upon a crash and having this information relayed to the
+    fuzzer via the standard waitpid() API.
+    If you're just experimenting, set 'AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1'.
+
+    To avoid having crashes misinterpreted as timeouts, please 
+    temporarily modify /proc/sys/kernel/core_pattern, like so:
+
+    echo core | sudo tee /proc/sys/kernel/core_pattern
+[1;92m[+] [0mDisabling the UI because AFL_NO_UI is set.[0m
+[1;92m[+] [0mYou have 12 CPU cores and 9 runnable tasks (utilization: 75%).[0m
+[1;92m[+] [0mTry parallel jobs - see /usr/local/share/doc/afl/fuzzing_in_depth.md#c-using-multiple-cores[0m
+[1;94m[*] [0mSetting up output directories...[0m
+[1;94m[*] [0mChecking CPU core loadout...[0m
+[1;92m[+] [0mTrying to bind to CPU #9 (fully free).[0m
+[1;94m[*] [0mValidating target binary...[0m
+[1;94m[*] [0mScanning '/work/seeds/json'...[0m
+[1;94m[*] [0mCreating hard links for all input files...[0m
+[1;92m[+] [0mLoaded a total of 11 seeds.[0m
+[1;92m[+] [0mCoverage target: /build/jq-1.7.1-afl/jq[0m
+[1;94m[*] [0mNo auto-generated dictionary tokens to reuse.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000000,time:0,execs:0,orig:bignum.json'...[0m
+[1;90m    len = 85, map size = 1068, exec speed = 12229 us, hash = b20bd3bb398d95de
+[0m[1;94m[*] [0mAttempting dry run with 'id:000001,time:0,execs:0,orig:bom.json'...[0m
+[1;90m    len = 15, map size = 1030, exec speed = 15154 us, hash = cb464bba00f3e67f
+[0m[1;94m[*] [0mAttempting dry run with 'id:000002,time:0,execs:0,orig:json_seq.json'...[0m
+[1;90m    len = 16, map size = 914, exec speed = 12424 us, hash = b4d5f633952cc975
+[0m[1;94m[*] [0mAttempting dry run with 'id:000003,time:0,execs:0,orig:nested.json'...[0m
+[1;90m    len = 34, map size = 1038, exec speed = 11412 us, hash = 94b16ee512c8024c
+[0m[1;94m[*] [0mAttempting dry run with 'id:000004,time:0,execs:0,orig:numbers.json'...[0m
+[1;90m    len = 56, map size = 1105, exec speed = 12218 us, hash = 2f7e45031c9f8840
+[0m[1;94m[*] [0mAttempting dry run with 'id:000005,time:0,execs:0,orig:obj.json'...[0m
+[1;90m    len = 39, map size = 1074, exec speed = 14289 us, hash = b4dba71bc4e3cdad
+[0m[1;94m[*] [0mAttempting dry run with 'id:000006,time:0,execs:0,orig:special.json'...[0m
+[1;90m    len = 43, map size = 1260, exec speed = 11747 us, hash = fb48a689ac3df9de
+[0m[1;94m[*] [0mAttempting dry run with 'id:000007,time:0,execs:0,orig:stream.json'...[0m
+[1;90m    len = 59, map size = 1082, exec speed = 12756 us, hash = 2ab29d32eef336c6
+[0m[1;94m[*] [0mAttempting dry run with 'id:000008,time:0,execs:0,orig:trailing_comma.json'...[0m
+[1;90m    len = 10, map size = 926, exec speed = 14443 us, hash = c4b70b2ab459aa69
+[0m[1;94m[*] [0mAttempting dry run with 'id:000009,time:0,execs:0,orig:unicode.json'...[0m
+[1;90m    len = 22, map size = 932, exec speed = 14997 us, hash = 1718cbb7e6219236
+[0m[1;94m[*] [0mAttempting dry run with 'id:000010,time:0,execs:0,orig:users.json'...[0m
+[1;90m    len = 80, map size = 1075, exec speed = 11954 us, hash = 52ff7ce838e16ed1
+[0m[1;92m[+] [0mAll test cases processed.[0m
+[1;93m[!] [1;97mWARNING: [0m[1;91mThe target binary is pretty slow! See /usr/local/share/doc/afl/fuzzing_in_depth.md#i-improve-the-speed[0m
+[1;92m[+] [0mHere are some useful stats:
+
+[1;90m    Test case count : [0m10 favored, 0 variable, 0 ignored, 11 total
+[1;90m       Bitmap range : [0m914 to 1260 bits (average: 1045.82 bits)
+[1;90m        Exec timing : [0m11.4k to 15.2k us (average: 13.1k us)
+[0m
+[1;94m[*] [0m-t option specified. We'll use an exec timeout of 1000 ms.[0m
+[1;92m[+] [0mAll set and ready to roll![0m
+[1;94m[*] [0mEntering queue cycle 1
+[0m
+[1;94m[*] [0mFuzzing test case #0 (11 total, 0 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=12229, hits=0, map=1068, ascii=0, run_time=0:00:00:00, cvg=10.08%) FS (t=0:00:00:00 (0.00%), st=0, avg=0 ms, found=0/0)...[0m
+[1;94m[*] [0mFuzzing test case #1 (166 total, 0 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=15154, hits=0, map=1030, ascii=0, run_time=0:00:01:19, cvg=10.57%) FS (t=0:00:00:00 (0.00%), st=0, avg=0 ms, found=0/0)...[0m
+[1;94m[*] [0mFuzzing test case #3 (272 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=11412, hits=0, map=1038, ascii=0, run_time=0:00:06:11, cvg=11.02%) FS (t=0:00:00:00 (0.00%), st=2, avg=17 ms, found=0/1)...[0m
+[1;94m[*] [0mFuzzing test case #4 (274 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=12218, hits=0, map=1105, ascii=0, run_time=0:00:06:12, cvg=11.02%) FS (t=0:00:00:00 (0.02%), st=6, avg=29 ms, found=0/2)...[0m
+[1;94m[*] [0mFuzzing test case #5 (313 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=14289, hits=0, map=1074, ascii=0, run_time=0:00:07:29, cvg=11.04%) FS (t=0:00:00:00 (0.15%), st=63, avg=228 ms, found=0/3)...[0m
+[1;94m[*] [0mFuzzing test case #6 (313 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11747, hits=0, map=1260, ascii=0, run_time=0:00:07:30, cvg=11.04%) FS (t=0:00:00:00 (0.18%), st=75, avg=201 ms, found=0/4)...[0m
+[1;94m[*] [0mFuzzing test case #8 (347 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=14443, hits=0, map=926, ascii=0, run_time=0:00:12:02, cvg=11.09%) FS (t=0:00:00:00 (0.13%), st=84, avg=192 ms, found=0/5)...[0m
+[1;94m[*] [0mFuzzing test case #9 (347 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=14997, hits=0, map=932, ascii=0, run_time=0:00:12:03, cvg=11.09%) FS (t=0:00:00:00 (0.14%), st=86, avg=163 ms, found=0/6)...[0m
+[1;94m[*] [0mFuzzing test case #65 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9350, hits=0, map=1065, ascii=0, run_time=0:00:13:12, cvg=11.24%) FS (t=0:00:00:01 (0.13%), st=90, avg=145 ms, found=0/7)...[0m
+[1;94m[*] [0mFuzzing test case #73 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8300, hits=0, map=932, ascii=0, run_time=0:00:13:14, cvg=11.24%) FS (t=0:00:00:02 (0.26%), st=195, avg=262 ms, found=0/8)...[0m
+[1;94m[*] [0mFuzzing test case #76 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=7614, hits=0, map=915, ascii=0, run_time=0:00:13:16, cvg=11.24%) FS (t=0:00:00:03 (0.41%), st=300, avg=361 ms, found=0/9)...[0m
+[1;94m[*] [0mFuzzing test case #92 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=7814, hits=0, map=931, ascii=0, run_time=0:00:13:16, cvg=11.24%) FS (t=0:00:00:03 (0.41%), st=302, avg=326 ms, found=0/10)...[0m
+[1;94m[*] [0mFuzzing test case #102 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=12002, hits=0, map=1063, ascii=0, run_time=0:00:13:17, cvg=11.24%) FS (t=0:00:00:04 (0.51%), st=387, avg=367 ms, found=0/11)...[0m
+[1;94m[*] [0mFuzzing test case #109 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11233, hits=0, map=941, ascii=0, run_time=0:00:13:19, cvg=11.24%) FS (t=0:00:00:04 (0.59%), st=465, avg=395 ms, found=0/12)...[0m
+[1;94m[*] [0mFuzzing test case #121 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8362, hits=0, map=1088, ascii=0, run_time=0:00:13:20, cvg=11.24%) FS (t=0:00:00:05 (0.69%), st=544, avg=425 ms, found=0/13)...[0m
+[1;94m[*] [0mFuzzing test case #148 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11250, hits=0, map=927, ascii=0, run_time=0:00:13:25, cvg=11.24%) FS (t=0:00:00:08 (1.11%), st=627, avg=636 ms, found=0/14)...[0m
+[1;94m[*] [0mFuzzing test case #153 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9483, hits=0, map=915, ascii=0, run_time=0:00:13:26, cvg=11.24%) FS (t=0:00:00:09 (1.22%), st=732, avg=654 ms, found=0/15)...[0m
+[1;94m[*] [0mFuzzing test case #167 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=10413, hits=0, map=897, ascii=0, run_time=0:00:13:27, cvg=11.24%) FS (t=0:00:00:09 (1.22%), st=735, avg=615 ms, found=0/16)...[0m
+[1;94m[*] [0mFuzzing test case #169 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8462, hits=0, map=928, ascii=0, run_time=0:00:13:27, cvg=11.24%) FS (t=0:00:00:09 (1.22%), st=737, avg=579 ms, found=0/17)...[0m
+[1;94m[*] [0mFuzzing test case #174 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11873, hits=0, map=918, ascii=0, run_time=0:00:13:28, cvg=11.24%) FS (t=0:00:00:09 (1.22%), st=739, avg=548 ms, found=0/18)...[0m
+[1;94m[*] [0mFuzzing test case #175 (393 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11119, hits=0, map=1032, ascii=0, run_time=0:00:13:28, cvg=11.24%) FS (t=0:00:00:09 (1.22%), st=741, avg=520 ms, found=0/19)...[0m
+[1;94m[*] [0mFuzzing test case #345 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=6651, hits=0, map=1235, ascii=0, run_time=0:00:13:30, cvg=11.24%) FS (t=0:00:00:09 (1.22%), st=743, avg=494 ms, found=0/20)...[0m
+[1;94m[*] [0mFuzzing test case #176 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=10, weight=3, favorite=1, was_fuzzed=0, exec_us=4611686018426128413, hits=0, map=893, ascii=0, run_time=0:00:13:30, cvg=11.24%) FS (t=0:00:00:09 (1.23%), st=751, avg=474 ms, found=0/21)...[0m
+[1;94m[*] [0mFuzzing test case #181 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11964, hits=0, map=928, ascii=0, run_time=0:00:13:30, cvg=11.24%) FS (t=0:00:00:09 (1.23%), st=753, avg=454 ms, found=0/22)...[0m
+[1;94m[*] [0mFuzzing test case #184 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11542, hits=0, map=923, ascii=0, run_time=0:00:13:31, cvg=11.24%) FS (t=0:00:00:10 (1.23%), st=755, avg=435 ms, found=0/23)...[0m
+[1;94m[*] [0mFuzzing test case #188 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9702, hits=0, map=1007, ascii=0, run_time=0:00:13:31, cvg=11.24%) FS (t=0:00:00:10 (1.24%), st=757, avg=417 ms, found=0/24)...[0m
+[1;94m[*] [0mFuzzing test case #195 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=10622, hits=0, map=928, ascii=0, run_time=0:00:13:32, cvg=11.24%) FS (t=0:00:00:10 (1.24%), st=759, avg=401 ms, found=0/25)...[0m
+[1;94m[*] [0mFuzzing test case #196 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8660, hits=0, map=998, ascii=0, run_time=0:00:13:33, cvg=11.24%) FS (t=0:00:00:10 (1.24%), st=761, avg=387 ms, found=0/26)...[0m
+[1;94m[*] [0mFuzzing test case #197 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9244, hits=0, map=939, ascii=0, run_time=0:00:13:33, cvg=11.24%) FS (t=0:00:00:10 (1.24%), st=766, avg=374 ms, found=0/27)...[0m
+[1;94m[*] [0mFuzzing test case #199 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8313, hits=0, map=917, ascii=0, run_time=0:00:13:34, cvg=11.24%) FS (t=0:00:00:10 (1.24%), st=768, avg=361 ms, found=0/28)...[0m
+[1;94m[*] [0mFuzzing test case #201 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8500, hits=0, map=914, ascii=0, run_time=0:00:13:34, cvg=11.24%) FS (t=0:00:00:10 (1.25%), st=771, avg=349 ms, found=0/29)...[0m
+[1;94m[*] [0mFuzzing test case #204 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8309, hits=0, map=908, ascii=0, run_time=0:00:13:35, cvg=11.24%) FS (t=0:00:00:10 (1.25%), st=773, avg=338 ms, found=0/30)...[0m
+[1;94m[*] [0mFuzzing test case #205 (394 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8982, hits=0, map=1033, ascii=0, run_time=0:00:13:35, cvg=11.24%) FS (t=0:00:00:10 (1.25%), st=775, avg=328 ms, found=0/31)...[0m
+[1;94m[*] [0mFuzzing test case #206 (406 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8864, hits=0, map=934, ascii=0, run_time=0:00:14:43, cvg=11.26%) FS (t=0:00:00:10 (1.16%), st=780, avg=319 ms, found=0/32)...[0m
+[1;94m[*] [0mFuzzing test case #207 (406 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=10247, hits=0, map=954, ascii=0, run_time=0:00:14:44, cvg=11.26%) FS (t=0:00:00:10 (1.16%), st=782, avg=310 ms, found=0/33)...[0m
+[1;94m[*] [0mFuzzing test case #209 (406 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8644, hits=0, map=922, ascii=0, run_time=0:00:14:44, cvg=11.26%) FS (t=0:00:00:10 (1.16%), st=784, avg=301 ms, found=0/34)...[0m
+[1;94m[*] [0mFuzzing test case #213 (406 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9937, hits=0, map=942, ascii=0, run_time=0:00:14:45, cvg=11.26%) FS (t=0:00:00:10 (1.16%), st=786, avg=293 ms, found=0/35)...[0m
+[1;94m[*] [0mFuzzing test case #221 (406 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=10950, hits=0, map=1007, ascii=0, run_time=0:00:14:46, cvg=11.26%) FS (t=0:00:00:10 (1.16%), st=788, avg=286 ms, found=0/36)...[0m
+[1;94m[*] [0mFuzzing test case #215 (406 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8702, hits=0, map=937, ascii=0, run_time=0:00:14:46, cvg=11.26%) FS (t=0:00:00:10 (1.16%), st=790, avg=278 ms, found=0/37)...[0m
+[1;94m[*] [0mFuzzing test case #228 (406 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9210, hits=0, map=905, ascii=0, run_time=0:00:14:47, cvg=11.26%) FS (t=0:00:00:10 (1.17%), st=792, avg=272 ms, found=0/38)...[0m
+[1;94m[*] [0mFuzzing test case #229 (408 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8443, hits=0, map=920, ascii=0, run_time=0:00:14:49, cvg=11.26%) FS (t=0:00:00:10 (1.19%), st=817, avg=271 ms, found=0/39)...[0m
+[1;94m[*] [0mFuzzing test case #233 (408 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=8724, hits=0, map=918, ascii=0, run_time=0:00:14:49, cvg=11.26%) FS (t=0:00:00:10 (1.19%), st=819, avg=264 ms, found=0/40)...[0m
+[1;94m[*] [0mFuzzing test case #239 (408 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=12741, hits=0, map=909, ascii=0, run_time=0:00:14:50, cvg=11.26%) FS (t=0:00:00:10 (1.19%), st=821, avg=258 ms, found=0/41)...[0m
+[1;94m[*] [0mFuzzing test case #241 (408 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11667, hits=0, map=1018, ascii=0, run_time=0:00:14:50, cvg=11.26%) FS (t=0:00:00:10 (1.19%), st=823, avg=253 ms, found=0/42)...[0m
+[1;94m[*] [0mFuzzing test case #248 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9585, hits=0, map=1050, ascii=0, run_time=0:00:14:52, cvg=11.26%) FS (t=0:00:00:10 (1.20%), st=833, avg=249 ms, found=0/43)...[0m
+[1;94m[*] [0mFuzzing test case #249 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9524, hits=0, map=1074, ascii=0, run_time=0:00:14:52, cvg=11.26%) FS (t=0:00:00:10 (1.20%), st=835, avg=244 ms, found=0/44)...[0m
+[1;94m[*] [0mFuzzing test case #258 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=10108, hits=0, map=1007, ascii=0, run_time=0:00:14:53, cvg=11.26%) FS (t=0:00:00:10 (1.20%), st=837, avg=239 ms, found=0/45)...[0m
+[1;94m[*] [0mFuzzing test case #260 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9654, hits=0, map=1029, ascii=0, run_time=0:00:14:53, cvg=11.26%) FS (t=0:00:00:10 (1.21%), st=839, avg=234 ms, found=0/46)...[0m
+[1;94m[*] [0mFuzzing test case #265 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=2, favorite=1, was_fuzzed=0, exec_us=13477, hits=0, map=1009, ascii=0, run_time=0:00:14:54, cvg=11.26%) FS (t=0:00:00:10 (1.21%), st=841, avg=229 ms, found=0/47)...[0m
+[1;94m[*] [0mFuzzing test case #267 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=10114, hits=0, map=1054, ascii=0, run_time=0:00:14:54, cvg=11.26%) FS (t=0:00:00:10 (1.21%), st=843, avg=225 ms, found=0/48)...[0m
+[1;94m[*] [0mFuzzing test case #269 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11388, hits=0, map=933, ascii=0, run_time=0:00:14:55, cvg=11.26%) FS (t=0:00:00:10 (1.21%), st=845, avg=221 ms, found=0/49)...[0m
+[1;94m[*] [0mFuzzing test case #272 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=11201, hits=0, map=1040, ascii=0, run_time=0:00:14:55, cvg=11.26%) FS (t=0:00:00:10 (1.21%), st=850, avg=217 ms, found=0/50)...[0m
+[1;94m[*] [0mFuzzing test case #279 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=12135, hits=0, map=1093, ascii=0, run_time=0:00:14:56, cvg=11.26%) FS (t=0:00:00:10 (1.22%), st=852, avg=213 ms, found=0/51)...[0m
+[1;94m[*] [0mFuzzing test case #285 (409 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=9515, hits=0, map=1108, ascii=0, run_time=0:00:14:56, cvg=11.26%) FS (t=0:00:00:10 (1.22%), st=854, avg=209 ms, found=0/52)...[0m
+[1;94m[*] [0mFuzzing test case #287 (411 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=3, favorite=1, was_fuzzed=0, exec_us=10387, hits=0, map=934, ascii=0, run_time=0:00:14:57, cvg=11.26%) FS (t=0:00:00:11 (1.28%), st=957, avg=217 ms, found=0/53)...[0m
+[1;94m[*] [0mFuzzing test case #292 (411 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=3, favorite=1, was_fuzzed=0, exec_us=5377, hits=0, map=1244, ascii=0, run_time=0:00:14:58, cvg=11.26%) FS (t=0:00:00:11 (1.29%), st=959, avg=213 ms, found=0/54)...[0m
+[?25h[1;91m
+
++++ Testing aborted programmatically +++
+[0m[1;93m[!] [0mTime limit was reached
+[1;94m[*] [0mStatistics: 403 new corpus items found, 11.26% coverage achieved, 0 crashes saved, 1 timeouts saved, total runtime 0 days, 0 hrs, 15 min, 2 sec[0m
+[1;94m[*] [0mWriting /fuzz/A_afl_r1/default/fastresume.bin ...[0m
+[1;92m[+] [0mfastresume.bin successfully written with 247326 bytes.[0m
+[1;92m[+] [0mWe're done here. Have a nice day!
+[0m

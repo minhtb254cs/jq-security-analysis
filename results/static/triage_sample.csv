@@ -1,0 +1,21 @@
+row,file,line,level,check,verdict,reason
+14,src/util.c,115,3,getenv,FP,Windows only; value goes into a dynamically sized string; the user controls their own environment
+16,src/builtin.c,53,2,char,FP,errbuf only written by jv_dump_string_trunc with sizeof(errbuf)
+29,src/execute.c,772,2,char,FP,errbuf only written by jv_dump_string_trunc with sizeof(errbuf)
+31,src/inject_errors.c,40,2,fopen,FP,test-only fopen wrapper used for error injection
+41,src/jv.c,1189,2,memcpy,FP,guarded by jvp_string_remaining_space(s) >= len
+54,src/jv_print.c,109,2,MultiByteToWideChar,FP,size query (NULL output buffer); Windows only
+57,src/jv_print.c,212,2,char,FP,"64-byte buffer sized by JVP_DTOA_FMT_MAX_LEN, the documented maximum of jvp_dtoa_fmt"
+63,src/util.c,72,2,MultiByteToWideChar,FP,size query (NULL output buffer); Windows only
+65,src/util.c,76,2,MultiByteToWideChar,FP,size query (NULL output buffer); Windows only
+66,src/util.c,78,2,MultiByteToWideChar,FP,alloca(sz + 2) is sized by the preceding query; mode is a program constant
+71,src/builtin.c,498,1,strlen,FP,jv strings are always NUL-terminated; comparison deliberately detects embedded NULs
+72,src/builtin.c,596,1,strlen,FP,walks a compile-time constant escape table
+74,src/builtin.c,1898,1,strlen,FP,result only sizes a buffer; strftime is bounded by max_size
+76,src/compile.c,386,1,strlen,FP,"allocation is strlen + matchlen + 1, exactly what the two copies need"
+77,src/execute.c,1236,1,strlen,FP,program text is NUL-terminated by the caller
+80,src/jq_test.c,153,1,strlen,FP,"buf[strlen(buf)-1] would underflow on an empty buf, but skipline() has already left the loop when buf[0] is NUL"
+83,src/jq_test.c,159,1,strlen,FP,buf is NUL-terminated by fgets; advance follows a successful strncmp of that length
+94,src/jv_print.c,130,1,strlen,FP,callers pass literals or NUL-terminated buffers
+97,src/main.c,183,1,strlen,FP,jv strings are always NUL-terminated; deliberately detects embedded NULs
+99,src/util.c,1247,1,strlen,FP,walks constant day/month name tables

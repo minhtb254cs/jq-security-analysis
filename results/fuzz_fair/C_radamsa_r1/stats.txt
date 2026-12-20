@@ -1,0 +1,9 @@
+execs=52968
+secs=1800
+timeout_s=1
+rng_seed=1
+execs_per_sec=29.4
+crashing_inputs=1
+first_crash_s=834
+hangs=0
+oom=0

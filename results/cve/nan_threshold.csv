@@ -1,0 +1,52 @@
+payload_digits,version,result,detail
+0,jq-1.7,ok,-
+1,jq-1.7,ok,-
+2,jq-1.7,ok,-
+3,jq-1.7,ok,-
+4,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+5,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+6,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+7,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+8,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+9,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+10,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+11,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+12,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+13,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+14,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+15,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+16,jq-1.7,overflow,res at jvp_number_cmp jv.c:752
+0,jq-1.7.1,ok,-
+1,jq-1.7.1,ok,-
+2,jq-1.7.1,ok,-
+3,jq-1.7.1,ok,-
+4,jq-1.7.1,ok,-
+5,jq-1.7.1,ok,-
+6,jq-1.7.1,ok,-
+7,jq-1.7.1,ok,-
+8,jq-1.7.1,ok,-
+9,jq-1.7.1,ok,-
+10,jq-1.7.1,overflow,res at jvp_number_cmp jv.c:743
+11,jq-1.7.1,overflow,res at jvp_number_cmp jv.c:743
+12,jq-1.7.1,overflow,res at jvp_number_cmp jv.c:743
+13,jq-1.7.1,overflow,res at jvp_number_cmp jv.c:743
+14,jq-1.7.1,overflow,res at jvp_number_cmp jv.c:743
+15,jq-1.7.1,overflow,res at jvp_number_cmp jv.c:743
+16,jq-1.7.1,overflow,res at jvp_number_cmp jv.c:743
+0,jq-1.8.2,ok,-
+1,jq-1.8.2,rejected,-
+2,jq-1.8.2,rejected,-
+3,jq-1.8.2,rejected,-
+4,jq-1.8.2,rejected,-
+5,jq-1.8.2,rejected,-
+6,jq-1.8.2,rejected,-
+7,jq-1.8.2,rejected,-
+8,jq-1.8.2,rejected,-
+9,jq-1.8.2,rejected,-
+10,jq-1.8.2,rejected,-
+11,jq-1.8.2,rejected,-
+12,jq-1.8.2,rejected,-
+13,jq-1.8.2,rejected,-
+14,jq-1.8.2,rejected,-
+15,jq-1.8.2,rejected,-
+16,jq-1.8.2,rejected,-

@@ -1,0 +1,6 @@
+label,input,exit_code,edge_tuples,note
+crash_neg_10digit,-10E-1000010001,2,968,the CVE trigger
+nearmiss_neg_9digit,-10E-999999990,0,1020,negative but only 9-digit exponent
+nearmiss_pos_10digit,10E-1000010001,0,1026,10-digit exponent but positive
+nearmiss_pos_9digit,10E-999999990,0,1019,neither sign nor 10 digits
+safe_neg_1digit,-1E-1000010001,0,1020,10-digit + negative but single digit (no '.')

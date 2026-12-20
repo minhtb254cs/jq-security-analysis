@@ -1,0 +1,5 @@
+bug,cwe,desc,file,func,asan_dynamic
+bug1,CWE-121,stack buffer overflow (strcpy),src/jv_print.c,jvp_dump_string,YES
+bug2,CWE-193,off-by-one heap overflow (CVE-2015-8863 regression),src/jv_parse.c,tokenadd,YES
+bug3,CWE-787,unbounded sprintf to small buffer,src/jv_print.c,jvp_dump_string,YES
+bug4,CWE-416,use-after-free,src/jv_print.c,jvp_dump_term,YES

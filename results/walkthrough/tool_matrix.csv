@@ -1,0 +1,11 @@
+technique,tool,kind,did_it_find_CVE-2023-50246,detail,evidence
+static,Flawfinder,lexical pattern,no,"no finding anywhere in decNumber.c; jv.c:647 alloc not flagged (lexical rules do not model sizes)",results/cve/static_sites.csv
+static,cppcheck,pattern+dataflow,no,"no finding at jv.c:647 or decNumber.c:3764",results/cve/static_sites.csv
+static,Semgrep,rule-based,no,"0 results on jv.c / decNumber.c with the default ruleset",results/static/jq-1.7/semgrep.json
+static,Clang SA,path-sensitive symbolic,near-miss,"raised 'Out-of-bound access' inside decToString but at line 3724 (digit layout loop), NOT the digits+14 terminator write at 3764; different defect, 28-step path",results/static/jq-1.7/scan-build/.../report-bdb8d2.html
+verification,ESBMC,bounded model checking,yes,"on the real decNumber.c: digits+14 FAILS at decNumber.c:3764 with counterexample -32E-1004011106; digits+15 (jq 1.7.1) VERIFIED; each of the 3 trigger conditions proven necessary",results/esbmc/cve-2023-50246/summary.csv
+dynamic,AFL++ (grey-box),coverage-guided,no,"0/6 campaigns over 1800s x (all seeds + no-bignum); kept corpus reached 10-digit exponents but never a negative multi-digit one; 4 corpus inputs were one '-' insertion away",results/fuzz_fair/summary.csv; results/walkthrough/afl_one_byte_away.csv
+dynamic,Radamsa (black-box),number-aware mutational,yes,"3/3 runs, 7 crashes total, first at 106/522/834s; mutated bignum.json's E-999999999 into >=10-digit negative exponents",results/fuzz_fair/summary.csv; results/walkthrough/replay_all3.csv
+dynamic,zzuf (black-box),bit-flip mutational,no,"0/3 runs; bit-flipping never produced a valid >=10-digit exponent (0 of ~62k inputs met exp10)",results/fuzz_fair/summary.csv; results/walkthrough/funnel.csv
+dynamic,ASan (sanitizer),compile-time instrumentation,yes,"WRITE of size 1, heap-buffer-overflow in decToString decNumber.c:3764, 0 bytes after 16-byte malloc from jv.c:648",results/cve/logs/CVE-2023-50246-jq-1.7.log
+dynamic,Valgrind Memcheck,DBI,yes,"Invalid write of size 1 at decNumber.c:3764 on the PLAIN build (no recompile needed)",results/fuzz/valgrind_50246/cve-2023-50246.json.valgrind.log

@@ -1,0 +1,1 @@
+range(5; repeat(1)) | . as [$a, {b: $c}] ?// $d | $__loc__

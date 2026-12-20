@@ -1,0 +1,2 @@
+[2026-12-12T11:24:32Z] start A_afl_r3: afl-fuzz -i /work/seeds/json -o /fuzz/A_afl_r3 -m none -t 1000 -V 900 -s 3 -- /build/jq-1.7.1-afl/jq . @@
+[2026-12-12T11:39:38Z] end A_afl_r3 rc=0

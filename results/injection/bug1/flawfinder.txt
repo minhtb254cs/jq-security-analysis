@@ -59,7 +59,7 @@ FINAL RESULTS:
 ANALYSIS SUMMARY:
 
 Hits = 14
-Lines analyzed = 447 in approximately 0.01 seconds (59365 lines/second)
+Lines analyzed = 447 in approximately 0.01 seconds (57197 lines/second)
 Physical Source Lines of Code (SLOC) = 404
 Hits@level = [0]   2 [1]   3 [2]  10 [3]   0 [4]   1 [5]   0
 Hits@level+ = [0+]  16 [1+]  14 [2+]  11 [3+]   1 [4+]   1 [5+]   0

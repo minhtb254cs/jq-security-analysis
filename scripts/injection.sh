@@ -5,7 +5,11 @@
 # Output -> results/injection/{matrix.csv, <bug>/...}
 set -u
 R=/work/results/injection; mkdir -p "$R"
-echo "bug,cwe,desc,file,func,cppcheck,flawfinder,clang_sa,asan_dynamic" > "$R/matrix.csv"
+# injection.sh records only the facts it alone knows: the bug metadata and the dynamic (ASan)
+# verdict it actually ran. The static detection verdicts (and the final matrix.csv) are computed
+# line-accurately by scripts/injection_score.py at the end, so the matrix can never again disagree
+# with static_scored.csv (both come from one scorer).
+echo "bug,cwe,desc,file,func,asan_dynamic" > "$R/meta.csv"
 declare -A TRIG
 # trigger command templates ($J = buggy jq binary)
 TRIG[bug1]='echo "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"" | "$J" .'
@@ -24,19 +28,16 @@ for bug in bug1 bug2 bug3 bug4; do
   desc=$(echo "$meta" | sed -E "s/.*, '(.*)', 'src.*/\1/")
 
   # ---- static tools on the PATCHED source file ----
+  # Raw output only -- injection_score.py decides "detected" by proximity to the injected line.
   cppcheck --enable=warning,portability --inconclusive --std=c99 -I "$D/src" -I "$D" \
-           "$D/$file" 2> "$BR/cppcheck.txt" >/dev/null
-  cg=$([ -s "$BR/cppcheck.txt" ] && echo YES || echo no)
+           --xml "$D/$file" 2> "$BR/cppcheck.txt" >/dev/null
   flawfinder --minlevel=1 "$D/$file" > "$BR/flawfinder.txt" 2>/dev/null
-  ff=$(grep -qE "Hits = [1-9]" "$BR/flawfinder.txt" && echo YES || echo no)
   # Clang Static Analyzer on just the patched file (fast; full-project scan-build re-analyses
-  # the huge decNumber.c every time). We ask for text output and look for a bug report whose
-  # location falls inside the patched function.
+  # the huge decNumber.c every time). Text output, located bug reports.
   ( cd "$D" && autoreconf -fi >/dev/null 2>&1 && ./configure --disable-docs --disable-maintainer-mode --with-oniguruma=yes >/dev/null 2>&1 && make src/builtin.inc >/dev/null 2>&1 )
   clang --analyze -Xclang -analyzer-output=text \
         -Xclang -analyzer-checker=core,security,unix,alpha.security \
         -I"$D/src" -I"$D" -I"$D/vendor" "$D/$file" > "$BR/clang_sa.txt" 2>&1
-  cs=$(grep -qE "warning:.*(overflow|out of bound|garbage|use of|buffer|uninitial|null|leak|Out of bound)" "$BR/clang_sa.txt" && echo YES || echo no)
 
   # ---- dynamic: ASan build + trigger ----
   # -U_FORTIFY_SOURCE so the strcpy/sprintf overflow is reported by ASan (precise CWE trace)

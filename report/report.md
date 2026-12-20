@@ -14,19 +14,27 @@ format (JSON) and executes a small Turing-powerful filter language over it. That
 realistic target for memory-safety analysis. In this project we applied **three families of
 security-analysis techniques — static analysis, dynamic analysis (fuzzing + sanitizers), and
 bounded model checking — using nine analysis tools** (cppcheck, Clang Static Analyzer,
-Flawfinder, Semgrep, AFL++, libFuzzer, Radamsa, zzuf, ESBMC), driven by ASan/UBSan sanitizers;
-Valgrind was available for crash triage but no memory crash arose to triage. We ran every tool
-across five `jq` releases, **investigated six public CVEs and reproduced five** (the sixth, CVE-2023-50246,
-has no public reproducer), measured the detection power of each
+Flawfinder, Semgrep, AFL++, libFuzzer, Radamsa, zzuf, ESBMC), driven by ASan/UBSan sanitizers,
+with Valgrind Memcheck used to confirm a fuzzer-found crash on an uninstrumented build. We ran every tool
+across five `jq` releases, **reproduced all six public CVEs** we studied (each as a sanitizer
+report on the affected release, patched on the fixed release), measured the detection power of each
 technique against four deliberately injected bugs, and compared the tools on setup effort,
-speed, coverage, and effectiveness. Our headline findings: (1) **sanitizers are what make
-memory bugs observable at all**, but cost ~6× throughput and ~5 pp of line coverage in a fixed
-budget (1 180→197 exec/s, 64.7%→60.1%); (2) **coverage-guided fuzzing executed 25–250× more
-inputs than black-box mutation** and reached 60–65% line coverage, while black-box fuzzing saved
-*no* new-coverage inputs; (3) **static and dynamic tools find *complementary* bug classes** — neither
-subsumes the other, and no static tool flagged any of the six CVE sites in default configuration;
-and (4) short-budget fuzzing found only **denial-of-service** inputs, while the memory-corruption
-CVEs were caught by targeted reproduction + sanitizers and *proven* (with their fixes) by ESBMC.
+speed, coverage, and effectiveness. We measured the fuzzer comparison **three times per
+configuration** with every variable held constant (`scripts/fair_compare.sh`), which overturned
+two conclusions we had first drawn from single runs. Our headline findings: (1) **sanitizers are
+what make memory bugs observable at all**, but cost **~17–22× throughput** (and ~5 pp of line
+coverage) in a fixed budget — a larger tax than a single, CPU-contended run (6×, 1 180→197 exec/s) had suggested; (2) with the binary, target, timeout and seeds held
+equal, **coverage-guided (AFL++) and black-box (Radamsa/zzuf) fuzzing were comparable** on the
+JSON target — grey-box ran only ~1.5–1.8× more inputs and reached *the same* ~38% line coverage;
+grey-box's real advantage appears on the deeper *filter* target (45.8→60–65% line coverage), not
+on throughput (our earlier "no black-box coverage / ~290×" gap was a measurement artifact, not a
+property of the technique); (3) **static and dynamic tools find *complementary* bug classes** —
+neither subsumes the other, and no static tool flagged any of the six CVE sites in default
+configuration; and (4) most strikingly, **black-box Radamsa rediscovered a real memory-corruption
+CVE (2023-50246) on jq 1.7 in 3/3 runs that coverage-guided AFL++ missed in 6/6** — the bug is
+numeric, and Radamsa mutates a near-miss seed number past the overflow threshold while keeping it
+parseable; the other memory-corruption CVEs were caught by targeted reproduction + sanitizers and
+*proven* (with their fixes) by ESBMC.
 
 ---
 
@@ -58,10 +66,11 @@ line and consumes a complex input format**. `jq` fits precisely:
 
 - A reproducible Docker harness that builds five `jq` releases in seven instrumentation
   variants and runs eight analysis tools (`scripts/`, `docker/`).
-- A **CVE reproduction matrix** over releases 1.5–1.8.2 locating where five of six public
-  advisories are present and fixed (the sixth, CVE-2023-50246, has no public reproducer) —
-  including confirmation that the fix for CVE-2023-50268 was *incomplete* and the bug persisted
-  in 1.7.1 (CVE-2024-53427).
+- A **CVE reproduction matrix** over releases 1.5–1.8.2 locating where all six public
+  advisories are introduced, present, and fixed — including code-level evidence (a payload-length
+  sweep, `results/cve/nan_threshold.csv`) that the 1.7.1 fix for CVE-2023-50268 only *widened* the
+  overflowing stack buffer rather than removing the write, so the same root cause still fires on
+  1.7.1 with a longer payload (CVE-2024-53427) and is closed only in 1.8 by rejecting the input.
 - A **fuzzer comparison** (AFL++ vs libFuzzer vs Radamsa/zzuf; ASan vs none; CMPLOG on/off)
   with identical time budgets and seeds, reporting throughput, coverage, and crashes.
 - A **bug-injection detection matrix** measuring which static and dynamic tools catch four
@@ -147,8 +156,8 @@ so results are reproducible regardless of host. The project directory is mounted
 | `cov` | gcc `--coverage` | coverage measurement |
 | `libfuzzer` | clang `-fsanitize=fuzzer,address,undefined` | jq's 7 OSS-Fuzz harnesses |
 
-**Tools & versions:** AFL++ 4.x, clang 20, gcc 11.5, cppcheck 2.13, Flawfinder 2.0.20,
-Semgrep 1.x, Valgrind 3.22, Radamsa 0.8, zzuf 0.15, ESBMC 8.8.0.
+**Tools & versions:** AFL++ 5.04a, clang 20.1.2, gcc 11.5, cppcheck 2.13.0, Flawfinder 2.0.20,
+Semgrep 1.187.0, Valgrind 3.22.0, Radamsa 0.8a, zzuf 0.15, ESBMC 8.8.0.
 
 **Seeds:** 11 hand-written JSON documents (`seeds/json/`, exercising nesting, Unicode,
 big numbers, NaN/Infinity, JSON-seq, BOM, streams) and 17 jq filter programs
@@ -184,15 +193,23 @@ Static Analyzer and cppcheck are far slower but far more precise.
 ### 5.1 Observations
 
 - **Counts are raw reports, not confirmed bugs.** Flawfinder's ~80–100 "hits" are almost all
-  low-severity style warnings on `memcpy`/`char[]`/`strlen`; we sampled 20 and none were real
-  vulnerabilities — the expected high false-positive rate of a lexical scanner.
+  low-severity style warnings on `memcpy`/`char[]`/`strlen`. We drew a **reproducible simple
+  random sample of 20** of the 99 jq-1.8.2 warnings (fixed RNG seed, `scripts/triage_sample.py` →
+  `results/static/triage_sample.csv`) and read the surrounding source for each: **20/20 were false
+  positives** (e.g. `char errbuf[30]` written only by `jv_dump_string_trunc(…, sizeof errbuf)`;
+  `strcpy(tname, matchname)` into a buffer sized `strlen+matchlen+1` lines above) — the expected
+  high false-positive rate of a lexical scanner.
 - **cppcheck is the most precise/compact** (9–13 reports). On jq-1.8.2 its findings break down
   as: `allocaCalled` ×4 (portability/stack-use warning), `syntaxError` ×2 (parser limitation on
   a macro, a false positive), `arithOperationsOnVoidPointer`, `nullPointerRedundantCheck`, and
   `shiftTooManyBitsSigned` ×1 each — real code-quality signals, none a memory-safety bug.
-- **Clang Static Analyzer reports the most (57→105)**, dominated by dead-store and logic
-  checkers; its memory/null checkers fire a handful of path-sensitive warnings worth manual
-  review, but it did **not** flag any of the historical CVE sites in default configuration.
+- **Clang Static Analyzer reports the most (57→105).** On jq-1.8.2, 75 of its 104 reports are
+  the name-based `security.insecureAPI` checker ("potential insecure buffer bounds restriction in
+  call `fprintf`/`memcpy`/`memset`/`strcpy`…" — the same lexical signal Flawfinder uses); the
+  remaining 29 are path-sensitive (13 out-of-bound access, 7 uninitialized argument, 3 garbage
+  value, 3 dead assignment, 1 null dereference, …), about half of them inside the vendored
+  `decNumber` library. These path-sensitive warnings are the ones worth manual review, but none
+  falls on a historical CVE site (§5.1 below).
 - **Semgrep produced 0 findings** on every release: its C/C++ front-end hit parse errors on
   several jq files (1–5 per release) and the community C ruleset matched nothing. Semgrep is
   strong for web languages and taint rules, but weak for low-level C memory safety here.
@@ -201,8 +218,15 @@ Static Analyzer and cppcheck are far slower but far more precise.
   defects, so this is weak evidence of code-quality trends rather than a true defect-density
   measurement.
 - **Crucially, none of the static tools flagged the lines behind the six CVEs** in their
-  default configuration: those bugs depend on run-time values (buffer lengths, NaN payloads,
-  INT_MAX indices) that pattern/data-flow tools do not track — motivating dynamic analysis.
+  default configuration. We checked this with the same line-accurate criterion used for the
+  injected bugs (`scripts/static_cve_sites.py` → `results/cve/static_sites.csv`): a tool gets
+  credit only for a finding within **±4 lines** of a CVE site — either the statement changed by
+  the upstream fix or the frame where the sanitizer fired — *in the same file and in a release
+  ASan shows to be vulnerable*. Across all 16 (CVE × vulnerable-release) sites the only hit was
+  Flawfinder's generic `char buf[]` warning one line from the `jv_dump_term` recursion of
+  CVE-2016-4074 — right line, wrong reason (it flags a stack array by name, not the unbounded
+  recursion). These bugs depend on run-time values (buffer lengths, NaN payloads, `INT_MAX`
+  indices) that pattern/data-flow tools do not track — motivating dynamic analysis.
 
 ### 5.2 Tool-by-tool
 
@@ -239,42 +263,73 @@ Static Analyzer and cppcheck are far slower but far more precise.
 | bb_zzuf_171       | zzuf (black-box)    | `jq . F` | 1.7.1 +ASan | 3 918 | 4.3 | n/a | 0 | 55 |
 
 *"map" = AFL edge-coverage bitmap fill; "edges" = libFuzzer covered edges; the two metrics are
-not directly comparable, so we also measured real line coverage (Table 2b). libFuzzer runs in
+not directly comparable, so we also measured real line coverage (Table 2b). Map percentages are
+not comparable across AFL builds either: the ASan build instruments 14 446 edges and the
+no-sanitizer build 9 085 (`fuzzer_stats: total_edges`), so 37.3% vs 18.6% is **not** "twice the
+coverage" — in absolute terms it is 3 390 vs 2 692 edges found (+26%). libFuzzer runs in
 fork mode, where each progress line's `exec/s` is the last child job's instantaneous rate (it
 swings to ~12 k at the end); we therefore report the campaign average, total executions ÷ elapsed
 seconds, which is ~4 300 exec/s for the parse harness.*
 
-**Table 2b — real source-line coverage** of `jq`'s own `src/*.c` (19 866 lines), measured by
-replaying each campaign's saved corpus through a `gcov`-instrumented build
-(`scripts/cov_fast.sh`). This is an apples-to-apples metric across fuzzers.
+**Table 2b — real source-line coverage** of `jq`'s own `src/*.c` (9 933 executable lines on the
+1.8.2 `gcov` build; vendored `decNumber`/`oniguruma` excluded), measured by replaying each
+campaign's saved corpus through a `gcov`-instrumented build (`scripts/cov_fast.sh`). This is an
+apples-to-apples metric across fuzzers.
 
 | corpus (filter target unless noted) | inputs | lines covered | line coverage |
 |---|---:|---:|---:|
-| hand-written seeds only | 17 | 9 100 | 45.8% |
-| afl_json_latest (JSON target) | 338 | 7 286 | 36.7% |
-| afl_filter_latest (ASan) | 763 | 11 939 | 60.1% |
-| **afl_filter_nosan** | 2 063 | 12 851 | **64.7%** |
+| hand-written seeds only | 17 | 4 550 | 45.8% |
+| afl_json_latest (JSON target) | 338 | 3 643 | 36.7% |
+| afl_filter_latest (ASan) | 763 | 5 970 | 60.1% |
+| **afl_filter_nosan** | 2 063 | 6 426 | **64.7%** |
 
-Grey-box fuzzing lifts line coverage from 45.8% (seeds alone) to ~60–65%; the faster
-no-sanitizer build reaches ~5 percentage points more of the code than the ASan build in the same
-900 s — the line-coverage view of the same throughput trade-off seen in the edge bitmap.
+On the *filter* target, grey-box fuzzing lifts line coverage from 45.8% (seeds alone) to ~60–65%;
+the faster no-sanitizer build reaches ~5 percentage points more of the code than the ASan build in
+the same 900 s. (On the shallower *JSON* target the picture is different — see the controlled
+experiment below, where black-box mutation matches grey-box coverage.)
 
-### 6.2 Grey-box vs black-box, and the sanitizer trade-off
+### 6.2 A controlled re-run — what survives when every variable is held equal
 
-Three effects stand out, all consistent with the lecture material:
+The single-run campaigns in Table 2 are **not** a fair tool comparison: they differ in binary
+(ASan vs not), target (JSON vs filter), release and per-execution timeout. Our first draft read a
+"~290× throughput gap" and "black-box reaches no new coverage" straight off them — both of which
+turned out to be artifacts. To isolate each variable we re-ran the comparison **three times per
+configuration** holding everything else constant (`scripts/fair_compare.sh`,
+`results/fuzz_fair/summary.csv`), and additionally measured real line coverage of each resulting
+corpus on one `gcov` build.
 
-1. **Coverage feedback matters enormously.** Grey-box AFL++ executed 180k–1.08M inputs and
-   filled 18–37% of its edge map; the black-box mutators (Radamsa, zzuf) managed only ~3.9k
-   executions and saved **no** new-coverage inputs, because without instrumentation they cannot
-   tell an interesting mutation from a wasted one. Per-execution process spawn plus ASan plus
-   3 s hang timeouts drove black-box throughput down to ~4 exec/s.
-2. **The sanitizer tax is real and large.** The *same* AFL++ filter campaign ran at **1 180
-   exec/s and reached 37.3%** of the map **without** sanitizers, versus **197 exec/s and 18.6%
-   with** ASan+UBSan — roughly **6× slower and half the coverage** for the instrumented build in
-   a fixed time budget. The trade-off: the no-sanitizer build can only observe crashes that
-   segfault on their own, while the ASan build turns silent corruption into a detectable report.
-   The practical answer (and OSS-Fuzz's) is to run *both*: a fast no-san build for coverage and
-   a sanitized build for detection.
+**Table 2c — controlled fuzzer comparison (3 runs each; mean, with range where it is wide).**
+
+| experiment (held constant) | configuration | exec/s | line cov. (same build/target) | crashes |
+|---|---|---:|---:|---:|
+| **A** grey vs black: jq-1.7.1 **+ASan**, `jq . F`, 1 s timeout, same seeds | AFL++ | 61 | **38.1%** | 0 / 3 |
+| | Radamsa | 34 | 37.9% | 0 / 3 |
+| | zzuf | 40 | 37.8% | 0 / 3 |
+| | *(seeds only, baseline)* | — | 36.8% | — |
+| **B** sanitizer tax: jq-1.8.2, `jq -f F in`, same seeds | AFL++ **+ASan** | 83 | — | 0 / 3 |
+| | AFL++ **no san** | 1 399 *(394–1 958)* | — | 0 / 3 |
+
+Two revisions to our earlier reading follow:
+
+1. **At equal conditions, coverage feedback did *not* dominate throughput or JSON coverage.**
+   On the same ASan binary, JSON target and 1 s timeout, grey-box AFL++ ran only **~1.5–1.8× more
+   inputs** than the black-box mutators (61 vs 34–40 exec/s) — not 290×. The 290× in Table 2 was
+   almost entirely an *unfair* comparison: an ASan-off AFL build against an ASan-on black-box run
+   with a 3× longer timeout (41 timeouts × 3 s ≈ 123 s of its 900 s lost), run alongside three
+   fork-mode libFuzzer jobs, and reading seeds over a bind mount that is ~2× slower than local
+   disk (`results/fuzz/blackbox_overhead.txt`; the same loop alone, fixed, does ~47 exec/s). More tellingly, all three
+   fuzzers reached the **same ~38% line coverage** on the JSON target, barely above the 36.8% seed
+   baseline: the JSON grammar is shallow and the seeds already exercise most of the parser, so
+   coverage feedback buys almost nothing there. Grey-box's clear win is on the **filter** target
+   (Table 2b: 45.8→64.7%), where the state space is deep enough for feedback to matter — *which
+   target you fuzz, not which algorithm, is the dominant factor here.*
+2. **The sanitizer tax is larger than the single run showed — and concurrency-dependent.** With
+   only two jobs competing, the no-sanitizer filter build ran **~17× faster on average** (and
+   ~22× in two of three runs; one run dipped to 5×, 394 exec/s). The single-run 6× in Table 2 was
+   measured with *five* AFL jobs contending for memory bandwidth, which throttled the fast build
+   and compressed the ratio. Either way the trade-off is the same: the no-sanitizer build only
+   sees crashes that segfault on their own, while ASan turns silent corruption into a report — so
+   the practical answer (and OSS-Fuzz's) is to run *both*.
 3. **CMPLOG (input-to-state) gave no measurable edge here** (18.1% vs 18.6%): jq's hot paths are
    driven by the *structure* of the filter grammar rather than by magic-byte comparisons, which
    is what CMPLOG/redqueen is designed to defeat. The dictionary already supplies jq's keywords,
@@ -287,77 +342,124 @@ Three effects stand out, all consistent with the lecture material:
 
 ### 6.3 Crash triage
 
-No campaign produced a **memory-corruption crash** on either the latest (1.8.2) or the 1.7.1
-binaries within the 900 s budget. This is *absence of a finding in a fixed budget*, not proof of
-hardening — the structured CVEs in §6.4/§7 show the reachable surface still has latent bugs that
-short-budget mutation does not synthesize. Every saved artifact was a **hang / timeout**, i.e. a
-*liveness* (denial-of-service) finding rather than a memory-safety one. Replaying them under the
-ASan build (`scripts/triage.sh`) classified them as:
+No campaign in Table 2 produced a **memory-corruption crash** on either the latest (1.8.2) or the
+1.7.1 binaries within the 900 s budget (the one case where longer fuzzing of an *older* release
+*did* crash — CVE-2023-50246 on 1.7 — is the §6.4 rediscovery). This is *absence of a finding in a
+fixed budget*, not proof of hardening. Every saved artifact was a **hang / timeout**, never a sanitizer report. But a fuzzer's "hang" is
+just *exceeded the per-execution timeout* — under ASan (≈6× slower) and heavy parallel load that
+can mean "slow", not "never terminates". So before calling any of them a denial-of-service, we
+**replayed each one on the uninstrumented `plain` build, one at a time on an idle machine, with a
+30 s ceiling** (`scripts/hang_replay.py` → `results/fuzz/hang_replay.csv`). The result sharply
+separates two groups:
 
-| bucket | example input (triaged) | cause |
+| saved "hang" | replayed on plain build (30 s ceiling) | verdict |
 |---|---|---|
-| non-terminating filter | `repeat(1)` · `limit(5555555555555555555; repeat(1))` | infinite generator — jq loops forever |
-| unbounded recursion | `[recurse(.)]` on self-referential data | runaway recursion / deep stack |
-| pathological parse/eval | `path(..) \| getpath …` on adversarial JSON (libFuzzer) | super-linear slow-down |
-| deep JSON nesting | 40–43-byte `[[[…` documents (AFL json) | slow recursive parse (near the 1.6 `jv_dump` DoS class) |
+| filter: `repeat(1)`, `limit(…; repeat(1))` | still running at 30 s | **genuine non-termination** |
+| filter: `def f(x): x*2; [recurse(.)]` | still running at 30 s | **genuine non-termination** |
+| filter: `.[878888888…]=4`, `range(0; huge)` | still running at 30 s | **genuine non-termination** |
+| JSON doc: `[NaN, nan, Infinity, -Infinity, 1e1000, -0]` mutations (AFL json) | terminates in <0.05 s (parse error) | ASan-slowness / load artifact |
+| libFuzzer `jq_fuzz_*` timeouts | terminate in <0.2 s on the harness | timeout-under-load artifact |
 
-Their security weight depends on the threat model. Non-termination from an attacker-supplied
-*filter* (e.g. `repeat(1)`) is largely **expected** for a Turing-complete language — a caller who
-can supply an arbitrary program can always write a non-terminating one — so it is a robustness
-concern, not a vulnerability per se. The ones that matter under an **untrusted-data** threat model
-are the hangs driven by the JSON *document* alone (the deep-nesting / super-linear parse cases),
-where the attacker controls only data and can still wedge the process. Either way, these are
-exactly the kind of bug a *coverage-guided* fuzzer surfaces quickly while a black-box one,
-bottlenecked on throughput, does not.
+This overturns a claim in our first draft. The genuine non-terminations are **all driven by an
+attacker-supplied *filter*** (`repeat(1)`, `recurse`, an unbounded `range`/array index) — which is
+**expected** for a Turing-complete language: a caller who can supply an arbitrary program can
+always write a non-terminating one, so this is a robustness concern, not a vulnerability per se.
+The JSON-*document* "hangs" we had tentatively flagged as a data-only DoS **did not reproduce** as
+hangs on the plain build; they were artifacts of ASan plus CPU contention. So under a strict
+untrusted-*data* threat model, these campaigns found **no** confirmed denial-of-service on jq —
+an honestly weaker, and more accurate, conclusion than counting raw timeouts would give.
 
 ### 6.4 Rediscovering a memory-corruption CVE by fuzzing
 
 To test whether fuzzing can rediscover a known memory bug, we targeted **CVE-2024-53427** (the
 `decNumber` NaN-payload stack overflow) on the 1.7.1 `jq_fuzz_execute` harness
 (`scripts/rediscover.sh`). We first confirmed the harness *can* observe the bug: a hand-crafted,
-`FuzzedDataProvider`-encoded input (program `8 != .`, value `NAN`+10 digits, valid tail) triggers
-an instant `stack-buffer-overflow in decNaNs` on 1.7.1 and runs clean on 1.8.2 — proving
-reachability and the fix. We then seeded libFuzzer with **non-crashing near-misses** (a 9-digit
-NaN payload, one insertion from the ≥10-digit threshold) plus a NaN-token dictionary, and let it
-run. Across several configurations (`-max_len=64`, `-len_control=0`, 200–300 s) it covered
-6 557 edges — reaching the `decNumber` comparison code — but **did not synthesize the crash**.
+`FuzzedDataProvider`-encoded input (program `8 != .`, value `NAN`+10 digits, valid tail;
+`results/fuzz/lf_harness_poc/poc_53427.fdp`) triggers an instant `stack-buffer-overflow` in
+`decNumberCopy` (called from `decNaNs`) on 1.7.1 and runs clean on 1.8.2 — proving reachability
+and the fix. We then seeded libFuzzer with **non-crashing near-misses** (NaN with a 2-digit and
+with no payload, as in `scripts/rediscover.sh`) plus a NaN-token dictionary, and ran it twice for
+~200 s each (`results/fuzz/lf_rediscover_171.log`, `lf_rediscover2_171.log`; the second run's
+exact flags were not recorded). It reached 6 080 and 6 557 edges — the `decNumber` comparison
+code — but **did not synthesize the crash** in either run.
 
 This is an instructive negative result: the crash requires a *tri-field* structured input
 (valid program · NaN-with-long-payload · valid JSON tail) split by the harness's backslash
 convention, so the overwhelming majority of mutations break the structure before the payload can
 grow. Such structurally-constrained bugs are why the original was found by OSS-Fuzz over
-**CPU-days**, and why **targeted CVE reproduction** (§7) and **sanitizer-backed testing** (§8)
-were our effective routes to memory-corruption bugs, not short-budget fuzzing.
+**CPU-days**.
+
+But a different CVE tells the opposite — and more surprising — story. As the *C* experiment of our
+controlled re-run (`scripts/fair_compare.sh C`), we fuzzed **jq 1.7 on the plain JSON target**
+(`jq . FILE`, the surface on which CVE-2023-50246 was originally found) for **1 800 s × 3 runs**
+with AFL++, Radamsa and zzuf, all from the same seeds. The outcome (`results/fuzz_fair/summary.csv`):
+
+| fuzzer (jq-1.7, `jq . F`, 1 800 s, ×3) | runs that found CVE-2023-50246 | first crash |
+|---|:-:|---|
+| AFL++ (grey-box, +ASan) | **0 / 3** | — |
+| AFL++, with `bignum.json` seed removed | 0 / 3 | — |
+| **Radamsa (black-box)** | **3 / 3** | 106 s, 522 s, 834 s |
+| zzuf (black-box) | 0 / 3 | — |
+
+Every Radamsa crash is the exact CVE-2023-50246 overflow (`heap-buffer-overflow WRITE` in
+`decToString`, confirmed by the traces in `results/fuzz_fair/C_radamsa_r*/crashes/`). The
+mechanism is the point: the seed `bignum.json` contains the literal `…E-999999999`, a *near miss*
+for the bug, and Radamsa is number-aware — it mutates that exponent into e.g. `E-1000295883`,
+crossing the `digits+14`-byte allocation threshold **while keeping the literal parseable as a
+number**. AFL++'s byte-level havoc rarely yields a still-valid giant-exponent number, and zzuf's
+bit-flips never do, so neither reached the bug in twice the wall-clock budget. This is a concrete
+case where **black-box mutation beats coverage-guided fuzzing** — a useful counterweight to the
+usual "grey-box dominates" narrative, and the reason **targeted CVE reproduction** (§7) and
+**sanitizer-backed testing** (§8) remained our most reliable routes to memory-corruption bugs
+rather than any single fuzzer.
 
 ---
 
 ## 7. Known-CVE reproduction (older releases)
 
-Using `scripts/cve_repro.sh`, each public reproducer is run against every release built with
-ASan+UBSan. VULNERABLE = sanitizer report or fatal signal; blank = clean exit.
+Using `scripts/cve_repro.sh`, a reproducer for each advisory is run against every release built
+with ASan+UBSan. Each cell records the sanitizer verdict and, when it fires, the faulting frame
+(`results/cve/matrix.csv`, with the full traces in `results/cve/logs/`).
 
 **Table 3 — CVE reproduction matrix.** ● = sanitizer report / fatal signal (reproduced);
-· = clean exit (not triggered — patched or not present); – = no valid public reproducer, so the
-cell is untested (not evidence of absence). (`results/cve/matrix.csv`.)
+· = clean exit (patched); ∅ = the vulnerable code is not present in that release (so there is
+nothing to trigger — distinct from "patched"). (`results/cve/matrix.csv`.)
 
-| CVE | class / site | 1.5 | 1.6 | 1.7 | 1.7.1 | 1.8.2 |
+| CVE | class / faulting frame | 1.5 | 1.6 | 1.7 | 1.7.1 | 1.8.2 |
 |---|---|:-:|:-:|:-:|:-:|:-:|
-| CVE-2015-8863 | heap overflow, `tokenadd`/`check_literal` | ● | · | · | · | · |
-| CVE-2016-4074 | stack exhaustion, `jv_dump_term` | ● | · | · | · | · |
-| CVE-2023-50268 | stack overflow, `decNaNs` (NaN cmp) | · | · | ● | · | · |
-| CVE-2024-53427 | stack overflow, `decNaNs` (NaN ≥10-digit) | · | · | ● | ● | · |
-| CVE-2024-23337 | signed int overflow, `jv.c` array/object | ● | ● | ● | ● | · |
-| CVE-2023-50246 | heap overflow, `decToString` | – | – | – | – | – |
+| CVE-2015-8863 | heap overflow, `check_literal` (`jv_parse.c`) | ● | · | · | · | · |
+| CVE-2016-4074 | stack exhaustion, recursive `jv_dump_term` | ● | · | · | · | · |
+| CVE-2023-50246 | heap overflow, `decToString` (`decNumber.c:3764`) | ∅ | ∅ | ● | · | · |
+| CVE-2023-50268 | stack overflow, `decNumberCopy` (`decNumber.c:3375`) | ∅ | ∅ | ● | · | · |
+| CVE-2024-53427 | stack overflow, `decNumberCopy` (`decNumber.c:3375`) | ∅ | ∅ | ● | ● | · |
+| CVE-2024-23337 | signed int overflow, `jvp_array_write` (`jv.c`) | ● | ● | ● | ● | · |
 
-Observed sanitizer evidence (excerpt): CVE-2015-8863 → `heap-buffer-overflow` on 1.5;
-CVE-2023-50268/53427 → `stack-buffer-overflow` in `decNaNs`; CVE-2024-23337 → UBSan
-`signed integer overflow: 2147483647 + 1` at `jv.c` (line 244 in 1.5 → 860 in 1.7.1).
-CVE-2023-50246's published reproducer is an unpublished fuzzer artifact we do not have, so it
-shows `–` everywhere (untested — not evidence of absence).
+Observed sanitizer evidence (excerpt, `results/cve/logs/`): CVE-2015-8863 → `heap-buffer-overflow`
+writing the NUL terminator in `check_literal` on 1.5; CVE-2016-4074 → `SEGV` from unbounded
+recursion in `jv_dump_term` on 1.5; CVE-2023-50246 → `heap-buffer-overflow WRITE of size 1` in
+`decToString` on 1.7 (trigger `-10E-1000010001`: the literal needs `digits+15` bytes once printed
+but 1.7 allocates `digits+14`); CVE-2023-50268 / CVE-2024-53427 → `stack-buffer-overflow` in
+`decNumberCopy` reached through `jvp_number_cmp`; CVE-2024-23337 → UBSan `signed integer overflow:
+2147483647 + 1` at `jv.c` (line 244 in 1.5 → 860 in 1.7.1). The three `decNumber` CVEs show `∅`
+on 1.5/1.6 because the vendored `decNumber` library was only added in 1.7.
 
-The matrix matches the public advisories and surfaces one subtlety: **CVE-2024-53427 shows the
-fix for CVE-2023-50268 in 1.7.1 was incomplete** — comparing a NaN with a ≥ 10-digit payload
-still overflows the `decNumber` comparison buffer in 1.7.1; it is only fixed in the 1.8 line.
+The matrix matches the public advisories and surfaces one subtlety worth stating precisely.
+CVE-2023-50268 and CVE-2024-53427 are **the same root cause**: comparing a NaN literal copies a
+`decNumber` of attacker-controlled width into a *fixed-size* struct on `jvp_number_cmp`'s stack.
+A payload-length sweep (`scripts/nan_threshold.sh` → `results/cve/nan_threshold.csv`) makes the
+relationship exact — `1 != NaN⟨k digits⟩` overflows that struct at:
+
+| release | smallest overflowing payload | overflowed stack object | status |
+|---|:-:|---|---|
+| jq-1.7   | **≥ 4 digits** | `res` (12 B) at `jvp_number_cmp` `jv.c:752` | both CVEs fire |
+| jq-1.7.1 | **≥ 10 digits** | `res` (now `decNumber`+1 unit) at `jv.c:743` | 50268 payloads (4–9 digits) no longer reach it; 53427 (≥10) still does |
+| jq-1.8.2 | — (NaN-with-payload rejected at parse) | — | closed |
+
+So the 1.7.1 patch for CVE-2023-50268 did not remove the unbounded copy; it merely enlarged the
+destination by one `decNumberUnit`, which lifts the overflow threshold from 4 to 10 payload
+digits. A longer payload still overflows — that gap *is* CVE-2024-53427. The defect is only
+actually closed in the 1.8 line, and by a different mechanism: commit `a09a4df` rejects
+NaN-with-payload during JSON parsing, so the oversized literal never reaches the comparison.
 
 ---
 
@@ -436,22 +538,34 @@ best applied to small, extracted, safety-critical functions.
 | Pattern static | Semgrep | no | no | ~3 s | no | 0 findings (weak C support) |
 | Data-flow static | cppcheck | no | no | ~3 min | no | 9–13 quality warnings, 0 CVE sites |
 | Symbolic static | Clang SA | no | yes (compiles) | ~3 min | no (bounded) | 57–105 reports, 0 CVE sites |
-| Black-box fuzzing | Radamsa, zzuf | seeds | no | ~4 exec/s | no | 0 new coverage, DoS timeouts only |
-| Grey-box fuzzing | AFL++ | seeds | yes (instrument) | 90–1 180 exec/s | no | DoS/non-termination inputs |
-| In-process fuzzing | libFuzzer + OSS-Fuzz | seeds | yes (harness) | 260–4 300 exec/s | no | highest throughput, DoS timeouts |
-| Sanitizers | ASan/UBSan | (run) | yes | 2–6× slower | no | makes all injected bugs observable |
-| Dynamic verification | Valgrind Memcheck | input | no (any binary) | ~20–50× slower | no | available for triage; not exercised (no memory crash arose) |
+| Black-box fuzzing | Radamsa, zzuf | seeds | no | 34–40 exec/s* | no | matched grey-box JSON coverage; **Radamsa rediscovered CVE-2023-50246** |
+| Grey-box fuzzing | AFL++ | seeds | yes (instrument) | 60–83 exec/s* | no | best filter-target coverage; non-terminating filters |
+| In-process fuzzing | libFuzzer + OSS-Fuzz | seeds | yes (harness) | 260–4 300 exec/s | no | highest throughput, reaches internal APIs |
+| Sanitizers | ASan/UBSan | (run) | yes | 17–22× slower* | no | makes all injected bugs observable |
+| Dynamic instrumentation | Valgrind Memcheck | input | no (any binary) | ~70–90× slower† | no | confirmed CVE-2023-50246 on the *plain* 1.7 build (`Invalid write of size 1` in `decToString`) |
 | Bounded model checking | ESBMC | no | no (SMT) | small funcs only | **yes (bounded)** | proved 2 bugs + both fixes |
+
+\* Fuzzing speeds and the sanitizer slowdown are from the controlled re-run (§6.2, Table 2c:
+same binary/target/timeout/seeds, 3 runs each), not the uncontrolled single campaigns of Table 2.
+† One-shot wall time, 690–913 ms under Memcheck vs 10 ms native, on tiny inputs where start-up
+dominates (`results/fuzz/valgrind_50246/`). The point of the experiment: the same uninstrumented
+binary exits **silently with status 0** on the PoC, Memcheck flags the 1-byte heap overflow
+without any recompilation, and reports 0 errors on the patched 1.7.1 — the trade-off against ASan
+(needs a rebuild, ~2–6× slower per run, but practical inside a fuzzing loop).
 
 ### 10.1 Effectiveness
 
 - **Memory-corruption bugs** (the six CVEs): found by **targeted CVE reproduction + ASan** and
-  provable by **ESBMC**; *not* rediscovered by short-budget fuzzing (structural inputs) and
-  *not* flagged by the static tools in default configuration. Lesson: these value-dependent
-  bugs need either run-time evidence (sanitizers) or semantic reasoning (BMC).
-- **Denial-of-service / liveness bugs:** found almost exclusively by **grey-box/in-process
-  fuzzing**; black-box fuzzing was too slow to reach them and static analysis does not model
-  termination.
+  provable by **ESBMC**, and no static tool flagged any CVE site in default configuration. Fuzzing
+  was a *mixed* story in a short budget: the structured NaN crash (53427) was **not** synthesized
+  even with helpful seeds, yet the numeric heap overflow (CVE-2023-50246) **was** rediscovered —
+  by black-box Radamsa, not grey-box AFL++ (§6.4). Lesson: these value-dependent bugs need
+  run-time evidence (sanitizers) or semantic reasoning (BMC), and *which* fuzzer finds a given one
+  depends on how well its mutation operators match the bug's trigger shape.
+- **Denial-of-service / liveness bugs:** the only confirmed non-terminations (verified on the
+  plain build, §6.3) were **attacker-supplied filters** — a Turing-complete-language robustness
+  issue, found by grey-box/in-process fuzzing. No data-only JSON DoS survived replay. Static
+  analysis does not model termination at all.
 - **Code-quality / API-misuse issues:** the exclusive domain of **static analysis**, found with
   no input and no execution — but at a high false-positive cost for the lexical tools.
 - **Injected ground-truth bugs:** see §8 — static and dynamic tools are **complementary** (the
@@ -465,8 +579,10 @@ best applied to small, extracted, safety-critical functions.
 - **Data-flow / symbolic static (cppcheck, Clang SA):** + no input needed, reason about many
   paths, point at the exact line; − false positives, bounded depth, miss bugs that need
   concrete values.
-- **Black-box fuzzing (Radamsa, zzuf):** + trivial setup, language-agnostic, no source; − no
-  feedback, shallow coverage, wastes effort on rejected inputs.
+- **Black-box fuzzing (Radamsa, zzuf):** + trivial setup, language-agnostic, no source,
+  and a well-matched mutator can beat grey-box on a specific bug class (Radamsa's numeric
+  mutation found CVE-2023-50246 that AFL++ missed); − no coverage feedback, so it wastes effort
+  on rejected inputs and does not improve on seeds for deep state spaces.
 - **Grey-box fuzzing (AFL++):** + coverage feedback reaches deep states, finds real crashes,
   CMPLOG defeats magic-byte checks; − needs instrumented build, crash ≠ root cause.
 - **In-process fuzzing (libFuzzer + OSS-Fuzz harness):** + highest throughput, reaches API
@@ -478,29 +594,35 @@ best applied to small, extracted, safety-critical functions.
 
 ### 10.3 Threats to validity
 
-Fixed 900 s budget and a single machine (results are CPU-contended across parallel campaigns);
-fuzzing is inherently random and we ran **one run per configuration** (no variance estimate — a
-hardening run would repeat each ≥3×). Not every campaign is perfectly controlled: per-execution
-timeouts differ across fuzzers (AFL `-t` 2 s, libFuzzer `-timeout` 10 s, black-box 3 s), so the
-**hang counts are not directly comparable**, and some campaigns use different releases or targets
-(JSON parser vs filter VM). Cross-fuzzer throughput ratios (e.g. grey-box vs black-box) are
-therefore *indicative and scoped to the tested configuration* rather than exact tool rankings; the
-well-controlled claim is the sanitizer cost (same 1.8.2 build, same filter target, same seeds:
-1 180→197 exec/s). Seeds and dictionaries bias coverage; the injected bugs are representative but
-synthetic; ESBMC models are hand-extracted abstractions of the real functions.
+Fixed 900–1 800 s budget and a single machine (results are CPU-contended across parallel
+campaigns). Fuzzing is inherently random, so the **single-campaign numbers in Table 2 are
+indicative only** — they differ in binary, target, release and timeout and must not be read as a
+tool ranking (an early draft did exactly that and reported a spurious ~290× gap). The comparative
+claims we stand behind come from the **controlled re-run of §6.2/§6.4** (Table 2c: one variable at
+a time, **3 runs each**): the ~1.5–1.8× grey/black throughput ratio, the equal ~38% JSON-target
+coverage, the 17–22× sanitizer tax, and the 3/3-vs-0/6 Radamsa rediscovery. Even there, variance
+is real (the no-sanitizer build ranged 394–1 958 exec/s), budgets are short, three runs is a
+modest sample, and the hang replay (§6.3) used a 30 s ceiling rather than an unbounded wait. Seeds
+and dictionaries bias coverage; the injected bugs are representative but synthetic; ESBMC models
+are hand-extracted abstractions of the real functions.
 
 ---
 
 ## 11. Conclusion
 
-No single technique dominates. On `jq`, **grey-box fuzzing with sanitizers** was the most
-productive at finding memory-safety bugs in reachable code, **static analysis** was the cheapest
-way to flag suspicious code without any input and caught classes fuzzing cannot easily reach,
-and **bounded model checking** was the only technique that could *verify a safety property* of a
-fix — over a bounded input/loop domain, on a hand-extracted model — rather than merely test it. A
-real security process layers them: static analysis in CI for breadth, continuous sanitized
-fuzzing for depth, and model checking for the few safety-critical routines. Our CVE matrix,
-injection matrix, and fuzzing numbers quantify exactly where each technique pays off.
+No single technique dominates — and, as our controlled re-run showed, neither does any single
+*fuzzer*: coverage-guided AFL++ gave the best coverage on the deep filter target, yet black-box
+Radamsa was the only fuzzer to rediscover a real memory-corruption CVE, because its mutation
+operators happened to match the bug. **Sanitizers** are what make any of these memory bugs
+observable (at a 17–22× throughput cost); **static analysis** was the cheapest way to flag
+suspicious code without input but confirmed no real defect and missed every CVE site; and
+**bounded model checking** was the only technique that could *verify a safety property* of a fix —
+over a bounded domain, on a hand-extracted model — rather than merely test it. A real security
+process layers them: static analysis in CI for breadth, continuous sanitized fuzzing (in *both* a
+fast and a sanitized build, and ideally with more than one mutation engine) for depth, and model
+checking for the few safety-critical routines. Our CVE matrix, injection matrix, and the
+controlled fuzzing experiments quantify exactly where each technique pays off — and where our own
+first-pass numbers did not survive a fair re-run.
 
 ---
 

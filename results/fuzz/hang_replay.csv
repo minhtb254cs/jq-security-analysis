@@ -1,0 +1,31 @@
+campaign,bytes,replayed_on,exit,seconds,verdict,input_excerpt
+afl_filter_cmplog,134,jq-1.8.2-plain,3,0.02,terminates,"input_filename, $ENV.PATH, (now|todate), V.PATH, (now([range(0;10;3)]"
+afl_filter_latest,29,jq-1.8.2-plain,timeout,33.42,still running after 30s,def f(x): x * 2; [recurse(.)]
+afl_filter_nosan,29,jq-1.8.2-plain,timeout,33.38,still running after 30s,def f(x): x * 2; [recurse(.)]
+afl_filter_nosan,9,jq-1.8.2-plain,timeout,33.33,still running after 30s,repeat(1)
+afl_filter_nosan,149,jq-1.8.2-plain,timeout,33.37,still running after 30s,"input_filename, $ENV.PATH, (todate), ([range(0;10000000000000000000000"
+afl_filter_nosan,136,jq-1.8.2-plain,timeout,33.38,still running after 30s,"input_filename, $ENV.PATH, (todate), ([range(0;11111111111111111110;3)"
+afl_filter_nosan,44,jq-1.8.2-plain,3,0.59,terminates,"""\(111111141*"";&.test(a ""111111111111111.1.]"
+afl_json_171,40,jq-1.7.1-plain,5,0.04,terminates,"[NaN, nan, Inity, -Infinity, 1e1000, -0]"
+afl_json_latest,43,jq-1.8.2-plain,5,0.02,terminates,"[NaN, n....Infinity, -Infinity, 1e1000, -0]"
+lf_execute_171,141,jq-1.7.1-libfuzzer/jq_fuzz_execute,0,0.09,terminates,li..............................#.....................................
+lf_execute_latest,79,jq-1.8.2-libfuzzer/jq_fuzz_execute,0,0.12,terminates,lsZ.......({.:se. ..se @json....def .imit()t...+oe . efloorf .......&.
+lf_execute_latest,20,jq-1.8.2-libfuzzer/jq_fuzz_execute,0,0.06,terminates,noet......t......Z[s
+lf_parse_latest,65,jq-1.8.2-libfuzzer/jq_fuzz_parse,0,0.06,terminates,""".\uD41D..................:"".lld...............\uD41D.\u......\/"""
+lf_parse_latest,61,jq-1.8.2-libfuzzer/jq_fuzz_parse,0,0.04,terminates,{+3+3+3..7777777777777;777777777777777777777777777778..77...{
+A_afl_r1,43,jq-1.7.1-plain,5,0.05,terminates,"[NaN, nan, Infinity, -Infinity, 1e1000, -0i"
+A_afl_r2,59,jq-1.7.1-plain,5,0.11,terminates,"[NaN, nan, Inf0000000000E-9999inity, -Infinity,(1e1000, -0]"
+B_asan_r1,29,jq-1.8.2-plain,timeout,33.39,still running after 30s,def f(x): x * 2; [recurse(.)]
+B_asan_r1,152,jq-1.8.2-plain,timeout,33.44,still running after 30s,"input_filename, $ENV.PATH, (now|todate), ([range(0;1000000000000000000"
+B_asan_r2,29,jq-1.8.2-plain,timeout,33.45,still running after 30s,def f(x): x * 2; [recurse(.)]
+B_asan_r3,29,jq-1.8.2-plain,timeout,33.37,still running after 30s,def f(x): x * 2; [recurse(.)]
+B_nosan_r1,29,jq-1.8.2-plain,timeout,33.52,still running after 30s,def f(x): x * 2; [recurse(.)]
+B_nosan_r1,28,jq-1.8.2-plain,timeout,33.4,still running after 30s,.[87888888]=4888888888??????
+B_nosan_r1,28,jq-1.8.2-plain,timeout,33.36,still running after 30s,.[87888888.88888888]=4??????
+B_nosan_r1,19,jq-1.8.2-plain,timeout,33.43,still running after 30s,.[87888888]=4??????
+B_nosan_r1,28,jq-1.8.2-plain,timeout,33.44,still running after 30s,".[87888898,88888888]=4??????"
+B_nosan_r1,28,jq-1.8.2-plain,timeout,33.39,still running after 30s,.[878888888888/8884]=4??????
+B_nosan_r1,10,jq-1.8.2-plain,timeout,33.35,still running after 30s,repeat(1)
+B_nosan_r1,28,jq-1.8.2-plain,timeout,33.42,still running after 30s,.[87488888-888888]=4????????
+B_nosan_r1,30,jq-1.8.2-plain,timeout,33.42,still running after 30s,".[89888888, 88888E898]=values?"
+B_nosan_r1,19,jq-1.8.2-plain,timeout,33.36,still running after 30s,.[88888898]=.[.][.]

@@ -1,0 +1,17 @@
+cve,release,file,line,kind,flawfinder,cppcheck,clang_sa
+CVE-2015-8863,jq-1.5,jv_parse.c,386,cause,-,-,-
+CVE-2015-8863,jq-1.5,jv_parse.c,488,crash,-,-,-
+CVE-2016-4074,jq-1.5,jv_print.c,140,crash,141: char,-,-
+CVE-2016-4074,jq-1.5,jv_print.c,215,cause,-,-,-
+CVE-2016-4074,jq-1.5,jv_print.c,287,cause,-,-,-
+CVE-2023-50246,jq-1.7,jv.c,647,cause,-,-,-
+CVE-2023-50246,jq-1.7,decNumber.c,3764,crash,-,-,-
+CVE-2023-50268,jq-1.7,jv.c,752,cause,-,-,-
+CVE-2023-50268,jq-1.7,decNumber.c,3375,crash,-,-,-
+CVE-2024-53427,jq-1.7,jv.c,752,cause,-,-,-
+CVE-2024-53427,jq-1.7.1,jv.c,745,cause,-,-,-
+CVE-2024-53427,jq-1.7.1,decNumber.c,3375,crash,-,-,-
+CVE-2024-23337,jq-1.5,jv.c,244,crash,-,-,-
+CVE-2024-23337,jq-1.6,jv.c,245,crash,-,-,-
+CVE-2024-23337,jq-1.7,jv.c,865,crash,-,-,-
+CVE-2024-23337,jq-1.7.1,jv.c,860,crash,-,-,-

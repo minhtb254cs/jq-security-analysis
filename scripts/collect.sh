@@ -66,6 +66,6 @@ for d in $R/fuzz/*/; do
   fi
 done
 
-echo "=== static.csv ==="; column -s, -t "$O/static.csv"
-echo; echo "=== fuzz.csv ==="; column -s, -t "$O/fuzz.csv"
+echo "=== static.csv ==="; cat "$O/static.csv"
+echo; echo "=== fuzz.csv ==="; cat "$O/fuzz.csv"
 echo; echo "=== cppcheck ids (latest) ==="; cat "$O/cppcheck_ids_latest.txt"

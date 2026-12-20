@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Bounded model checking of two jq bug models (buggy vs patched) with ESBMC.
+# Bounded model checking of two abstract jq bug models (buggy vs patched) with ESBMC.
+# These are hand-written models of the invariant (tokenadd/8863, array_write/23337).
+# For CVE-2023-50246 we instead verify the REAL decNumber.c: see scripts/run_esbmc_50246.sh.
 # Output -> results/esbmc/
 set -u
 R=/work/results/esbmc; mkdir -p "$R"

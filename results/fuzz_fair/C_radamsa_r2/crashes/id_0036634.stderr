@@ -1,0 +1,66 @@
+=================================================================
+==3008316==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6f629c9e20f2 at pc 0x581ba9df1958 bp 0x7ffc4c6ac0c0 sp 0x7ffc4c6ac0b8
+WRITE of size 1 at 0x6f629c9e20f2 thread T0
+    #0 0x581ba9df1957 in decToString /build/jq-1.7-afl/src/decNumber/decNumber.c:3764:5
+    #1 0x581ba9dee9b3 in decNumberToString /build/jq-1.7-afl/src/decNumber/decNumber.c:449:3
+    #2 0x581ba9d9a2fd in jvp_literal_number_literal /build/jq-1.7-afl/src/jv.c:653:5
+    #3 0x581ba9d9a2fd in jv_number_get_literal /build/jq-1.7-afl/src/jv.c:668:12
+    #4 0x581ba9ddab74 in jv_dump_term /build/jq-1.7-afl/src/jv_print.c:231:35
+    #5 0x581ba9ddb0e8 in jv_dump_term /build/jq-1.7-afl/src/jv_print.c:276:7
+    #6 0x581ba9ddd176 in jv_dumpf /build/jq-1.7-afl/src/jv_print.c:368:3
+    #7 0x581ba9ddd176 in jv_dump /build/jq-1.7-afl/src/jv_print.c:372:3
+    #8 0x581ba9d815f6 in process /build/jq-1.7-afl/src/main.c:223:7
+    #9 0x581ba9d7e6f9 in main /build/jq-1.7-afl/src/main.c:749:15
+    #10 0x73229d7fd1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x73229d7fd28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x581ba9c92914 in _start (/build/jq-1.7-afl/jq+0x6f914) (BuildId: 3d409732a9a0e01b9b63d37e898fae126f893d60)
+
+0x6f629c9e20f2 is located 0 bytes after 34-byte region [0x6f629c9e20d0,0x6f629c9e20f2)
+allocated by thread T0 here:
+    #0 0x581ba9d36608 in malloc (/build/jq-1.7-afl/jq+0x113608) (BuildId: 3d409732a9a0e01b9b63d37e898fae126f893d60)
+    #1 0x581ba9dac67d in jv_mem_alloc /build/jq-1.7-afl/src/jv_alloc.c:141:13
+    #2 0x581ba9d9a2e1 in jvp_literal_number_literal /build/jq-1.7-afl/src/jv.c:648:26
+    #3 0x581ba9d9a2e1 in jv_number_get_literal /build/jq-1.7-afl/src/jv.c:668:12
+    #4 0x581ba9ddab74 in jv_dump_term /build/jq-1.7-afl/src/jv_print.c:231:35
+    #5 0x581ba9ddb0e8 in jv_dump_term /build/jq-1.7-afl/src/jv_print.c:276:7
+    #6 0x581ba9ddd176 in jv_dumpf /build/jq-1.7-afl/src/jv_print.c:368:3
+    #7 0x581ba9ddd176 in jv_dump /build/jq-1.7-afl/src/jv_print.c:372:3
+    #8 0x581ba9d815f6 in process /build/jq-1.7-afl/src/main.c:223:7
+    #9 0x581ba9d7e6f9 in main /build/jq-1.7-afl/src/main.c:749:15
+    #10 0x73229d7fd1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x73229d7fd28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x581ba9c92914 in _start (/build/jq-1.7-afl/jq+0x6f914) (BuildId: 3d409732a9a0e01b9b63d37e898fae126f893d60)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /build/jq-1.7-afl/src/decNumber/decNumber.c:3764:5 in decToString
+Shadow bytes around the buggy address:
+  0x6f629c9e1e00: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x6f629c9e1e80: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fa
+  0x6f629c9e1f00: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+  0x6f629c9e1f80: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+  0x6f629c9e2000: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+=>0x6f629c9e2080: fa fa fd fd fd fd fd fa fa fa 00 00 00 00[02]fa
+  0x6f629c9e2100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f629c9e2180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f629c9e2200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f629c9e2280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f629c9e2300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3008316==ABORTING
